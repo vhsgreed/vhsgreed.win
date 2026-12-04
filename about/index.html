@@ -17,40 +17,34 @@
 <meta property="og:image" content="https://vhsgreed.win/about/img/monkey.webp">
 <link rel="stylesheet" href="/css/board.css">
 <style>
-  /* portrait object: gold frame, diagonal monkey split, sky reflection, pointer tilt */
-  .about-card { max-width: 34rem; margin: 0 auto; text-align: center; }
-  .portrait-frame { position: relative; width: min(280px, 72vw); aspect-ratio: 1; margin: 1.2rem auto 1.2rem;
+  .about-card { text-align: center; }
+
+  /* 3D stage: the bubble. Pointer is tracked across the whole window. */
+  .stage { position: relative; width: 100%; height: clamp(320px, 44vw, 520px); overflow: hidden; }
+  .stage canvas { display: block; width: 100% !important; height: 100% !important; }
+  .stage:not(.is-3d) canvas { display: none; }
+
+  /* fallback only: flat portrait, shown when WebGL fails or JS is off */
+  .portrait-frame { position: relative; width: min(280px, 72vw); aspect-ratio: 1; margin: 1rem auto 1.2rem;
                     padding: 9px; border-radius: 50%;
                     background: conic-gradient(from 220deg, #553b2d, #f8e7c7 12%, #9d7554 23%,
                       #392b25 38%, #e8d2b0 52%, #76543d 70%, #f5e4c6 84%, #553b2d);
-                    box-shadow: 0 16px 30px rgba(0,0,0,.38), 0 3px 7px rgba(255,238,205,.3),
-                      inset 0 2px 3px rgba(255,255,255,.8), inset 0 -4px 7px rgba(0,0,0,.7);
-                    transform: perspective(900px) rotateX(0) rotateY(0);
-                    transform-style: preserve-3d; will-change: transform; }
+                    box-shadow: 0 16px 30px rgba(0,0,0,.38),
+                      inset 0 2px 3px rgba(255,255,255,.8), inset 0 -4px 7px rgba(0,0,0,.7); }
   .portrait-frame::before { position: absolute; z-index: 2; inset: 3px; border: 1px solid rgba(255,255,255,.55);
-                            border-radius: inherit; content: ""; pointer-events: none;
-                            box-shadow: inset 0 1px 3px rgba(255,255,255,.45), inset 0 -2px 4px rgba(0,0,0,.7); }
+                            border-radius: inherit; content: ""; pointer-events: none; }
   .portrait { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%;
-              background: #25201c; box-shadow: inset 0 0 16px rgba(0,0,0,.65); }
+              background: #25201c; }
   .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portrait .monkey { clip-path: polygon(0 0, 41.2% 0, 58.8% 100%, 0 100%); }
   .sky-reflection { position: absolute; inset: -18%; background: url("img/skybox-reflection.png") center / cover;
-                    opacity: .43; mix-blend-mode: screen; pointer-events: none;
-                    transform: translate3d(var(--reflection-shift-x, 0px), var(--reflection-shift-y, 0px), 0)
-                      scaleX(-1) scale(1.08); will-change: transform; }
-  .portrait::after { position: absolute; inset: 0; border-radius: inherit; content: ""; pointer-events: none;
-                     background:
-                       radial-gradient(ellipse at var(--shine-x, 28%) var(--shine-y, 10%),
-                         rgba(255,255,255,.42), transparent 42%),
-                       linear-gradient(124deg, transparent 27%, rgba(255,255,255,.28) 39%,
-                         rgba(255,255,255,.045) 44%, transparent 57%),
-                       linear-gradient(180deg, rgba(255,255,255,.14), transparent 25%, transparent 76%,
-                         rgba(0,0,0,.18)); }
-  .lede { max-width: 28rem; margin: 0 auto 1rem; color: var(--post-body); font-size: 1.05rem;
+                    opacity: .28; mix-blend-mode: screen; pointer-events: none; }
+
+  .lede { max-width: 28rem; margin: .4rem auto 1rem; color: var(--post-body); font-size: 1.05rem;
           font-weight: 800; line-height: 1.4; }
   .mail { font-size: 1.02rem; }
   .mail a { font-weight: 800; }
-  .row { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.1rem; }
+  .row { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: .9rem; }
   .bruh-count { min-width: 4.5rem; color: var(--muted); font-size: 11px; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
              clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -74,13 +68,16 @@
     <div class="post-head" style="justify-content:center">
       <span class="name">vhsgreed</span>
       <span class="date">le edgy monkey</span>
+      <span class="no">No.1</span>
     </div>
 
-    <div class="portrait-frame" id="portrait-frame">
-      <div class="portrait">
-        <img src="img/me.webp" alt="vhsgreed, split diagonally with a monkey" width="640" height="640">
-        <img class="monkey" src="img/monkey.webp" alt="" width="640" height="640">
-        <div class="sky-reflection" aria-hidden="true"></div>
+    <div class="stage" id="stage">
+      <div class="portrait-frame" id="fallback">
+        <div class="portrait">
+          <img src="img/me.webp" alt="vhsgreed, split diagonally with a monkey" width="640" height="640">
+          <img class="monkey" src="img/monkey.webp" alt="" width="640" height="640">
+          <div class="sky-reflection" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
 
@@ -105,80 +102,17 @@
 <footer class="board-foot">
   <p>vhsgreed.win &middot; <a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot;
   <a href="/youtube/">Videos</a> &middot; <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a></p>
-  <p>Skin: Yotsuba by day, Tomorrow by night. <a href="/youtube-kun/">About this tool</a></p>
 </footer>
 
+<script src="vendor/three.min.js"></script>
+<script src="js/portrait3d.js?v=5"></script>
 <script>
 (function () {
   "use strict";
-  var frame = document.getElementById("portrait-frame");
   var button = document.getElementById("bruh");
   var count = document.getElementById("bruh-count");
   var status = document.getElementById("bruh-status");
   var bruhs = 0;
-  var pointerInside = false;
-  var frameBounds = null;
-  var motionFrame = 0;
-  var current = { tiltX: 0, tiltY: 0, panX: 0, panY: 0, reflectX: 0, reflectY: 0 };
-  var target = { tiltX: 0, tiltY: 0, panX: 0, panY: 0, reflectX: 0, reflectY: 0 };
-
-  function easePortrait() {
-    motionFrame = 0;
-    var settled = true;
-    Object.keys(current).forEach(function (key) {
-      current[key] += (target[key] - current[key]) * .5;
-      if (Math.abs(target[key] - current[key]) > .01) settled = false;
-    });
-
-    if (pointerInside || !settled) {
-      frame.style.transform = "perspective(720px) rotateX(" + current.tiltX + "deg) rotateY(" +
-        current.tiltY + "deg) translate3d(" + current.panX + "px, " + current.panY + "px, " +
-        (pointerInside ? 32 : 0) + "px)";
-      frame.style.setProperty("--reflection-shift-x", current.reflectX + "px");
-      frame.style.setProperty("--reflection-shift-y", current.reflectY + "px");
-    } else {
-      frame.style.transform = "";
-      frame.style.removeProperty("--reflection-shift-x");
-      frame.style.removeProperty("--reflection-shift-y");
-      frame.style.removeProperty("--shine-x");
-      frame.style.removeProperty("--shine-y");
-    }
-
-    if (!settled) motionFrame = window.requestAnimationFrame(easePortrait);
-  }
-
-  function requestPortraitEase() {
-    if (!motionFrame) motionFrame = window.requestAnimationFrame(easePortrait);
-  }
-
-  if (frame) {
-    frame.addEventListener("pointerenter", function () {
-      frameBounds = frame.getBoundingClientRect();
-    });
-    frame.addEventListener("pointermove", function (event) {
-      if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (!frameBounds) frameBounds = frame.getBoundingClientRect();
-      var x = Math.max(-1, Math.min(1, ((event.clientX - frameBounds.left) / frameBounds.width - .5) * 2));
-      var y = Math.max(-1, Math.min(1, ((event.clientY - frameBounds.top) / frameBounds.height - .5) * 2));
-      pointerInside = true;
-      target.tiltX = -y * 30;
-      target.tiltY = x * 34;
-      target.panX = x * 24;
-      target.panY = y * 22;
-      target.reflectX = -x * 22;
-      target.reflectY = -y * 18;
-      frame.style.setProperty("--shine-x", (x * 100) + "%");
-      frame.style.setProperty("--shine-y", (y * 100) + "%");
-      requestPortraitEase();
-    });
-    frame.addEventListener("pointerleave", function () {
-      pointerInside = false;
-      frameBounds = null;
-      Object.keys(target).forEach(function (key) { target[key] = 0; });
-      requestPortraitEase();
-    });
-  }
-
   if (button && count && status) {
     button.addEventListener("click", function () {
       bruhs += 1;

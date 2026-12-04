@@ -16,88 +16,32 @@
 <meta property="og:url" content="https://vhsgreed.win/blog/obs-overlay-from-scratch/">
 <meta property="og:image" content="https://vhsgreed.win/blog/obs-overlay-from-scratch/img/overlay-in-obs.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/board.css">
 <style>
-  html { background: #f6f6f6; }
-  * { box-sizing: border-box; }
-  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato,
-         "Helvetica Neue", Arial, sans-serif; color: #202122; max-width: 60rem; margin: 0 auto;
-         padding: 0 1.5rem 2rem; background: #fff; border-left: 1px solid #a7d7f9;
-         border-right: 1px solid #a7d7f9; min-height: 100vh; }
-  nav.top { display: flex; gap: 1.2rem; align-items: baseline; padding: .7rem 0;
-            border-bottom: 1px solid #a2a9b1; font-size: .875rem; }
-  nav.top a:first-child { font: 1.15rem "Linux Libertine", "Georgia", "Times", serif;
-                          color: #202122; }
-  a { color: #0645ad; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:visited { color: #0b0080; }
-  h1, h2 { font-family: "Linux Libertine", "Georgia", "Times", serif; font-weight: normal;
-           border-bottom: 1px solid #a2a9b1; line-height: 1.3; }
-  h1 { font-size: 1.9rem; margin: 1rem 0 .4rem; }
-  h2 { font-size: 1.5rem; margin: 1.6rem 0 .5rem; padding-bottom: .1rem; }
-  h3 { font-size: 1.15rem; margin: 1.2rem 0 .3rem; }
-  p { margin: .5rem 0 .8rem; }
-  ul, ol { padding-left: 1.6rem; }
-  li { margin: .25rem 0; }
-  .lede { font-size: 1.05rem; }
-  .meta { color: #54595d; font-size: .875rem; margin: 0 0 .8rem; }
-  .note { background: #f8f9fa; border: 1px solid #a2a9b1; padding: .5rem .8rem; font-size: .9rem; }
-  .toc { display: inline-block; background: #f8f9fa; border: 1px solid #a2a9b1;
-         padding: .5rem 1rem .6rem; margin: .8rem 0 1rem; font-size: .9rem; }
-  .toc .toctitle { text-align: center; font-weight: bold; margin-bottom: .3rem; }
-  .toc ol { list-style: none; margin: 0; padding: 0; }
-  .toc li { margin: .15rem 0; }
-  .toc .tocnumber { color: #202122; padding-right: .4rem; }
-  sup.ref { font-size: .75em; line-height: 1; white-space: nowrap; }
-  ol.references { font-size: .875rem; padding-left: 2.4rem; }
-  ol.references li { margin: .2rem 0; overflow-wrap: anywhere; }
-  ol.references .host { color: #54595d; }
-  table { border-collapse: collapse; font-size: .9rem; background: #f8f9fa; display: block;
-          overflow-x: auto; margin: 1rem 0; max-width: 100%; }
-  td, th { border: 1px solid #a2a9b1; padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  th { background: #eaecf0; }
-  code, pre { background: #f8f9fa; border: 1px solid #eaecf0; font-family: monospace, monospace; }
-  code { padding: 0 .2rem; }
-  pre { padding: .7rem; overflow-x: auto; font-size: .84rem; line-height: 1.5; }
-  pre code { border: 0; padding: 0; }
-  figure { margin: 1.2rem 0; border: 1px solid #c8ccd1; background: #f8f9fa; padding: .3rem;
-           display: table; max-width: 100%; }
-  figure img { max-width: 100%; height: auto; display: block; }
-  figcaption { font-size: .85rem; color: #202122; padding: .3rem; }
-  .gallery { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-             margin: 1rem 0; }
-  .gallery figure { margin: 0; }
+  /* article-only bits that do not belong in the shared skin */
+  .article .lede { color: var(--post-body); font-size: 14px; }
+  .article .meta { color: var(--muted); font-size: 11px; margin: 0 0 .8rem; }
   .demo-frame { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
-                border: 1px solid #a2a9b1;
+                border: 1px solid var(--border);
                 background-image:
                   linear-gradient(45deg, #d8d8d8 25%, transparent 25%, transparent 75%, #d8d8d8 75%),
                   linear-gradient(45deg, #d8d8d8 25%, #f4f4f4 25%, #f4f4f4 75%, #d8d8d8 75%);
                 background-size: 24px 24px; background-position: 0 0, 12px 12px; }
   .demo-frame iframe { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
                        border: 0; transform-origin: top left; }
-  footer { margin-top: 2.5rem; padding-top: .6rem; border-top: 1px solid #a2a9b1;
-           font-size: .8rem; color: #54595d; }
-  @media (max-width: 720px) {
-    body { border: 0; padding: 0 .9rem 2rem; }
-    .toc { display: block; }
-  }
-  @media (prefers-color-scheme: dark) {
-    html { background: #101418; }
-    body { background: #101418; color: #eaecf0; border-color: #27292d; }
-    a { color: #88a3e8; }
-    a:visited { color: #a799cd; }
-    h1, h2, nav.top { border-color: #54595d; }
-    nav.top a:first-child, .toc .tocnumber, figcaption { color: #eaecf0; }
-    .note, .toc, table, code, pre, figure { background: #1b1e22; border-color: #54595d; }
-    th { background: #27292d; }
-    td, th { border-color: #54595d; }
-    ol.references .host, footer, .meta { color: #a2a9b1; }
-  }
 </style>
 </head>
 <body>
 
-<nav class="top"><a href="/">vhsgreed</a><a href="/blog/">Journal</a><a href="/about/">About</a>
-<a href="/youtube/">Videos</a></nav>
+<header class="board-head">
+  <a class="logo" href="/">vhsgreed</a>
+  <p class="tagline">blog &middot; tested notes</p>
+  <nav class="board-nav">[ <a href="/">Home</a> ] [ <a href="/blog/">Blog</a> ] [ <a href="/about/">About</a> ]
+    [ <a href="/youtube/">Videos</a> ] [ <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a> ]</nav>
+</header>
+<hr class="rule">
+
+<div class="wrap article">
 
 <h1>OBS overlays in plain HTML, CSS and JS, and what actually fails</h1>
 <p class="lede">One file, no build step, and a documented account of which parts of the usual advice
@@ -412,14 +356,13 @@ the streams are on <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a>.<
 </ol>
 
 
-<footer>
-  <p>Written by the operator of <a href="/">vhsgreed</a>.
-  <a href="/youtube/">Videos</a> &middot; <a href="/blog/">Journal</a> &middot;
-  <a href="/about/">About</a> &middot;
+</div>
+
+<footer class="board-foot">
+  <p>vhsgreed.win &middot; <a href="/">Home</a> &middot; <a href="/youtube/">Videos</a> &middot;
+  <a href="/blog/">Blog</a> &middot; <a href="/about/">About</a> &middot;
   <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a></p>
   <p>Corrections welcome: <a href="https://github.com/vhsgreed/vhsgreed.win/blob/main/blog/obs-overlay-from-scratch/index.html">source and history on GitHub</a>.</p>
-  <p>Overlay code is in house HTML, CSS and JS. This page makes no offsite requests; the demo is a
-  local iframe, not an embed.</p>
 </footer>
 
 <script>

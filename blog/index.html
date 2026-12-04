@@ -3,69 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Journal: vhsgreed</title>
+<title>Blog: vhsgreed</title>
 <meta name="description" content="Tested notes on streaming and video tooling: OBS overlays, capture, and the parts that break.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="canonical" href="https://vhsgreed.win/blog/">
-<style>
-  html { background: #f6f6f6; }
-  * { box-sizing: border-box; }
-  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato,
-         "Helvetica Neue", Arial, sans-serif; color: #202122; max-width: 60rem; margin: 0 auto;
-         padding: 0 1.5rem 2rem; background: #fff; border-left: 1px solid #a7d7f9;
-         border-right: 1px solid #a7d7f9; min-height: 100vh; }
-  nav.top { display: flex; gap: 1.2rem; align-items: baseline; padding: .7rem 0;
-            border-bottom: 1px solid #a2a9b1; font-size: .875rem; }
-  nav.top a:first-child { font: 1.15rem "Linux Libertine", "Georgia", "Times", serif;
-                          color: #202122; }
-  a { color: #0645ad; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:visited { color: #0b0080; }
-  h1, h2 { font-family: "Linux Libertine", "Georgia", "Times", serif; font-weight: normal;
-           border-bottom: 1px solid #a2a9b1; line-height: 1.3; }
-  h1 { font-size: 1.9rem; margin: 1rem 0 .4rem; }
-  h2 { font-size: 1.3rem; margin: 1.4rem 0 .3rem; border: 0; }
-  p { margin: .4rem 0 .8rem; }
-  .lede { color: #54595d; }
-  article { border-top: 1px solid #eaecf0; padding: 1rem 0; }
-  article:first-of-type { border-top: 0; }
-  .d { color: #54595d; font-size: .85rem; }
-  footer { margin-top: 2.5rem; padding-top: .6rem; border-top: 1px solid #a2a9b1;
-           font-size: .8rem; color: #54595d; }
-  @media (prefers-color-scheme: dark) {
-    html { background: #101418; }
-    body { background: #101418; color: #eaecf0; border-color: #27292d; }
-    a { color: #88a3e8; }
-    a:visited { color: #a799cd; }
-    h1, h2, nav.top { border-color: #54595d; }
-    nav.top a:first-child { color: #eaecf0; }
-    .lede, .d, footer { color: #a2a9b1; }
-    article { border-color: #27292d; }
-  }
-</style>
+<link rel="stylesheet" href="/css/board.css">
 </head>
 <body>
 
-<nav class="top"><a href="/">vhsgreed</a><a href="/blog/">Journal</a><a href="/about/">About</a>
-<a href="/youtube/">Videos</a></nav>
+<header class="board-head">
+  <a class="logo" href="/">vhsgreed</a>
+  <p class="tagline">tested notes on streaming and video tooling</p>
+  <nav class="board-nav">[ <a href="/">Home</a> ] [ <a href="/blog/">Blog</a> ] [ <a href="/about/">About</a> ]
+    [ <a href="/youtube/">Videos</a> ] [ <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a> ]</nav>
+</header>
+<hr class="rule">
 
-<h1>Journal</h1>
-<p class="lede">Tested notes on streaming and video tooling. Where a claim is measured, the measurement
-is in the article. Where it is not measured, the article says so.</p>
+<div class="wrap">
 
-<article>
-  <h2><a href="obs-overlay-from-scratch/">OBS overlays in plain HTML, CSS and JS, and what actually fails</a></h2>
-  <p>What the Browser Source settings really do, what breaks when the source is a local file, how a
-  chat widget can work without a hosted page, and what offline costs against renting.</p>
-  <p class="d">3 December 2026, corrected the same day</p>
-</article>
+  <h1 class="page-title">Blog</h1>
+  <p class="page-intro">Where a claim is measured, the measurement is in the article. Where it is not
+  measured, the article says so.</p>
 
-<footer>
+  <article class="post">
+    <div class="post-head">
+      <span class="subject"><a href="obs-overlay-from-scratch/">OBS overlays in plain HTML, CSS and JS, and what actually fails</a></span>
+      <span class="name">vhsgreed</span>
+      <span class="date">2026-12-03</span>
+    </div>
+    <p class="post-body">What the Browser Source settings really do, what breaks when the source is a
+    local file, how a chat widget can work without a hosted page, and what offline costs against renting.</p>
+    <div class="post-foot">corrected the same day &middot; <a href="obs-overlay-from-scratch/">read</a></div>
+  </article>
+
+</div>
+
+<footer class="board-foot">
   <p>vhsgreed.win &middot; <a href="/">Home</a> &middot; <a href="/youtube/">Videos</a> &middot;
-  <a href="/about/">About</a></p>
+  <a href="/blog/">Blog</a> &middot; <a href="/about/">About</a> &middot;
+  <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a></p>
 </footer>
 
 </body>

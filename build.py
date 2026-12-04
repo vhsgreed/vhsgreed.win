@@ -1,0 +1,85 @@
+"""Assemble the parts of every page that must not drift.
+
+Only two regions are owned by this script: the nav line and the footer links line.
+Each page marks them like this:
+
+    <!--#nav-->
+      <nav class="board-nav">...</nav>
+    <!--/#nav-->
+
+    <!--#footer-->
+      <p>...</p>
+    <!--/#footer-->
+
+Anything outside those markers is hand-written and this script never touches it.
+That is deliberate: a page keeps its own copy, tagline, aside or PIG, and only the
+navigation and footer links come from one place.
+
+    python3 build.py            # sync every page
+    python3 build.py --check    # exit 1 if any page has drifted, change nothing
+"""
+import argparse
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PARTIALS = os.path.join(ROOT, "_partials")
+SKIP_DIRS = {"_partials", "node_modules", ".git", "css", "img", "js", "vendor"}
+REGIONS = {"nav": "nav.html", "footer": "footer.html"}
+
+PAGE_MARKER = re.compile(r"<!--#(nav|footer)-->(.*?)<!--/#(?:nav|footer)-->", re.S)
+
+
+def pages():
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            if name.endswith(".html"):
+                yield os.path.join(dirpath, name)
+
+
+def partial(name, indent="  "):
+    path = os.path.join(PARTIALS, name)
+    body = open(path, encoding="utf-8").read().strip("\n")
+    return "\n".join(indent + line if line.strip() else line for line in body.splitlines())
+
+
+def sync(text, name):
+    """Replace each marked region's contents with the partial, keeping the markers."""
+    def repl(m):
+        region = m.group(1)
+        current = m.group(2)
+        indent_match = re.search(r"\n([ \t]+)\S", current)
+        indent = indent_match.group(1) if indent_match else "  "
+        body = "\n" + partial(REGIONS[region], indent) + "\n"
+        return f"<!--#{region}-->{body}<!--/#{region}-->"
+    return PAGE_MARKER.sub(repl, text)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="report drift, write nothing")
+    args = ap.parse_args()
+    changed, missing = [], []
+    for page in sorted(pages()):
+        text = open(page, encoding="utf-8").read()
+        if not PAGE_MARKER.search(text):
+            missing.append(os.path.relpath(page, ROOT))
+            continue
+        new = sync(text, page)
+        if new != text:
+            changed.append(os.path.relpath(page, ROOT))
+            if not args.check:
+                open(page, "w", encoding="utf-8").write(new)
+    if missing:
+        print("no markers (skipped):", ", ".join(missing))
+    if args.check:
+        print(("drift: " + ", ".join(changed)) if changed else "in sync")
+        return 1 if changed else 0
+    print(("updated: " + ", ".join(changed)) if changed else "already in sync")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

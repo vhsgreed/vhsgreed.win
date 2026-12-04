@@ -18,27 +18,8 @@
 <link rel="stylesheet" href="/css/board.css">
 <style>
   .about-card { text-align: center; }
-
-  /* 3D stage: the bubble. Pointer is tracked across the whole window. */
-  .stage { position: relative; width: 100%; height: clamp(320px, 44vw, 520px); overflow: hidden; }
-  .stage canvas { display: block; width: 100% !important; height: 100% !important; }
-  .stage:not(.is-3d) canvas { display: none; }
-
-  /* fallback only: flat portrait, shown when WebGL fails or JS is off */
-  .portrait-frame { position: relative; width: min(280px, 72vw); aspect-ratio: 1; margin: 1rem auto 1.2rem;
-                    padding: 9px; border-radius: 50%;
-                    background: conic-gradient(from 220deg, #553b2d, #f8e7c7 12%, #9d7554 23%,
-                      #392b25 38%, #e8d2b0 52%, #76543d 70%, #f5e4c6 84%, #553b2d);
-                    box-shadow: 0 16px 30px rgba(0,0,0,.38),
-                      inset 0 2px 3px rgba(255,255,255,.8), inset 0 -4px 7px rgba(0,0,0,.7); }
-  .portrait-frame::before { position: absolute; z-index: 2; inset: 3px; border: 1px solid rgba(255,255,255,.55);
-                            border-radius: inherit; content: ""; pointer-events: none; }
-  .portrait { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%;
-              background: #25201c; }
-  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .portrait .monkey { clip-path: polygon(0 0, 41.2% 0, 58.8% 100%, 0 100%); }
-  .sky-reflection { position: absolute; inset: -18%; background: url("img/skybox-reflection.png") center / cover;
-                    opacity: .28; mix-blend-mode: screen; pointer-events: none; }
+  .portrait { width: 64px; height: 64px; margin: 1rem auto 1.2rem; overflow: hidden; border-radius: 50%; }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   .lede { max-width: 28rem; margin: .4rem auto 1rem; color: var(--post-body); font-size: 1.05rem;
           font-weight: 800; line-height: 1.4; }
@@ -71,17 +52,11 @@
       <span class="no">No.1</span>
     </div>
 
-    <div class="stage" id="stage">
-      <div class="portrait-frame" id="fallback">
-        <div class="portrait">
-          <img src="img/me.webp" alt="vhsgreed, split diagonally with a monkey" width="640" height="640">
-          <img class="monkey" src="img/monkey.webp" alt="" width="640" height="640">
-          <div class="sky-reflection" aria-hidden="true"></div>
-        </div>
-      </div>
+    <div class="portrait">
+      <img src="img/me.webp" alt="vhsgreed, split diagonally with a monkey" width="640" height="640">
     </div>
 
-    <p class="lede">i am le edgy monkey asset flip hack that makes your life worse than it was before you met it</p>
+    <p class="lede">le edgy monkey asset flip hack that makes your life worse than it was before you met it</p>
 
     <p class="mail"><a href="mailto:vhsgreed@gmail.com">vhsgreed@gmail.com</a></p>
     <p><a href="/youtube/">Videos</a> &middot; <a href="https://www.youtube.com/@vhsgreed">YouTube</a>
@@ -94,7 +69,7 @@
       <span class="sr-only" id="bruh-status" aria-live="polite"></span>
     </div>
 
-    <div class="post-foot">&gt;&gt;about (no replies)</div>
+    <div class="post-foot">&gt;&gt;about</div>
   </article>
 
 </div>
@@ -104,20 +79,25 @@
   <a href="/youtube/">Videos</a> &middot; <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a></p>
 </footer>
 
-<script src="vendor/three.min.js"></script>
-<script src="js/portrait3d.js?v=5"></script>
 <script>
 (function () {
   "use strict";
   var button = document.getElementById("bruh");
   var count = document.getElementById("bruh-count");
   var status = document.getElementById("bruh-status");
+  var sound = new Audio("bruh.mp3");
+  sound.preload = "auto";
   var bruhs = 0;
   if (button && count && status) {
     button.addEventListener("click", function () {
       bruhs += 1;
       count.textContent = bruhs + (bruhs === 1 ? " bruh" : " bruhs");
-      status.textContent = "Bruh count: " + bruhs;
+      var effect = sound.cloneNode();
+      effect.play().then(function () {
+        status.textContent = "Bruh count: " + bruhs;
+      }).catch(function () {
+        status.textContent = "Bruh count: " + bruhs + ". The bruh sound could not play.";
+      });
     });
   }
 })();

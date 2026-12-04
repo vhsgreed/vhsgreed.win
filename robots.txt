@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /youtube-kun
+Disallow: /youtube-kun-privacy
+Disallow: /youtube-kun-tos
+
+Sitemap: https://vhsgreed.win/sitemap.xml

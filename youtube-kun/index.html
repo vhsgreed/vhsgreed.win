@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>youtube-kun — personal video publishing tool</title>
+<meta name="description" content="youtube-kun is a single-user tool that publishes videos to its operator's own YouTube channel and reads that channel's analytics.">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 44rem; padding: 3rem 1.25rem 5rem;
+         font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8ea; background: #101216; } a { color: #7fb0ff; } code { background: #1c2029; } }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.2rem; }
+  .sub { color: #666; margin: 0 0 2rem; }
+  @media (prefers-color-scheme: dark) { .sub { color: #9aa2b1; } }
+  ul { padding-left: 1.2rem; }
+  li { margin: .35rem 0; }
+  code { background: #f2f2f4; padding: .1rem .35rem; border-radius: 4px; font-size: .92em; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; font-size: .9rem; color: #666; }
+  @media (prefers-color-scheme: dark) { footer { border-color: #2a2f3a; color: #9aa2b1; } }
+</style>
+</head>
+<body>
+<h1>youtube-kun</h1>
+<p class="sub">A private, single-user tool for publishing and measuring videos on one YouTube channel.</p>
+
+<h2>What this application is</h2>
+<p><strong>youtube-kun</strong> is a personal command-line tool written and operated by Karl Sundström.
+It helps produce videos from recorded gameplay and publishes them to one YouTube channel that the
+operator owns: <a href="https://www.youtube.com/@vhsgreed">@vhsgreed</a>.</p>
+
+<p>It is <strong>not a public service and has no user accounts</strong>. There is no sign-up, no
+dashboard for third parties, and no way for anyone other than the operator to authorise it. The
+operator authorises it once, with their own Google account, through Google's standard OAuth consent
+screen.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li>Uploads video files that the operator has produced to the operator's own channel, with titles,
+      descriptions, tags, thumbnails and scheduled publish times.</li>
+  <li>Reads that channel's own YouTube Analytics and bulk reports to record how each video performed
+      (views, watch time, impressions, click-through rate, subscribers gained).</li>
+  <li>Stores those numbers in a small local database on the operator's computer so that successive
+      videos can be compared.</li>
+</ul>
+
+<h2>Google APIs used</h2>
+<ul>
+  <li>YouTube Data API v3 — to upload videos and read metadata for the operator's own videos.</li>
+  <li>YouTube Analytics API — to read aggregate performance figures for the operator's own channel.</li>
+  <li>YouTube Reporting API — to download bulk reports for the operator's own channel.</li>
+</ul>
+<p>Every one of these calls is scoped to the operator's own channel. The tool does not access any
+other channel's data, does not read other users' information, and does not interact with viewers.</p>
+
+<h2>Privacy</h2>
+<p>What is collected, where it is stored and how it is deleted is described in full in the
+<a href="/youtube-kun-privacy">privacy policy</a>.</p>
+
+<h2>Contact</h2>
+<p>Karl Sundström — <a href="mailto:lillerik.sund@gmail.com">lillerik.sund@gmail.com</a></p>
+
+<footer>
+  <p>Last updated 2 December 2026. This page contains no cookies, no trackers and no analytics.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OBS overlay: html, css and js, no libraries</title>
+<!-- 1920x1080, transparent. Paste this path into an OBS Browser Source with width 1920,
+     height 1080, "Shutdown source when not visible" off. Nothing here is fetched from the
+     network except this file. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #fff;
+         -webkit-font-smoothing: antialiased; }
+
+  /* every widget gets its own corner and its own layer, so one repainting cannot tear another */
+  .layer { position: absolute; will-change: transform, opacity; }
+
+  /* 1. chat, bottom left */
+  #chat { left: 40px; bottom: 260px; width: 560px; display: flex; flex-direction: column;
+          gap: 6px; justify-content: flex-end; max-height: 520px; }
+  .msg { display: flex; gap: 10px; align-items: baseline; padding: 8px 14px;
+         background: rgba(10, 12, 16, .93); border-left: 3px solid #ff0033; border-radius: 4px;
+         font-size: 24px; line-height: 1.3; transform-origin: left center;
+         animation: slideIn .32s cubic-bezier(.2, .9, .2, 1) both; }
+  .msg .who { font-weight: 700; color: #8fd0ff; flex: 0 0 auto; }
+  .msg .what { color: #e8e8ea; word-break: break-word; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-24px) scale(.97); }
+                       to   { opacity: 1; transform: none; } }
+
+  /* 2. latest follower, top left */
+  #follow { left: 40px; top: 40px; padding: 16px 22px; min-width: 340px;
+            background: linear-gradient(135deg, rgba(145, 70, 255, .92), rgba(90, 40, 180, .92));
+            border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+            transform: translateY(-140%); transition: transform .45s cubic-bezier(.2, .9, .2, 1); }
+  #follow.on { transform: none; }
+  #follow .k { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+  #follow .v { font-size: 34px; font-weight: 800; margin-top: 4px; }
+
+  /* 3. session clock, top right */
+  #clock { right: 40px; top: 40px; padding: 12px 20px; border-radius: 8px;
+           background: rgba(12, 14, 18, .72); font-variant-numeric: tabular-nums;
+           font-size: 30px; font-weight: 700; letter-spacing: .04em; }
+  #clock .lbl { font-size: 14px; font-weight: 600; letter-spacing: .16em; color: #9aa2b1;
+                text-transform: uppercase; margin-right: 12px; }
+
+  /* OBS composites this over the game at 60 fps. Anything that repaints every frame is expensive,
+     so the only continuous animation is a transform on a small element. */
+  #pulse { position: absolute; right: 40px; bottom: 40px; width: 14px; height: 14px;
+           border-radius: 50%; background: #ff0033;
+           animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; }
+                     50% { transform: scale(1.6); opacity: .45; } }
+
+  /* people who ask for reduced motion get a still overlay rather than a jumping one */
+  @media (prefers-reduced-motion: reduce) {
+    .msg, #pulse { animation: none; }
+    #follow { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layer" id="follow" aria-live="polite">
+  <div class="k">new follower</div>
+  <div class="v" id="followName">someone</div>
+</div>
+
+<div class="layer" id="clock"><span class="lbl">live</span><span id="elapsed">0:00:00</span></div>
+
+<div class="layer" id="chat" aria-live="polite"></div>
+<div class="layer" id="pulse"></div>
+
+<script>
+// No framework, no build step, no network. Four small pieces of state, each rendered by a
+// function that replaces only what changed.
+(() => {
+  "use strict";
+
+  // --- chat -------------------------------------------------------------------------------
+  const chat = document.getElementById("chat");
+  const NAMES = ["gurth", "karl", "freshie", "zomber", "the_driver", "helo_spotter"];
+  const LINES = [
+    "he is in the tree again",
+    "third guy this hour",
+    "how is he seeing that",
+    "shot came from nowhere",
+    "pig loot is real",
+    "ran 6 km for a can of beans",
+    "that was not footsteps",
+    "labelled as food lmao",
+    "kernel anti cheat btw",
+    "1500 metres, sure"
+  ];
+
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  function addMessage(who, what) {
+    const row = document.createElement("div");
+    row.className = "msg";
+    const n = document.createElement("span");
+    n.className = "who";
+    n.textContent = who + ":";
+    const t = document.createElement("span");
+    t.className = "what";
+    t.textContent = what;
+    row.append(n, t);
+    chat.append(row);
+    // keep the DOM small: an overlay left running for six hours must not grow without bound
+    while (chat.children.length > 7) chat.firstElementChild.remove();
+  }
+
+  function tickChat() {
+    addMessage(pick(NAMES), pick(LINES));
+    setTimeout(tickChat, 1400 + Math.random() * 2600);
+  }
+  tickChat();
+
+  // --- follower alert ---------------------------------------------------------------------
+  const follow = document.getElementById("follow");
+  const followName = document.getElementById("followName");
+
+  function showFollow(name) {
+    followName.textContent = name;
+    follow.classList.add("on");
+    setTimeout(() => follow.classList.remove("on"), 5000);
+  }
+  setTimeout(() => showFollow("spawnpeeker"), 3000);
+  setTimeout(() => showFollow("pelar_plockaren"), 14000);
+
+  // --- session clock ----------------------------------------------------------------------
+  const started = Date.now();
+  const elapsed = document.getElementById("elapsed");
+  const two = (n) => String(n).padStart(2, "0");
+
+  setInterval(() => {
+    const s = Math.floor((Date.now() - started) / 1000);
+    elapsed.textContent = `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+  }, 1000);
+})();
+</script>
+</body>
+</html>

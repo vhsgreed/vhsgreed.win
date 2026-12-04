@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — youtube-kun</title>
+<meta name="description" content="Privacy policy for youtube-kun, a single-user tool that publishes to its operator's own YouTube channel.">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 44rem; padding: 3rem 1.25rem 5rem;
+         font: 16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8ea; background: #101216; } a { color: #7fb0ff; } code { background: #1c2029; } }
+  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .3rem; }
+  h2 { font-size: 1.1rem; margin-top: 2.1rem; }
+  .sub { color: #666; margin: 0 0 2rem; }
+  @media (prefers-color-scheme: dark) { .sub { color: #9aa2b1; } }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  @media (prefers-color-scheme: dark) { th, td { border-color: #2a2f3a; } }
+  ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; font-size: .9rem; color: #666; }
+  @media (prefers-color-scheme: dark) { footer { border-color: #2a2f3a; color: #9aa2b1; } }
+</style>
+</head>
+<body>
+<h1>Privacy policy</h1>
+<p class="sub">youtube-kun · last updated 2 December 2026</p>
+
+<h2>1. Who this covers</h2>
+<p><strong>youtube-kun</strong> is a private, single-user application operated by Karl Sundström
+(contact: <a href="mailto:lillerik.sund@gmail.com">lillerik.sund@gmail.com</a>). It is not offered to
+the public, has no user accounts, and is authorised by exactly one person: its operator, using their
+own Google account.</p>
+
+<h2>2. What data the application accesses</h2>
+<table>
+  <tr><th>Data</th><th>Source</th><th>Why</th></tr>
+  <tr><td>OAuth access and refresh tokens for the operator's Google account</td>
+      <td>Google OAuth consent, granted by the operator</td>
+      <td>To call Google APIs on the operator's behalf without asking them to sign in each time</td></tr>
+  <tr><td>The operator's own YouTube channel and video metadata (titles, descriptions, tags, privacy, publish times)</td>
+      <td>YouTube Data API v3</td><td>To upload videos and to read back what was published</td></tr>
+  <tr><td>Aggregate performance figures for that channel (views, watch time, average view duration, impressions, click-through rate, subscribers gained)</td>
+      <td>YouTube Analytics and Reporting APIs</td><td>To measure how each published video performed</td></tr>
+  <tr><td>Video files, audio tracks, transcripts and thumbnails produced by the operator</td>
+      <td>The operator's own computer</td><td>To edit and upload the operator's own videos</td></tr>
+</table>
+<p>No other data is collected. In particular the application does not collect viewer identities,
+viewer comments, email addresses of any third party, location data, device identifiers, or information
+about any YouTube channel other than the operator's own.</p>
+
+<h2>3. Where data is stored</h2>
+<ul>
+  <li>OAuth tokens are stored in a file readable only by the operator's user account on the operator's
+      own computer, with file permissions <code>0600</code>.</li>
+  <li>Channel statistics and video records are stored in a local SQLite database on the same computer.</li>
+  <li>Video files and rendered outputs remain on the operator's own disks.</li>
+</ul>
+<p>Nothing is uploaded to any server controlled by the operator or by a third party. There is no
+cloud component, no hosted database and no remote backup of this data.</p>
+
+<h2>4. How data is used</h2>
+<p>Solely to (a) publish the operator's own videos to the operator's own channel, and (b) compute the
+operator's own performance statistics. Data is never used for advertising, never sold, never rented,
+never shared with data brokers, and never used to train machine-learning models.</p>
+
+<h2>5. Sharing</h2>
+<p>The application does not share data with anyone. It is not a service with other users, and it has
+no integrations that transmit this data to third parties. Requests go only to Google's own API
+endpoints.</p>
+
+<h2>6. Retention and deletion</h2>
+<ul>
+  <li>Tokens are kept until the operator revokes access or deletes the local token file.</li>
+  <li>Statistics and video records are kept until the operator deletes the local database.</li>
+  <li>Deleting the local database and token file removes all data the application holds. Nothing
+      survives elsewhere, because nothing is stored elsewhere.</li>
+  <li>Videos already published to YouTube are governed by the operator's YouTube account and can be
+      removed in YouTube Studio.</li>
+</ul>
+
+<h2>7. The operator's control over access</h2>
+<p>Access can be revoked at any time at
+<a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
+Revoking access immediately stops the application from making any further API calls. There is no
+secondary account system to cancel.</p>
+
+<h2>8. Security</h2>
+<p>Tokens are held only on the operator's machine with restrictive file permissions. All API traffic
+uses HTTPS to Google's endpoints. The application does not expose a network service and does not
+accept connections from the internet.</p>
+
+<h2>9. Google API Services User Data Policy</h2>
+<p>Use of information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User
+Data Policy</a>, including its <strong>Limited Use</strong> requirements. Specifically: data obtained
+through Google APIs is used only to provide the features described above; it is not transferred to
+others except as necessary to provide those features or as required by law; it is not used for
+advertising; and it is not used to develop, improve or train generalised or non-personalised
+artificial-intelligence or machine-learning models.</p>
+
+<h2>10. YouTube terms</h2>
+<p>Use of YouTube data through this application is also subject to the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
+<a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>11. Children</h2>
+<p>The application is not directed at children and collects no data from anyone other than its
+operator.</p>
+
+<h2>12. Cookies and tracking</h2>
+<p>This website and the application set no cookies and use no analytics, advertising or tracking
+scripts of any kind.</p>
+
+<h2>13. Changes to this policy</h2>
+<p>If the application's data handling changes, this page is updated and its date above changes. Because
+the application has one user, who is also its operator, changes take effect immediately.</p>
+
+<h2>14. Contact</h2>
+<p>Questions about this policy: <a href="mailto:lillerik.sund@gmail.com">lillerik.sund@gmail.com</a>.</p>
+
+<footer><p><a href="/youtube-kun">Application description</a> · <a href="/youtube-kun-tos">Terms of service</a></p></footer>
+</body>
+</html>

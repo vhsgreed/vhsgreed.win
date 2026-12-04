@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About: vhsgreed</title>
+<meta name="description" content="vhsgreed makes DayZ videos and streams. One continuous character run, full sessions on YouTube, live on Twitch. Business: vhsgreed@gmail.com">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="canonical" href="https://vhsgreed.win/about/">
+<meta property="og:title" content="About: vhsgreed">
+<meta property="og:description" content="i am youtuber. Business: vhsgreed@gmail.com">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://vhsgreed.win/about/">
+<meta property="og:image" content="https://vhsgreed.win/about/img/monkey.webp">
+<style>
+  :root { color-scheme: dark; --green: #2f4a2a; --green2: #3f6234; --brown: #4a3320; --brown2: #6b4a2a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1116; color: #e8e8ea; padding: 2.5rem 1.25rem 5rem;
+         font: 17px/1.7 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 38rem; margin: 0 auto; }
+  a { color: #7fb0ff; }
+  h1 { font-size: 2rem; letter-spacing: -.02em; margin: 0 0 2rem; }
+
+  /* the stage is a circle, so the halves slide out of frame rather than past a rectangle edge */
+  .stage { position: relative; width: min(420px, 78vw); aspect-ratio: 1; margin: 0 auto 1.6rem;
+           border-radius: 50%; overflow: hidden; background: #161a22;
+           box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 0 1px #2a3140; }
+
+  .face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+          transform: scale(1.06); }
+
+  /* the monkey is the curtain: two halves of one image that part from the middle. No separate
+     gradient panel, because a curtain you cannot see through is still just a cover. */
+  .half { position: absolute; top: 0; width: 50.2%; height: 100%;
+          background-image: url(img/monkey.webp); background-size: 200% 100%;
+          transition: transform 1.05s cubic-bezier(.3, .9, .2, 1), opacity .6s ease .55s;
+          will-change: transform; z-index: 2; }
+  .half.l { left: 0; background-position: 0 0; transform-origin: left center;
+            border-radius: 50% 0 0 50%; }
+  .half.r { right: 0; background-position: 100% 0; transform-origin: right center;
+            border-radius: 0 50% 50% 0; }
+  .stage.show .half.l { transform: translateX(-46%) rotate(-9deg); opacity: 0; }
+  .stage.show .half.r { transform: translateX(46%) rotate(9deg); opacity: 0; }
+
+  /* the button sits under the stage; it disappears once the curtain is called */
+  .row { text-align: center; }
+  button { font: inherit; font-weight: 650; padding: .7rem 1.3rem; border-radius: 7px;
+           border: 1px solid #2c3341; background: var(--green2); color: #fff; cursor: pointer;
+           transition: opacity .3s ease, transform .2s ease; }
+  button:hover { transform: translateY(-1px); }
+  button:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 3px; }
+  .stage.show ~ .row button { opacity: 0; pointer-events: none; }
+
+  .lede { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; margin: 2.2rem 0 .2rem;
+          opacity: 0; transform: translateY(8px);
+          transition: opacity .6s ease .5s, transform .6s ease .5s; }
+  .stage.show ~ .lede, .stage.show ~ .body { opacity: 1; transform: none; }
+  .body { opacity: 0; transform: translateY(8px);
+          transition: opacity .6s ease .62s, transform .6s ease .62s; }
+  .body p { color: #d5dae3; }
+  .mail { font-size: 1.05rem; }
+  .mail a { font-weight: 650; }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid #232936;
+           color: #6f7787; font-size: .88rem; }
+
+  /* people who ask for reduced motion get the reveal instantly, not a 2 second skirt of curtains */
+  @media (prefers-reduced-motion: reduce) {
+    .half, .lede, .body { transition: none; }
+  }
+
+  /* one 3D space, not a grid of flat canvases. The camera orbits, so the zones are separate
+     places rather than six things stacked. */
+  .play3d { margin-top: 1.2rem; }
+  .play3d canvas { width: 100%; aspect-ratio: 16/9; display: block; border-radius: 8px;
+                   border: 1px solid #232936; background: #06080c; touch-action: none; }
+
+  /* the scene is 640x360 and the viewport is not, so cover it and let the browser scale up with
+     nearest neighbour. The blockiness is the look, not a limitation. */
+  #bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0;
+        object-fit: cover; image-rendering: pixelated; }
+  /* the middle third of every shot is composed dark, and this keeps the copy legible on the edges */
+  .scrim { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+           background:
+             linear-gradient(to bottom, rgba(5,7,11,.72) 0%, rgba(5,7,11,.10) 22%,
+                             rgba(5,7,11,.10) 62%, rgba(5,7,11,.86) 92%),
+             radial-gradient(ellipse 62% 58% at 50% 46%,
+                       rgba(5,7,11,.95) 0%, rgba(5,7,11,.86) 42%,
+                       rgba(5,7,11,.52) 72%, rgba(5,7,11,.34) 100%); }
+  .wrap { position: relative; z-index: 2; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="640" height="360" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<div class="wrap">
+<h1>About</h1>
+
+<div class="stage" id="stage">
+  <img class="face" src="img/me.webp" alt="vhsgreed" width="640" height="640">
+  <div class="half l" aria-hidden="true"></div>
+  <div class="half r" aria-hidden="true"></div>
+</div>
+
+<div class="row">
+  <button id="call" type="button" aria-controls="stage" aria-expanded="false">call the curtain</button>
+</div>
+
+<p class="lede">i am youtuber</p>
+
+<div class="body">
+  <p class="mail">Business: <a href="mailto:vhsgreed@gmail.com">vhsgreed@gmail.com</a></p>
+  <p><a href="/youtube/">Videos</a> &middot; <a href="https://www.youtube.com/@vhsgreed">YouTube</a>
+  &middot; <a href="https://www.twitch.tv/gurthwoodgripper">Twitch</a> &middot;
+  <a href="/blog/">Blog</a></p>
+</div>
+
+
+<footer>
+  <p>vhsgreed.win &middot; <a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot;
+  <a href="/youtube-kun/">About this tool</a></p>
+</footer>
+
+</div>
+
+<script>
+// No libraries. One class toggle drives the whole animation: every moving part is a transform on an
+// element that already exists, so the browser composites it and nothing reflows.
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage");
+  var button = document.getElementById("call");
+  if (!stage || !button) return;
+
+  function reveal() {
+    stage.classList.add("show");
+    button.setAttribute("aria-expanded", "true");
+    button.blur();
+  }
+
+  button.addEventListener("click", reveal);
+
+  // keyboard users get the same thing, and so does anyone who lands with #open
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      if (document.activeElement === document.body && !stage.classList.contains("show")) {
+        e.preventDefault();
+        reveal();
+      }
+    }
+  });
+  if (location.hash === "#open") reveal();
+})();
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="js/scene3d.js"></script>
+</body>
+</html>

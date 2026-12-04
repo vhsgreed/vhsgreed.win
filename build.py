@@ -1,7 +1,11 @@
 """Assemble the parts of every page that must not drift.
 
-Only two regions are owned by this script: the nav line and the footer links line.
-Each page marks them like this:
+Three regions are owned by this script: the header block, the nav line and the
+footer links line. Each page marks them like this:
+
+    <!--#head-->
+      <header class="board-head">...</header>
+    <!--/#head-->
 
     <!--#nav-->
       <nav class="board-nav">...</nav>
@@ -11,9 +15,9 @@ Each page marks them like this:
       <p>...</p>
     <!--/#footer-->
 
-Anything outside those markers is hand-written and this script never touches it.
-That is deliberate: a page keeps its own copy, tagline, aside or PIG, and only the
-navigation and footer links come from one place.
+The head partial wraps the nav region, so nested regions are filled first.
+Anything outside the markers is hand-written and this
+script never touches it: a page keeps its own body, aside or PIG.
 
     python3 build.py            # sync every page
     python3 build.py --check    # exit 1 if any page has drifted, change nothing
@@ -26,9 +30,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PARTIALS = os.path.join(ROOT, "_partials")
 SKIP_DIRS = {"_partials", "node_modules", ".git", "css", "img", "js", "vendor"}
-REGIONS = {"nav": "nav.html", "footer": "footer.html"}
+REGIONS = {"head": "head.html", "nav": "nav.html", "footer": "footer.html"}
 
-PAGE_MARKER = re.compile(r"<!--#(nav|footer)-->(.*?)<!--/#(?:nav|footer)-->", re.S)
+PAGE_MARKER = re.compile(r"<!--#(head|nav|footer)-->(.*?)<!--/#\1-->", re.S)
 
 
 def pages():
@@ -40,8 +44,12 @@ def pages():
 
 
 def partial(name, indent="  "):
+    """The partial's text, nested regions filled first, every line prefixed by indent."""
     path = os.path.join(PARTIALS, name)
     body = open(path, encoding="utf-8").read().strip("\n")
+    inner = re.compile(r"(?m)^(?P<lead>[ \t]*)<!--#(?P<name>head|nav|footer)-->\n"
+                       r"[ \t]*<!--/#(?P=name)-->")
+    body = inner.sub(lambda m: partial(REGIONS[m.group("name")], m.group("lead")), body)
     return "\n".join(indent + line if line.strip() else line for line in body.splitlines())
 
 

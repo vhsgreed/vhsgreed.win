@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shorts engine, and the ways programmatic animation lies to you</title>
+<meta name="description" content="A framed webcam overlay for vertical Shorts, generated entirely from Python and ffmpeg: the layout numbers, the entry animation, real sub-frame motion blur, and eleven failures that produced streaks, silent audio and a clip that was 0.12 seconds short.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="canonical" href="https://vhsgreed.win/blog/shorts-engine-and-programmatic-animation/">
+<meta property="og:title" content="The Shorts engine, and the ways programmatic animation lies to you">
+<meta property="og:description" content="Easings that cross the screen in one frame, motion blur that is really a Gaussian, audio trimmed by 0.12 s and a pipe 36 pixels too narrow. Building a Shorts overlay without a motion graphics suite.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vhsgreed.win/blog/shorts-engine-and-programmatic-animation/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/css/board.css">
+<style>
+  .article .lede { color: var(--post-body); font-size: 14px; }
+  .article .meta { color: var(--muted); font-size: 11px; margin: 0 0 .8rem; }
+  .article pre { background: #16161a; color: #d8d8d8; padding: .7rem .9rem; overflow-x: auto;
+                 font-size: 12px; line-height: 1.45; border: 1px solid var(--border); }
+  .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 1rem 0; }
+  .article th, .article td { border: 1px solid var(--border); padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  .article th { background: rgba(127,127,127,.12); }
+  .article .warn { border-left: 3px solid #a33; padding: .5rem .8rem; background: rgba(170,51,51,.07); }
+</style>
+</head>
+<body>
+
+<!--#head-->
+  <header class="board-head">
+    <a class="logo" href="/">vhsgreed</a>
+    <p class="tagline">crazy wacky double donk bootylicious fruitalooper gamer guy on the internet tonight live</p>
+    <p class="tagline">you have come to a dark place of the interwebz and it is not safe anymore. turn around.</p>
+    <nav class="board-nav">[ <a href="/">Home</a> ] [ <a href="/blog/">Blog</a> ] [ <a href="/about/">About</a> ]
+      [ <a href="/youtube/">Videos</a> ] [ <a href="https://www.youtube.com/@chasungambols">YouTube</a> ]
+      [ <a href="https://www.twitch.tv/chasungambols">Twitch</a> ]</nav>
+  </header>
+<!--/#head-->
+<hr class="rule">
+
+<div class="wrap article">
+
+<h1>The Shorts engine, and the ways programmatic animation lies to you</h1>
+<p class="lede">A framed webcam overlay for vertical Shorts, built with Python and ffmpeg and no
+motion graphics suite. The animation works. Getting there meant being wrong in eleven separate
+ways, and most of them were silent.</p>
+<p class="meta">Written 6 December 2026. All figures are from the render scripts and the renders they
+produced on this machine.</p>
+
+<div class="toc">
+  <div class="toctitle">Contents</div>
+  <ol>
+    <li><span class="tocnumber">1</span><a href="#shape">The shape of the thing</a></li>
+    <li><span class="tocnumber">2</span><a href="#layout">Layout is geometry, not taste</a></li>
+    <li><span class="tocnumber">3</span><a href="#easing">An easing curve is not motion design</a></li>
+    <li><span class="tocnumber">4</span><a href="#blur">Motion blur, or a lie that looks like focus</a></li>
+    <li><span class="tocnumber">5</span><a href="#sound">Sound is not a sync marker</a></li>
+    <li><span class="tocnumber">6</span><a href="#failures">Eleven silent failures</a></li>
+    <li><span class="tocnumber">7</span><a href="#limit">The limit of the illusion</a></li>
+  </ol>
+</div>
+
+<h2 id="shape">1. The shape of the thing</h2>
+
+<p>A vertical Short, 1080x1920. Gameplay sits in a 4:3 window over a blurred field, and a framed
+webcam cuts in over the top of it. The frame is a real object: a 1212x872 gilded picture frame with
+an opening, which the webcam fills. The webcam enters from beyond the right edge, travels, overshoots
+slightly, settles, and then drifts for the rest of the clip.</p>
+
+<p>Everything in that paragraph is produced by Python drawing frames and piping raw video into
+ffmpeg. No After Effects, no keyframe timeline, no graph editor. The webcam and the frame are
+rendered as a <b>transparent overlay sequence</b>, RGBA PNGs the size of the Short, and composited
+onto the gameplay afterwards. That split is the single most useful decision in the build:
+the animation maths never touches the gameplay pixels or the captions, so a change to the wobble
+cannot break the subtitles, and the captions can be re-rendered without re-animating anything.</p>
+
+<h2 id="layout">2. Layout is geometry, not taste</h2>
+
+<p>One JSON file holds every number, and the renderer reads it instead of hard coding anything:</p>
+
+<pre>canvas         1080 x 1920
+gameplay       1000 x 668  at (106, 102)     4:3, over a blurred fill
+frame          1212 x 872                      the gilded frame itself
+opening         992 x 652  at (110, 110)      where the webcam shows through
+overspill      left 4, right 4, top 8, bottom 8</pre>
+
+<p>The overspill numbers exist because the gameplay window is smaller than the opening. Without
+them you get a hairline of background at the frame's inner edge, which reads as a badly cut mat.
+They were measured from the actual frame image, not guessed: load the frame, find the opening, and
+let the layout fall out of the measurement.</p>
+
+<p>The webcam inside the opening is cropped tight on the face and then adjusted with a gilded plate
+and a drop shadow, because a face floating in a frame looks like a hostage video until it has a
+shadow under it.</p>
+
+<h2 id="easing">3. An easing curve is not motion design</h2>
+
+<p>The first entry used <code>easeOutElastic</code> and it looked like a glitch. The reason is in the
+function: it covers about <b>90 percent of the distance in the first 10 percent of its duration</b>.
+At 1.6 seconds that is two frames. The frame crosses the screen between frame one and frame three,
+and what you actually watch is the wobble at the end, disconnected from any travel you can see.</p>
+
+<p>The fix is to stop treating easing as one thing:</p>
+
+<pre>p &lt; split        travel: easeOutCubic from the entry pose to the target
+p &gt;= split       settle: damped elastic offset around the target
+                 (period 0.35 s, decay 8, amplitude 26 px)</pre>
+
+<p>At <code>split = 0.62</code> the frame makes a visible journey and then springs into place. Two
+motions, two curves, one number to tune. The entry pose is 30 degrees of rotation as well as an
+offset, because a frame that swings in reads as an object and a frame that slides in reads as a
+graphic. Rotation is about the frame's centre, so the corners leave the canvas during the swing,
+which is why the overspill and the canvas size have to be known before the animation, not after.</p>
+
+<h2 id="blur">4. Motion blur, or a lie that looks like focus</h2>
+
+<p>A fast moving object without motion blur reads as a cut. The obvious shortcut, a Gaussian blur
+applied to the moving frame, is wrong in a way that is visible immediately: it blurs the frame
+<b>in place</b>, so the object looks out of focus rather than fast. Real blur comes from the shutter
+being open while the object moves.</p>
+
+<p>So each output frame is the average of 16 renders spread across one frame interval:</p>
+
+<pre>frames      48 at 30 fps for a 1.6 s entry
+subframes   16 per output frame
+shutter     0.9 of a frame interval
+cost        48 x 16 = 768 frame renders per variant</pre>
+
+<p>That cost is the reason the entry was tuned as a GIF preview before anything was rendered at
+1080x1920. Seven hundred and sixty eight renders is not a number you want to discover after you have
+already changed your mind about the angle.</p>
+
+<h2 id="sound">5. Sound is not a sync marker</h2>
+
+<p>A creak plays as the frame lands. The source creak had two equal peaks, at 0.67 s and 2.09 s, and
+the second one was cut at source rather than in the timeline: a filter applied once cannot drift.
+The fade starts at 1.35 s so the sound is silent by the time the frame has settled at 1.6 s.</p>
+
+<p>The trap was assuming the creak told us when the frame landed. It does not. Syncing the picture to
+the sound made the entry later and softer, and the note that ended that experiment was to ignore the
+whoosh entirely and fix the settle instead. Sound supports an impact that is already there; it
+cannot supply the timing.</p>
+
+<h2 id="failures">6. Eleven silent failures</h2>
+
+<p>None of these raised an error you could see in a preview. All of them shipped a file that looked
+plausible until it was measured.</p>
+
+<table>
+  <tr><th>#</th><th>Failure</th><th>Symptom and fix</th></tr>
+  <tr><td>1</td><td>Easing curve as the whole motion</td><td>Frame crosses the screen in two frames, only the wobble is visible. Split travel and settle.</td></tr>
+  <tr><td>2</td><td>Gaussian blur as motion blur</td><td>Reads as defocus. Average sub-frames across a shutter interval instead.</td></tr>
+  <tr><td>3</td><td>ffmpeg <code>-shortest</code> on a clip with separate video and audio</td><td>A 4.32 s render came out at 4.20 s, losing 0.12 s off the last word. Set the duration from the frame count.</td></tr>
+  <tr><td>4</td><td>Pipe geometry computed before padding</td><td>Frames written at 880x1080 into a stream declared 916x1116: horizontal streaks on every frame. Compute the canvas size after the margin.</td></tr>
+  <tr><td>5</td><td>Image mode mismatch</td><td>PIL raises <code>images do not match</code> when an RGB frame meets an RGBA canvas. Convert at the boundary.</td></tr>
+  <tr><td>6</td><td>One pass <code>loudnorm</code></td><td>-17.5 LUFS against a -14 target on a 12 s clip, because it adapts while it plays. Two pass, or static gain.</td></tr>
+  <tr><td>7</td><td>Linear <code>loudnorm</code> at the peak ceiling</td><td>When it cannot reach the target it has produced pure silence in testing. Clamp an explicit gain instead.</td></tr>
+  <tr><td>8</td><td>Empty input to a peak measurement</td><td><code>zero-size array to reduction operation maximum</code>: guard the measurement and fall back to -120 dBFS.</td></tr>
+  <tr><td>9</td><td>Library API drift</td><td><code>librosa.filters.mel</code> went keyword only; the mouth animation model called it positionally and died with a type error. Patch the call, do not pin the world.</td></tr>
+  <tr><td>10</td><td>Bundled toolchain paths</td><td><code>ffprobe</code> from a downloaded ffmpeg bundle is not where the script assumed. Use the system binary or resolve the path at runtime.</td></tr>
+  <tr><td>11</td><td>Audio stream order</td><td>Assuming <code>0:a:0</code> is the mic. It was, on this rig, and that is exactly the kind of assumption that survives until the day a source is disabled. Verify per file.</td></tr>
+</table>
+
+<h2 id="limit">7. The limit of the illusion</h2>
+
+<p>The webcam can also be animated from a single still frame with a lip sync model, which is a
+different and much less honest trick: the mouth moves, the rest of the frame is a photograph. On
+this machine a 435 MB checkpoint animates 4.3 seconds of speech in about three minutes of CPU, and
+it looks convincing for roughly as long as you do not look at the eyes.</p>
+
+<p>The eyes never blink. The head never turns. The background never moves, because it is a
+photograph. Once you see it you cannot stop seeing it, which is the same rule that makes every other
+makers' mark in synthetic media so obvious in hindsight and so easy to miss in the moment.</p>
+
+<p class="meta">Previously: <a href="/blog/capture-desktop-webcam-audio-separately/">capturing the
+four streams this engine eats</a>.</p>
+
+</div>
+
+<footer class="board-foot">
+  <!--#footer-->
+  <p>vhsgreed.win &middot; <a href="/">Home</a> &middot; <a href="/youtube/">Videos</a> &middot;
+    <a href="/blog/">Blog</a> &middot; <a href="/about/">About</a> &middot;
+    <a href="https://www.youtube.com/@chasungambols">YouTube</a> &middot;
+    <a href="https://www.twitch.tv/chasungambols">Twitch</a></p>
+  <p><img src="/PINGAS.webp" alt="PINGAS" width="64" height="64" style="object-fit:cover;border:1px solid var(--border)"></p>
+<!--/#footer-->
+</footer>
+
+</body>
+</html>

@@ -56,7 +56,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg) url("/assets/prose-bg-light.svg") center top / cover no-repeat fixed;
+}
+
+@media (prefers-color-scheme: dark) {
+  html { background-image: url("/assets/prose-bg-dark.svg"); }
+}
 
 body {
   margin: 0;
@@ -236,20 +242,4 @@ th { background: var(--panel); color: var(--head); font-size: 11px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-/* ---------- generated prose layer ----------
-   Order-3 Markov prose from the operator's own transcripts, baked into an SVG so it is a
-   background image: crawlers index nothing, screen readers announce nothing. Palette matches
-   the theme, tilt is 3 degrees, ink is one step above the page colour. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/assets/prose-bg-light.svg") center / cover no-repeat;
-}
-
-@media (prefers-color-scheme: dark) {
-  body::before { background-image: url("/assets/prose-bg-dark.svg"); }
 }

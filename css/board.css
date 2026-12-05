@@ -67,7 +67,8 @@ html {
 body {
   margin: 0;
   padding: 0 0 1.5rem;
-  background: var(--bg);
+  /* transparent so the generated prose layer on <html> reads through the page */
+  background: transparent;
   color: var(--text);
   font: 13px/1.45 var(--serif);
   -webkit-text-size-adjust: 100%;

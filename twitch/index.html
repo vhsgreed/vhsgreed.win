@@ -572,7 +572,7 @@
     s.onload = function () { var q = waiting; waiting = null; q.forEach(function (f) { f(); }); };
     s.onerror = function () {
       waiting = null;
-      box.innerHTML = '<div class="gate"><p>The Twitch player could not load. Every tile below links straight to Twitch.</p></div>';
+      box.innerHTML = '<div class="gate"><p>The Twitch player could not load. Disable ad/tracker blockers.</p></div>';
     };
     document.head.appendChild(s);
   }

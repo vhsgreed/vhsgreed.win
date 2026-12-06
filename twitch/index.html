@@ -22,6 +22,10 @@
   .now[hidden] { display: none; }
   .gallery figcaption a { display: inline; padding: 0; border: 0; background: none; }
   .gallery figure a[aria-current] { outline: 2px solid var(--link-hover); }
+  .player > .gate { display: flex; flex-direction: column; align-items: center; justify-content: center;
+                    gap: .8rem; padding: 1rem; text-align: center; color: #ddd; }
+  .gate p { max-width: 30rem; margin: 0; }
+  .gate a { color: #fff; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -44,13 +48,17 @@
     <span class="muted"><!--#twitch-stats-->19 past broadcasts &middot; 99 most viewed clips<!--/#twitch-stats--></span>
   </p>
 
-  <div class="player" id="player"><div id="twitch-embed"></div></div>
+  <div class="player" id="player"><div class="gate">
+    <p>The Twitch player is not loaded yet. Loading it connects your browser to Twitch, which sets
+      its own cookies. <a href="/privacy/#twitch">Privacy</a></p>
+    <button type="button" id="load-live">Load the Twitch player</button>
+  </div></div>
   <p class="now" id="now" hidden>Playing <a id="now-link" href="#"></a> &middot;
     <a href="#player" id="back-live">back to the live channel</a></p>
   <noscript><p class="muted">The player needs JavaScript. Every tile below links straight to Twitch.</p></noscript>
 
   <h2>Past broadcasts</h2>
-  <p class="muted">Click one to play it in the player above. Twitch deletes old broadcasts after a while,
+  <p class="muted">Click one to play it in the player above (that loads Twitch's player and its cookies). Twitch deletes old broadcasts after a while,
     so the oldest tiles here may already be gone.</p>
   <div class="gallery"><!--#twitch-vods-->
   <figure>
@@ -539,11 +547,11 @@
   <!--#footer-->
   <p><a href="https://www.youtube.com/@chasungambols">YouTube (external)</a> &middot;
     <a href="https://www.twitch.tv/chasungambols">Twitch (external)</a></p>
+  <p><a href="/privacy/">Privacy</a></p>
   <p><img src="/PINGAS.webp" alt="PINGAS" width="64" height="64" style="object-fit:cover;border:1px solid var(--border)"></p>
 <!--/#footer-->
 </footer>
 
-<script src="https://embed.twitch.tv/embed/v1.js"></script>
 <script>
 (function () {
   var CHANNEL = "chasungambols";
@@ -551,6 +559,23 @@
   var now = document.getElementById("now");
   var nowLink = document.getElementById("now-link");
   var current = null;
+  var gen = 0;        // newest show() wins if the Twitch script is still loading
+  var waiting = null; // callbacks queued until embed/v1.js has loaded
+
+  // Nothing from Twitch loads until the visitor clicks the button or a tile.
+  function withTwitch(cb) {
+    if (window.Twitch && Twitch.Embed) { cb(); return; }
+    if (waiting) { waiting.push(cb); return; }
+    waiting = [cb];
+    var s = document.createElement("script");
+    s.src = "https://embed.twitch.tv/embed/v1.js";
+    s.onload = function () { var q = waiting; waiting = null; q.forEach(function (f) { f(); }); };
+    s.onerror = function () {
+      waiting = null;
+      box.innerHTML = '<div class="gate"><p>The Twitch player could not load. Every tile below links straight to Twitch.</p></div>';
+    };
+    document.head.appendChild(s);
+  }
 
   function mark(a) {
     if (current) current.forEach(function (el) { el.removeAttribute("aria-current"); });
@@ -561,6 +586,7 @@
   function show(kind, key, title, href) {
     box.innerHTML = "";
     if (kind === "clip") {
+      gen++;
       // Twitch.Embed has no clip mode; clips use the plain iframe player
       var f = document.createElement("iframe");
       f.src = "https://clips.twitch.tv/embed?clip=" + encodeURIComponent(key) +
@@ -575,7 +601,8 @@
       var opts = { width: "100%", height: "100%", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
       if (kind === "vod") { opts.video = key; opts.layout = "video"; }
       else { opts.channel = CHANNEL; opts.layout = "video-with-chat"; opts.autoplay = false; }
-      new Twitch.Embed("twitch-embed", opts);
+      var mine = ++gen;
+      withTwitch(function () { if (mine === gen) new Twitch.Embed("twitch-embed", opts); });
     }
     if (kind === "live") { now.hidden = true; mark(null); }
     else {
@@ -583,9 +610,6 @@
       mark({ kind: kind, key: key });
     }
   }
-
-  if (typeof Twitch === "undefined") return; // script blocked: tiles stay plain links
-  show("live");
 
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest("a[data-vod], a[data-clip]");
@@ -599,7 +623,7 @@
       box.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    if (ev.target.id === "back-live") { ev.preventDefault(); show("live"); }
+    if (ev.target.id === "back-live" || ev.target.id === "load-live") { ev.preventDefault(); show("live"); }
   });
 })();
 </script>

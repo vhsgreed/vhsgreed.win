@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitch: vhsgreed</title>
+<meta name="description" content="vhsgreed live on Twitch as chasungambols, with past broadcasts and clips you can play right here.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="canonical" href="https://vhsgreed.win/twitch/">
+<meta property="og:title" content="Twitch: vhsgreed">
+<meta property="og:description" content="vhsgreed live on Twitch as chasungambols, with past broadcasts and clips.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vhsgreed.win/twitch/">
+<link rel="stylesheet" href="/css/board.css">
+<style>
+  .player { height: clamp(300px, 56vw, 620px); border: 1px solid var(--border); background: #000; }
+  .player > div, .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .now { margin: .4rem 0 0; font-size: 11px; color: var(--muted); }
+  .now[hidden] { display: none; }
+  .gallery figcaption a { display: inline; padding: 0; border: 0; background: none; }
+  .gallery figure a[aria-current] { outline: 2px solid var(--link-hover); }
+</style>
+</head>
+<body>
+
+<!--#head-->
+  <header class="board-head">
+    <a class="logo" href="/">vhsgreed</a>
+    <p class="tagline">crazy wacky double donk bootylicious fruitalooper gamer guy on the internet tonight live</p>
+    <p class="tagline">you have come to a dark place of the interwebz and it is not safe anymore. turn around.</p>
+    <nav class="board-nav">[ <a href="/">Home</a> ] [ <a href="/blog/">Blog</a> ] [ <a href="/about/">About</a> ]
+      [ <a href="/youtube/">Videos</a> ] [ <a href="https://www.youtube.com/@chasungambols">YouTube</a> ]
+      [ <a href="/twitch/">Twitch</a> ]</nav>
+  </header>
+<!--/#head-->
+<hr class="rule">
+
+<div class="wrap">
+
+  <p>
+    <a class="btn" href="https://www.twitch.tv/chasungambols">Open twitch.tv/chasungambols</a>
+    <span class="muted"><!--#twitch-stats-->19 past broadcasts &middot; 99 most viewed clips<!--/#twitch-stats--></span>
+  </p>
+
+  <div class="player" id="player"><div id="twitch-embed"></div></div>
+  <p class="now" id="now" hidden>Playing <a id="now-link" href="#"></a> &middot;
+    <a href="#player" id="back-live">back to the live channel</a></p>
+  <noscript><p class="muted">The player needs JavaScript. Every tile below links straight to Twitch.</p></noscript>
+
+  <h2>Past broadcasts</h2>
+  <p class="muted">Click one to play it in the player above. Twitch deletes old broadcasts after a while,
+    so the oldest tiles here may already be gone.</p>
+  <div class="gallery"><!--#twitch-vods-->
+  <figure>
+    <a href="https://www.twitch.tv/videos/2950075777" data-vod="2950075777"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/b39b9f57d964796ee6bd_chasungambols_317474960980_1796489458//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2950075777" data-vod="2950075777">1 day until i can rename channel, suggestions?</a><br>3h 11m &middot; 7 views &middot; DayZ &middot; 2026-12-05</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2948987699" data-vod="2948987699"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/a98f9741ee0055231f0f_gurthwoodgripper_317373248981_1796400898//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2948987699" data-vod="2948987699">1 day until i can rename channel, suggestions?</a><br>1h 39m &middot; 5 views &middot; DayZ &middot; 2026-12-04</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2945334395" data-vod="2945334395"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/4b42e520a04f4d9ab0b4_gurthwoodgripper_317345568469_1796055505//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2945334395" data-vod="2945334395">Sniffing bandit cracks</a><br>3h 02m &middot; 3 views &middot; DayZ &middot; 2026-11-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2944255332" data-vod="2944255332"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/669577d26662b1514be2_gurthwoodgripper_317337467605_1795955885//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2944255332" data-vod="2944255332">Singing in the rain</a><br>3h 05m &middot; 8 views &middot; DayZ &middot; 2026-11-29</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2943170150" data-vod="2943170150"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/a503e6793fa9675342d9_gurthwoodgripper_317367184598_1795865612//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2943170150" data-vod="2943170150">sucking water bottles and swallowing loads of food</a><br>5h 38m &middot; 11 views &middot; DayZ &middot; 2026-11-28</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2942226507" data-vod="2942226507"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/098c7bcf7940e5c0938e_gurthwoodgripper_317360343126_1795787620//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2942226507" data-vod="2942226507">mari-OH</a><br>55m 25s &middot; 6 views &middot; DayZ &middot; 2026-11-27</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2942149258" data-vod="2942149258"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/f9a6d532721f4d86dd8a_gurthwoodgripper_317321365973_1795778888//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2942149258" data-vod="2942149258">mari-OH</a><br>1h 27m &middot; 7 views &middot; DayZ &middot; 2026-11-27</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2941440881" data-vod="2941440881"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/b8727041f42ddc4a2c5f_gurthwoodgripper_317411080788_1795711619//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2941440881" data-vod="2941440881">mari-OH</a><br>4h 14m &middot; 18 views &middot; DayZ &middot; 2026-11-26</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2921335541" data-vod="2921335541"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/a911c1af2505407754a1_gurthwoodgripper_317177350229_1793990343//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2921335541" data-vod="2921335541">mari-OH</a><br>3h 33m &middot; 9 views &middot; PokéBonk &middot; 2026-11-06</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2915580195" data-vod="2915580195"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/395584bb6b9c4aa9c182_gurthwoodgripper_317134208085_1793432617//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2915580195" data-vod="2915580195">mari-OH</a><br>1h 24m &middot; 4 views &middot; Retro &middot; 2026-10-31</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2910236311" data-vod="2910236311"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/f911515a7365b90f6632_gurthwoodgripper_317128820054_1792912231//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2910236311" data-vod="2910236311">Smile bro, you&#x27;re alive</a><br>2h 46m &middot; 9 views &middot; Retro &middot; 2026-10-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2909653363" data-vod="2909653363"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/b4dd98cac9ff8ca46f05_gurthwoodgripper_317090002517_1792863876//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2909653363" data-vod="2909653363">Sildenafil</a><br>28m 52s &middot; 2 views &middot; COCOON &middot; 2026-10-24</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2904302185" data-vod="2904302185"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/b16b791f9570817d47a6_gurthwoodgripper_317052518101_1792340543//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2904302185" data-vod="2904302185">Seed of Solomon</a><br>2h 03m &middot; 5 views &middot; Retro &middot; 2026-10-18</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2899590026" data-vod="2899590026"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/d606402ed63f523e395c_gurthwoodgripper_317054141910_1791889619//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2899590026" data-vod="2899590026">cucumber is for the salad not the ass</a><br>2h 12m &middot; 9 views &middot; Retro &middot; 2026-10-13</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2898979467" data-vod="2898979467"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/03f7b96abd2555252b2d_gurthwoodgripper_317015429973_1791827449//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2898979467" data-vod="2898979467">country boys make do</a><br>56m 57s &middot; 6 views &middot; Retro &middot; 2026-10-12</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2898978132" data-vod="2898978132"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/af28335c836f114e6a54_gurthwoodgripper_317015419093_1791827360//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2898978132" data-vod="2898978132">country boys make do</a><br>58s &middot; 3 views &middot; Retro &middot; 2026-10-12</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2898976078" data-vod="2898976078"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/46f8889db60540ed6111_gurthwoodgripper_317015395029_1791827212//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2898976078" data-vod="2898976078">country boys make do</a><br>1m 57s &middot; 3 views &middot; Retro &middot; 2026-10-12</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2898129555" data-vod="2898129555"><img src="https://static-cdn.jtvnw.net/cf_vods/dgeft87wbj63p/d3f3bc8a5393c0c0f020_gurthwoodgripper_317009064405_1791742170//thumb/thumb0-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2898129555" data-vod="2898129555">country boys make do</a><br>1h 49m &middot; 12 views &middot; Retro &middot; 2026-10-11</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/videos/2824508210" data-vod="2824508210"><img src="https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/f4d48d969b25975ae82c_1063854584_2824508210_76c94bc8-2597-489e-9bfd-8cd306387428/thumb/index-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/videos/2824508210" data-vod="2824508210">Channel Trailer</a><br>19s &middot; 57 views &middot; 2026-07-20</figcaption>
+  </figure>
+  <!--/#twitch-vods--></div>
+
+  <h2>Clips</h2>
+  <p class="muted">Most viewed first, top hundred or so. The rest are on
+    <a href="https://www.twitch.tv/chasungambols/clips?filter=clips&amp;range=all">Twitch</a>.</p>
+  <div class="gallery"><!--#twitch-clips-->
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BigAcceptableLadiesHotPokket-Ob0QvCnrybeiPyv-" data-clip="BigAcceptableLadiesHotPokket-Ob0QvCnrybeiPyv-"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/95c22005-5622-4358-93ac-723f10f40e73/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BigAcceptableLadiesHotPokket-Ob0QvCnrybeiPyv-" data-clip="BigAcceptableLadiesHotPokket-Ob0QvCnrybeiPyv-">hes what</a><br>5s &middot; 87 views &middot; Just Chatting &middot; 2024-07-24</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CourageousResoluteAnacondaCopyThis-32yo2Hc4nrBY5hZN" data-clip="CourageousResoluteAnacondaCopyThis-32yo2Hc4nrBY5hZN"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b6a0ad35-2f8d-463f-84c2-a4f4c5e04c61/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CourageousResoluteAnacondaCopyThis-32yo2Hc4nrBY5hZN" data-clip="CourageousResoluteAnacondaCopyThis-32yo2Hc4nrBY5hZN">lets get cracking</a><br>5s &middot; 72 views &middot; VALORANT &middot; 2024-09-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CreativeDistinctPistachioTheThing-NnnYzvo0jQUzP6Cz" data-clip="CreativeDistinctPistachioTheThing-NnnYzvo0jQUzP6Cz"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c8296c62-70e1-44ff-be2e-2077e2efacd5/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CreativeDistinctPistachioTheThing-NnnYzvo0jQUzP6Cz" data-clip="CreativeDistinctPistachioTheThing-NnnYzvo0jQUzP6Cz">COOKING STREAM F fever can&#x27;t make it go down drake u gotta help me i need you to cure me man shoutout connor o malley</a><br>26s &middot; 57 views &middot; Just Chatting &middot; 2024-07-22</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/InventiveCrackyPonyRuleFive-klPOjhMgz2FnXZwK" data-clip="InventiveCrackyPonyRuleFive-klPOjhMgz2FnXZwK"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c02128f1-6ba1-4fa0-b801-f3207b00c326/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/InventiveCrackyPonyRuleFive-klPOjhMgz2FnXZwK" data-clip="InventiveCrackyPonyRuleFive-klPOjhMgz2FnXZwK">tongues</a><br>5s &middot; 53 views &middot; VALORANT &middot; 2024-09-26</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/FairStrangeHamsterResidentSleeper-rdN0fssFyt_ngGH2" data-clip="FairStrangeHamsterResidentSleeper-rdN0fssFyt_ngGH2"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1e02abb0-d791-4e1b-851e-900c8826bf48/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/FairStrangeHamsterResidentSleeper-rdN0fssFyt_ngGH2" data-clip="FairStrangeHamsterResidentSleeper-rdN0fssFyt_ngGH2">What&#x27;d u say???</a><br>16s &middot; 51 views &middot; Just Chatting &middot; 2024-08-04</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/FaithfulSecretiveSwanBuddhaBar-ZYYEj0NC8pRCm-xY" data-clip="FaithfulSecretiveSwanBuddhaBar-ZYYEj0NC8pRCm-xY"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/5311e338-b661-434a-805e-b1e6f9da053c/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/FaithfulSecretiveSwanBuddhaBar-ZYYEj0NC8pRCm-xY" data-clip="FaithfulSecretiveSwanBuddhaBar-ZYYEj0NC8pRCm-xY">Kasoyn tryna not to poop his pants</a><br>14s &middot; 50 views &middot; Just Chatting &middot; 2024-07-21</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SuccessfulCulturedGazelleChefFrank-c0MHSd-B37C3QIsW" data-clip="SuccessfulCulturedGazelleChefFrank-c0MHSd-B37C3QIsW"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7a7da947-daa1-4a95-9887-1e3a635c2e35/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SuccessfulCulturedGazelleChefFrank-c0MHSd-B37C3QIsW" data-clip="SuccessfulCulturedGazelleChefFrank-c0MHSd-B37C3QIsW">uh oh</a><br>6s &middot; 41 views &middot; VALORANT &middot; 2024-09-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/JollyInterestingSalmonDxAbomb-UG83iHWmeB4E3j_Z" data-clip="JollyInterestingSalmonDxAbomb-UG83iHWmeB4E3j_Z"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/21297cef-47ce-47d8-9275-0c26e9a548e4/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/JollyInterestingSalmonDxAbomb-UG83iHWmeB4E3j_Z" data-clip="JollyInterestingSalmonDxAbomb-UG83iHWmeB4E3j_Z">XDD</a><br>26s &middot; 31 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/MagnificentSuaveSnoodTwitchRaid-hSamr23yLKDHowJZ" data-clip="MagnificentSuaveSnoodTwitchRaid-hSamr23yLKDHowJZ"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c54e3343-2e5d-442e-b7a0-9dfc5c19402e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/MagnificentSuaveSnoodTwitchRaid-hSamr23yLKDHowJZ" data-clip="MagnificentSuaveSnoodTwitchRaid-hSamr23yLKDHowJZ">kasun_ont</a><br>8s &middot; 28 views &middot; VALORANT &middot; 2024-09-26</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DreamyThoughtfulHerringYee-iEjkl1UlrswsZZM-" data-clip="DreamyThoughtfulHerringYee-iEjkl1UlrswsZZM-"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d7f397d5-9f95-41bf-8732-7dbfef3bf96f/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DreamyThoughtfulHerringYee-iEjkl1UlrswsZZM-" data-clip="DreamyThoughtfulHerringYee-iEjkl1UlrswsZZM-">I HAVE NOTHING ‼️💔💔💔💔</a><br>30s &middot; 20 views &middot; Just Chatting &middot; 2024-08-07</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BloodyInnocentBeeFrankerZ-Oi3s8DrpjnfMcTNG" data-clip="BloodyInnocentBeeFrankerZ-Oi3s8DrpjnfMcTNG"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2c82d25c-c0b2-4341-b03f-5eff6c650b0e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BloodyInnocentBeeFrankerZ-Oi3s8DrpjnfMcTNG" data-clip="BloodyInnocentBeeFrankerZ-Oi3s8DrpjnfMcTNG">kasun_fish</a><br>5s &middot; 20 views &middot; Old School RuneScape &middot; 2024-09-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ManlyHonorablePangolinArgieB8-MVlXEJEOfJcfif0D" data-clip="ManlyHonorablePangolinArgieB8-MVlXEJEOfJcfif0D"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4e88c60f-5f43-482d-ba56-287aba7a51f6/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ManlyHonorablePangolinArgieB8-MVlXEJEOfJcfif0D" data-clip="ManlyHonorablePangolinArgieB8-MVlXEJEOfJcfif0D">s</a><br>30s &middot; 19 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ConsiderateFairSwanNerfBlueBlaster-ZhvkDfeKZwYcEQOd" data-clip="ConsiderateFairSwanNerfBlueBlaster-ZhvkDfeKZwYcEQOd"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8fb98f3f-f22f-4b0e-a800-c1c7238bb7f2/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ConsiderateFairSwanNerfBlueBlaster-ZhvkDfeKZwYcEQOd" data-clip="ConsiderateFairSwanNerfBlueBlaster-ZhvkDfeKZwYcEQOd">Kasun playing risky</a><br>21s &middot; 18 views &middot; Old School RuneScape &middot; 2024-09-08</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GleamingBreakableStapleTooSpicy-6LSWbkPwQThKKM77" data-clip="GleamingBreakableStapleTooSpicy-6LSWbkPwQThKKM77"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2f0f7e86-2eb0-4f21-aba3-6adce69ad40d/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GleamingBreakableStapleTooSpicy-6LSWbkPwQThKKM77" data-clip="GleamingBreakableStapleTooSpicy-6LSWbkPwQThKKM77">breaking and entering</a><br>5s &middot; 17 views &middot; Counter-Strike &middot; 2024-09-10</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/HorribleRenownedLemurPrimeMe-sQQ2ynM2kH9F3a4N" data-clip="HorribleRenownedLemurPrimeMe-sQQ2ynM2kH9F3a4N"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6ed7d550-c787-4303-81bc-4fdb5b19d747/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/HorribleRenownedLemurPrimeMe-sQQ2ynM2kH9F3a4N" data-clip="HorribleRenownedLemurPrimeMe-sQQ2ynM2kH9F3a4N">4k</a><br>16s &middot; 17 views &middot; Counter-Strike &middot; 2024-09-11</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/TentativeTransparentSnailBloodTrail-qwWuWBS1za9XjMxf" data-clip="TentativeTransparentSnailBloodTrail-qwWuWBS1za9XjMxf"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6ffd6565-4c89-4ca1-8ddd-19d893d33c50/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/TentativeTransparentSnailBloodTrail-qwWuWBS1za9XjMxf" data-clip="TentativeTransparentSnailBloodTrail-qwWuWBS1za9XjMxf">zesty roblox streamer pt. 2</a><br>28s &middot; 15 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DeliciousCovertShrimpAMPTropPunch-O-yEIu6wTFt0X4tr" data-clip="DeliciousCovertShrimpAMPTropPunch-O-yEIu6wTFt0X4tr"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/327291ac-51b0-4609-a6db-a8b3ccec8a32/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DeliciousCovertShrimpAMPTropPunch-O-yEIu6wTFt0X4tr" data-clip="DeliciousCovertShrimpAMPTropPunch-O-yEIu6wTFt0X4tr">zesty roblox streamer pt. 2</a><br>30s &middot; 14 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/TentativeConsiderateEggplantBatChest-ltLCgGoBTzLS2xpU" data-clip="TentativeConsiderateEggplantBatChest-ltLCgGoBTzLS2xpU"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/828a78cb-1189-43f7-af3a-36b1fa919ce1/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/TentativeConsiderateEggplantBatChest-ltLCgGoBTzLS2xpU" data-clip="TentativeConsiderateEggplantBatChest-ltLCgGoBTzLS2xpU">zesty roblox streamer pt. 2</a><br>28s &middot; 14 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CrunchyMoistDolphinWoofer-pvXSh5oVhXv57HoK" data-clip="CrunchyMoistDolphinWoofer-pvXSh5oVhXv57HoK"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a160dc75-32be-4511-9af4-9c9eefabf9dc/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CrunchyMoistDolphinWoofer-pvXSh5oVhXv57HoK" data-clip="CrunchyMoistDolphinWoofer-pvXSh5oVhXv57HoK">zesty roblox streamer pt. 2</a><br>30s &middot; 14 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DepressedMoralMochaUWot-tXV8c6UF-4slYjv5" data-clip="DepressedMoralMochaUWot-tXV8c6UF-4slYjv5"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d59294ca-a20e-47e4-a76e-44ae54ca0a66/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DepressedMoralMochaUWot-tXV8c6UF-4slYjv5" data-clip="DepressedMoralMochaUWot-tXV8c6UF-4slYjv5">zesty roblox streamer pt. 2</a><br>30s &middot; 13 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/IgnorantSoftPeppermintDxCat-1t2UYvVe2ZuQX3st" data-clip="IgnorantSoftPeppermintDxCat-1t2UYvVe2ZuQX3st"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/097466de-d8d3-4298-a416-7237491f0484/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/IgnorantSoftPeppermintDxCat-1t2UYvVe2ZuQX3st" data-clip="IgnorantSoftPeppermintDxCat-1t2UYvVe2ZuQX3st">mehico</a><br>30s &middot; 12 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ConcernedBadAntelopeSMOrc-TPRE5OlGTncYMF8D" data-clip="ConcernedBadAntelopeSMOrc-TPRE5OlGTncYMF8D"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/27848172-8266-4ccc-9321-5a353c8a4455/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ConcernedBadAntelopeSMOrc-TPRE5OlGTncYMF8D" data-clip="ConcernedBadAntelopeSMOrc-TPRE5OlGTncYMF8D">zesty roblox streamer pt. 2</a><br>30s &middot; 11 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DoubtfulSlickCobblerTinyFace-0IOleQCKMQVkhiRb" data-clip="DoubtfulSlickCobblerTinyFace-0IOleQCKMQVkhiRb"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/66157b84-dbc8-49db-8204-fc45ff59f9cb/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DoubtfulSlickCobblerTinyFace-0IOleQCKMQVkhiRb" data-clip="DoubtfulSlickCobblerTinyFace-0IOleQCKMQVkhiRb">RING A DING DING BABY</a><br>28s &middot; 10 views &middot; Fallout: New Vegas &middot; 2024-06-24</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GlutenFreeExpensiveFalconPermaSmug-VgIscGFfipmNDT-E" data-clip="GlutenFreeExpensiveFalconPermaSmug-VgIscGFfipmNDT-E"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f55b5b1a-b486-4996-a686-38d5a7bb443e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GlutenFreeExpensiveFalconPermaSmug-VgIscGFfipmNDT-E" data-clip="GlutenFreeExpensiveFalconPermaSmug-VgIscGFfipmNDT-E">who is this</a><br>26s &middot; 10 views &middot; Hearts of Iron IV &middot; 2024-06-29</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CutePoliteGiraffePupper-e6tPaMhtbiaI5b_V" data-clip="CutePoliteGiraffePupper-e6tPaMhtbiaI5b_V"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2c8b83c9-b6cf-4b29-a162-e77a1a6a529e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CutePoliteGiraffePupper-e6tPaMhtbiaI5b_V" data-clip="CutePoliteGiraffePupper-e6tPaMhtbiaI5b_V">CONGITO ERGO SUM my face when the streamer boy kinda hot ngl just showered just chatting just being a good boy for money online e-begging pl</a><br>30s &middot; 10 views &middot; Just Chatting &middot; 2024-07-31</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/WimpyDreamyLEDFeelsBadMan-J88Gk4ApIzpnt6pF" data-clip="WimpyDreamyLEDFeelsBadMan-J88Gk4ApIzpnt6pF"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/9a76b832-aa70-44ac-b288-7368e8140388/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/WimpyDreamyLEDFeelsBadMan-J88Gk4ApIzpnt6pF" data-clip="WimpyDreamyLEDFeelsBadMan-J88Gk4ApIzpnt6pF">clip farming in osrs</a><br>26s &middot; 10 views &middot; Old School RuneScape &middot; 2024-09-09</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/KindBombasticFriseeM4xHeh-pEqN3Z-CYUEaDy7u" data-clip="KindBombasticFriseeM4xHeh-pEqN3Z-CYUEaDy7u"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/035e695b-f8f5-4c26-bec3-32468a716bd1/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/KindBombasticFriseeM4xHeh-pEqN3Z-CYUEaDy7u" data-clip="KindBombasticFriseeM4xHeh-pEqN3Z-CYUEaDy7u">CockJump</a><br>4s &middot; 10 views &middot; League of Legends &middot; 2026-06-08</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ResilientTiredPoultryShazBotstix-XEBq66UDQIvtzH6T" data-clip="ResilientTiredPoultryShazBotstix-XEBq66UDQIvtzH6T"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/37d6c132-7f0d-4ded-b56f-fd301922d4ff/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ResilientTiredPoultryShazBotstix-XEBq66UDQIvtzH6T" data-clip="ResilientTiredPoultryShazBotstix-XEBq66UDQIvtzH6T">&quot;Just nu får man åka&quot;</a><br>12s &middot; 10 views &middot; League of Legends &middot; 2026-07-01</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ObliviousConsiderateWeaselKAPOW-YTVLH1CaV9IkKNfO" data-clip="ObliviousConsiderateWeaselKAPOW-YTVLH1CaV9IkKNfO"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/87a5045a-e1d3-4c23-885d-597bb44cf5df/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ObliviousConsiderateWeaselKAPOW-YTVLH1CaV9IkKNfO" data-clip="ObliviousConsiderateWeaselKAPOW-YTVLH1CaV9IkKNfO">CompaPato</a><br>9s &middot; 10 views &middot; ROBLOX &middot; 2026-07-05</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/AlertFaintCroquetteTooSpicy-8XKyks0ZviGJzaMY" data-clip="AlertFaintCroquetteTooSpicy-8XKyks0ZviGJzaMY"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0c932a85-26cf-4486-b74b-49efbb0838e1/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/AlertFaintCroquetteTooSpicy-8XKyks0ZviGJzaMY" data-clip="AlertFaintCroquetteTooSpicy-8XKyks0ZviGJzaMY">FREAKBOB STRIKES AGAIN</a><br>5s &middot; 9 views &middot; Counter-Strike &middot; 2024-09-11</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/OddAbrasiveNostrilBudBlast-9BQklgLm73zVNRVZ" data-clip="OddAbrasiveNostrilBudBlast-9BQklgLm73zVNRVZ"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/84cd43e5-b572-4318-b90c-714e9e033750/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/OddAbrasiveNostrilBudBlast-9BQklgLm73zVNRVZ" data-clip="OddAbrasiveNostrilBudBlast-9BQklgLm73zVNRVZ">I love you too Tenshi</a><br>9s &middot; 8 views &middot; Hearts of Iron IV &middot; 2024-06-29</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DeafRoughAyeayeEleGiggle-0ETD2VAjPlHEljDi" data-clip="DeafRoughAyeayeEleGiggle-0ETD2VAjPlHEljDi"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6e7434b3-55bd-462e-bb9a-068aa5381f11/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DeafRoughAyeayeEleGiggle-0ETD2VAjPlHEljDi" data-clip="DeafRoughAyeayeEleGiggle-0ETD2VAjPlHEljDi">All night LIVE, TTS ENABLED COME and GO, chat about life, let&#x27;s talk about work, girls, boys, money, games, ambitions, FOLLOWER GOAL 60</a><br>26s &middot; 8 views &middot; Hearts of Iron IV &middot; 2024-07-06</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/PluckyBlitheGarageDatSheffy-Ki9wglLfQMqF4CRg" data-clip="PluckyBlitheGarageDatSheffy-Ki9wglLfQMqF4CRg"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d48c2b58-34cc-4643-b2b7-2d9c1798ff77/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/PluckyBlitheGarageDatSheffy-Ki9wglLfQMqF4CRg" data-clip="PluckyBlitheGarageDatSheffy-Ki9wglLfQMqF4CRg">tenshi is cool</a><br>5s &middot; 8 views &middot; Just Chatting &middot; 2024-07-22</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CarelessGleamingSnoodShazBotstix-44g9A0QdkfT0di2l" data-clip="CarelessGleamingSnoodShazBotstix-44g9A0QdkfT0di2l"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1148f71d-e8e4-41da-8e8c-ceb2e04ba67a/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CarelessGleamingSnoodShazBotstix-44g9A0QdkfT0di2l" data-clip="CarelessGleamingSnoodShazBotstix-44g9A0QdkfT0di2l">apology</a><br>8s &middot; 8 views &middot; Just Chatting &middot; 2024-07-24</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/WanderingCorrectLettuceVoHiYo-p_u0qfR2I6TINUf1" data-clip="WanderingCorrectLettuceVoHiYo-p_u0qfR2I6TINUf1"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6c7e375e-3dbe-495c-8b6f-cd3b188505fe/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/WanderingCorrectLettuceVoHiYo-p_u0qfR2I6TINUf1" data-clip="WanderingCorrectLettuceVoHiYo-p_u0qfR2I6TINUf1">Hefall</a><br>30s &middot; 8 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DifferentSparklingGarageAliens-wgNeD1ukqNbYnAOs" data-clip="DifferentSparklingGarageAliens-wgNeD1ukqNbYnAOs"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d6dc4cf9-5e29-4d71-9aa8-89f94dbacfa6/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DifferentSparklingGarageAliens-wgNeD1ukqNbYnAOs" data-clip="DifferentSparklingGarageAliens-wgNeD1ukqNbYnAOs">Tongues P2</a><br>5s &middot; 8 views &middot; League of Legends &middot; 2026-07-07</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GiftedLongElephantLeeroyJenkins-k22QE3iKjv-1DJa_" data-clip="GiftedLongElephantLeeroyJenkins-k22QE3iKjv-1DJa_"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/61489e5b-969b-4246-b2e8-dfab0959e1fe/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GiftedLongElephantLeeroyJenkins-k22QE3iKjv-1DJa_" data-clip="GiftedLongElephantLeeroyJenkins-k22QE3iKjv-1DJa_">zesty roblox streamer pt. 2</a><br>30s &middot; 7 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/HelplessBrainyNigiriWutFace-fZNeW435W52fESMf" data-clip="HelplessBrainyNigiriWutFace-fZNeW435W52fESMf"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4062bbea-9615-4943-ad3f-6e9413450ba8/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/HelplessBrainyNigiriWutFace-fZNeW435W52fESMf" data-clip="HelplessBrainyNigiriWutFace-fZNeW435W52fESMf">zesty roblox streamer pt. 2</a><br>30s &middot; 7 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/LongLightTildeTBTacoLeft-rVKbsczGPnbDX4Yi" data-clip="LongLightTildeTBTacoLeft-rVKbsczGPnbDX4Yi"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a7b490ac-9ca8-4753-bcc1-0f4100feae58/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/LongLightTildeTBTacoLeft-rVKbsczGPnbDX4Yi" data-clip="LongLightTildeTBTacoLeft-rVKbsczGPnbDX4Yi">Zesty robloxian from sweden (ENG)</a><br>30s &middot; 7 views &middot; ROBLOX &middot; 2024-08-06</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BenevolentRacyWasabiKippa-axIgCiYi44I-lzV-" data-clip="BenevolentRacyWasabiKippa-axIgCiYi44I-lzV-"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/50f7cfa2-9ccf-403f-8aa4-bdcd8671eab5/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BenevolentRacyWasabiKippa-axIgCiYi44I-lzV-" data-clip="BenevolentRacyWasabiKippa-axIgCiYi44I-lzV-">idc</a><br>26s &middot; 6 views &middot; League of Legends &middot; 2024-04-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/HumbleCoweringAdminDAESuppy-Y4TEKLYoalOvBh33" data-clip="HumbleCoweringAdminDAESuppy-Y4TEKLYoalOvBh33"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ce9c4018-c963-4737-a8fa-7e273cd25527/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/HumbleCoweringAdminDAESuppy-Y4TEKLYoalOvBh33" data-clip="HumbleCoweringAdminDAESuppy-Y4TEKLYoalOvBh33">RING A DING DING BABY (FOLLOW UP - HELP ME GET AFFILIATE)</a><br>26s &middot; 6 views &middot; Fallout: New Vegas &middot; 2024-06-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/AliveCuteHedgehogAMPTropPunch-a0bViG2i4AOhB4BH" data-clip="AliveCuteHedgehogAMPTropPunch-a0bViG2i4AOhB4BH"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2da7c898-ae44-47fa-b5d1-eadc63b2792e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/AliveCuteHedgehogAMPTropPunch-a0bViG2i4AOhB4BH" data-clip="AliveCuteHedgehogAMPTropPunch-a0bViG2i4AOhB4BH">All night LIVE, TTS ENABLED COME and GO, chat about life, let&#x27;s talk about work, girls, boys, money, games, ambitions, FOLLOWER GOAL 60</a><br>26s &middot; 6 views &middot; Hearts of Iron IV &middot; 2024-07-06</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CheerfulKitschyAubergineVoHiYo-schu8bCSMXqxwF92" data-clip="CheerfulKitschyAubergineVoHiYo-schu8bCSMXqxwF92"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/90c02015-b2ae-47f4-bbb6-e7fd7aede3cd/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CheerfulKitschyAubergineVoHiYo-schu8bCSMXqxwF92" data-clip="CheerfulKitschyAubergineVoHiYo-schu8bCSMXqxwF92">I AM FINALLY AFFILIATED</a><br>30s &middot; 6 views &middot; Hearts of Iron IV &middot; 2024-07-16</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SmilingAmazonianStarlingMrDestructoid-z6WiHxhOdu0tuAJL" data-clip="SmilingAmazonianStarlingMrDestructoid-z6WiHxhOdu0tuAJL"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6d956060-ec3b-4af9-be1c-d8f8261e76b5/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SmilingAmazonianStarlingMrDestructoid-z6WiHxhOdu0tuAJL" data-clip="SmilingAmazonianStarlingMrDestructoid-z6WiHxhOdu0tuAJL">saturday night live hamburger flipping commentary with TTS on</a><br>26s &middot; 6 views &middot; Just Chatting &middot; 2024-07-20</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ProtectiveIcySalmonPupper-elbgE4EqZoy2d_Co" data-clip="ProtectiveIcySalmonPupper-elbgE4EqZoy2d_Co"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/598909a2-fa5d-456f-88b8-679647711ec8/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ProtectiveIcySalmonPupper-elbgE4EqZoy2d_Co" data-clip="ProtectiveIcySalmonPupper-elbgE4EqZoy2d_Co">roblox emegle sexy style</a><br>26s &middot; 6 views &middot; Just Chatting &middot; 2024-07-28</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/EndearingHumbleMinkCharlieBitMe-s5mfuNTF4pvGIOAU" data-clip="EndearingHumbleMinkCharlieBitMe-s5mfuNTF4pvGIOAU"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/268c912f-177b-48d1-a454-7bc168178c42/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/EndearingHumbleMinkCharlieBitMe-s5mfuNTF4pvGIOAU" data-clip="EndearingHumbleMinkCharlieBitMe-s5mfuNTF4pvGIOAU">zesty roblox streamer pt. 2</a><br>30s &middot; 6 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SillyVenomousGoldfishBatChest-3U5e4r97Xb_OZbPs" data-clip="SillyVenomousGoldfishBatChest-3U5e4r97Xb_OZbPs"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d2b8d94b-9cf3-47c2-ba66-5542febab85e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SillyVenomousGoldfishBatChest-3U5e4r97Xb_OZbPs" data-clip="SillyVenomousGoldfishBatChest-3U5e4r97Xb_OZbPs">Zesty yt boy from sweden (ENG)</a><br>28s &middot; 6 views &middot; Just Chatting &middot; 2024-07-31</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BrainySingleIcecreamYee-Dhl5sUaX3GcU973G" data-clip="BrainySingleIcecreamYee-Dhl5sUaX3GcU973G"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8e78370c-ae6d-4204-ba8a-4e0e1230eb69/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BrainySingleIcecreamYee-Dhl5sUaX3GcU973G" data-clip="BrainySingleIcecreamYee-Dhl5sUaX3GcU973G">Zesty yt boy from sweden (ENG)</a><br>28s &middot; 6 views &middot; DDraceNetwork &middot; 2024-07-31</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SpinelessCrowdedPineapplePanicBasket-oqtiX9zLVYtsCj4U" data-clip="SpinelessCrowdedPineapplePanicBasket-oqtiX9zLVYtsCj4U"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4f5fc693-6bb5-4f0b-b2da-988074c07897/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SpinelessCrowdedPineapplePanicBasket-oqtiX9zLVYtsCj4U" data-clip="SpinelessCrowdedPineapplePanicBasket-oqtiX9zLVYtsCj4U">I AM BACK AND IT IS SLIPPING INBETWEEN MY FINGERS LIKE SAND. KEBABTALLRIK. EACH DAY IS AN OPPERTUNITY MISSED: SCREW YOU NEW YEARS RESOLUTION</a><br>26s &middot; 6 views &middot; League of Legends &middot; 2024-08-09</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CoyAntediluvianGarbageSuperVinlin-SuKUgMSR9F7gBY2M" data-clip="CoyAntediluvianGarbageSuperVinlin-SuKUgMSR9F7gBY2M"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/5f9494c8-4693-42bb-bcf8-997bc7852e30/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CoyAntediluvianGarbageSuperVinlin-SuKUgMSR9F7gBY2M" data-clip="CoyAntediluvianGarbageSuperVinlin-SuKUgMSR9F7gBY2M">Big gameplay</a><br>26s &middot; 6 views &middot; VALORANT &middot; 2024-09-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/LivelyEagerOrangeRalpherZ-QD8u3u_TM3jiXrom" data-clip="LivelyEagerOrangeRalpherZ-QD8u3u_TM3jiXrom"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/942e1b5a-867f-4c4f-b052-4fc2576d3f7b/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/LivelyEagerOrangeRalpherZ-QD8u3u_TM3jiXrom" data-clip="LivelyEagerOrangeRalpherZ-QD8u3u_TM3jiXrom">freaky gank</a><br>14s &middot; 6 views &middot; League of Legends &middot; 2026-06-13</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/FrigidDullGoatBuddhaBar-XQB5uz5mxL0PTHwY" data-clip="FrigidDullGoatBuddhaBar-XQB5uz5mxL0PTHwY"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/58614206-13dd-4e26-923b-21440e9a1d54/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/FrigidDullGoatBuddhaBar-XQB5uz5mxL0PTHwY" data-clip="FrigidDullGoatBuddhaBar-XQB5uz5mxL0PTHwY">gabagool</a><br>29s &middot; 6 views &middot; Just Chatting &middot; 2026-06-27</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/LittleSmallTurtleBloodTrail-c8Zj66odpOVNIUg1" data-clip="LittleSmallTurtleBloodTrail-c8Zj66odpOVNIUg1"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e179d7d5-caef-46eb-85be-2509c2d8412a/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/LittleSmallTurtleBloodTrail-c8Zj66odpOVNIUg1" data-clip="LittleSmallTurtleBloodTrail-c8Zj66odpOVNIUg1">pain maps pt. 69</a><br>30s &middot; 5 views &middot; Hearts of Iron IV &middot; 2024-07-13</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ChillyNimbleHamsterSeemsGood-tT6W_hMv2wv624Vm" data-clip="ChillyNimbleHamsterSeemsGood-tT6W_hMv2wv624Vm"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/01f7b034-eaac-4e1d-9705-a3639054f941/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ChillyNimbleHamsterSeemsGood-tT6W_hMv2wv624Vm" data-clip="ChillyNimbleHamsterSeemsGood-tT6W_hMv2wv624Vm">this is totally me playing</a><br>25s &middot; 5 views &middot; VALORANT &middot; 2024-09-24</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/JazzyMistyCobraSeemsGood-N00Dipc03rvUwhL4" data-clip="JazzyMistyCobraSeemsGood-N00Dipc03rvUwhL4"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c24cf57a-5858-42b0-b848-ccfb9891e7bb/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/JazzyMistyCobraSeemsGood-N00Dipc03rvUwhL4" data-clip="JazzyMistyCobraSeemsGood-N00Dipc03rvUwhL4">kasunRage</a><br>15s &middot; 5 views &middot; Counter-Strike &middot; 2026-06-06</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CulturedSuperCroquetteCorgiDerp-YM35Po7EgQiprAkM" data-clip="CulturedSuperCroquetteCorgiDerp-YM35Po7EgQiprAkM"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1c9aa6c2-0de0-4134-acf8-10105e749be5/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CulturedSuperCroquetteCorgiDerp-YM35Po7EgQiprAkM" data-clip="CulturedSuperCroquetteCorgiDerp-YM35Po7EgQiprAkM">kasunRage2</a><br>30s &middot; 5 views &middot; League of Legends &middot; 2026-06-16</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/HonestSwissSashimiDuDudu-DTNsODiH7k8ZjewY" data-clip="HonestSwissSashimiDuDudu-DTNsODiH7k8ZjewY"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/75c54e9b-4b05-4b89-8a66-e2b878d09ccb/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/HonestSwissSashimiDuDudu-DTNsODiH7k8ZjewY" data-clip="HonestSwissSashimiDuDudu-DTNsODiH7k8ZjewY">WE ARE BACK AT IT BUT YET AGAIN</a><br>30s &middot; 4 views &middot; Operation: Harsh Doorstop &middot; 2024-07-02</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ShakingFineCobraFunRun-TzRzv7jabG6-x4rL" data-clip="ShakingFineCobraFunRun-TzRzv7jabG6-x4rL"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/888c84a7-1c2d-4b7a-a036-64b000645b13/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ShakingFineCobraFunRun-TzRzv7jabG6-x4rL" data-clip="ShakingFineCobraFunRun-TzRzv7jabG6-x4rL">All night LIVE, TTS ENABLED COME and GO, chat about life, let&#x27;s talk about work, girls, boys, money, games, ambitions, FOLLOWER GOAL 60</a><br>26s &middot; 4 views &middot; Cry of Fear &middot; 2024-07-06</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SullenHyperFlamingoItsBoshyTime-IJp6z2Cm3qqnf8A_" data-clip="SullenHyperFlamingoItsBoshyTime-IJp6z2Cm3qqnf8A_"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e195b105-1d6a-4795-a8de-68e486bfda42/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SullenHyperFlamingoItsBoshyTime-IJp6z2Cm3qqnf8A_" data-clip="SullenHyperFlamingoItsBoshyTime-IJp6z2Cm3qqnf8A_">12HR SHIFT MEANS WHAT? TWITCH BABY LETS HOP ON THIS 🔥🔥🔥 AMA TALK ABOUT ANYTHING LET GET FREAKY IN HERE</a><br>30s &middot; 4 views &middot; Fallout 2 &middot; 2024-07-26</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SnappyThirstyAlpacaGrammarKing-shJoiY7-ctwtlq4F" data-clip="SnappyThirstyAlpacaGrammarKing-shJoiY7-ctwtlq4F"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/920a3639-ddab-4372-ad2f-761b465cb820/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SnappyThirstyAlpacaGrammarKing-shJoiY7-ctwtlq4F" data-clip="SnappyThirstyAlpacaGrammarKing-shJoiY7-ctwtlq4F">CONGITO ERGO SUM my face when the streamer boy kinda hot ngl just showered just chatting just being a good boy for money online e-begging pl</a><br>10s &middot; 4 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ArborealFunnyGooseBigBrother-5Ebc9Q2uzm197xOv" data-clip="ArborealFunnyGooseBigBrother-5Ebc9Q2uzm197xOv"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ae8f9ef7-7c48-4721-9438-7a8c9a5cc15e/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ArborealFunnyGooseBigBrother-5Ebc9Q2uzm197xOv" data-clip="ArborealFunnyGooseBigBrother-5Ebc9Q2uzm197xOv">zesty roblox streamer pt. 2</a><br>26s &middot; 4 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/HeartlessGorgeousTofuFunRun-_x8J0N_sj9ApQthN" data-clip="HeartlessGorgeousTofuFunRun-_x8J0N_sj9ApQthN"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/62a08813-851d-4324-88fd-454e71bbc17d/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/HeartlessGorgeousTofuFunRun-_x8J0N_sj9ApQthN" data-clip="HeartlessGorgeousTofuFunRun-_x8J0N_sj9ApQthN">CONGITO ERGO SUM my face when the streamer boy kinda hot ngl just showered just chatting just being a good boy for money online e-begging pl</a><br>30s &middot; 4 views &middot; Just Chatting &middot; 2024-07-31</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CoyAdorableCobblerOpieOP-BS5vpKlhmEVyWMjw" data-clip="CoyAdorableCobblerOpieOP-BS5vpKlhmEVyWMjw"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b3279a88-b8fd-407b-8224-bf04bb613e1d/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CoyAdorableCobblerOpieOP-BS5vpKlhmEVyWMjw" data-clip="CoyAdorableCobblerOpieOP-BS5vpKlhmEVyWMjw">I HAVE NOTHING ‼️💔💔💔💔</a><br>26s &middot; 4 views &middot; Just Chatting &middot; 2024-08-07</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/PricklyDiligentZebraHumbleLife-LIJU34XoKwaHevWd" data-clip="PricklyDiligentZebraHumbleLife-LIJU34XoKwaHevWd"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4d40b7b6-cafb-4e34-bad4-b55635280352/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/PricklyDiligentZebraHumbleLife-LIJU34XoKwaHevWd" data-clip="PricklyDiligentZebraHumbleLife-LIJU34XoKwaHevWd">🚨⚠️WARNING⚠️🚨 enter at risk ☣️ tinnitus&amp;headache = true... right ear= deaf 🦻 sleep deprived = true 😫 food = poisoned 🍄 mood = bad 👎</a><br>28s &middot; 4 views &middot; Counter-Strike &middot; 2024-09-23</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GleamingCaringCocoaUncleNox-QqHkgxZOPTEjZ0eN" data-clip="GleamingCaringCocoaUncleNox-QqHkgxZOPTEjZ0eN"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4c592646-bb29-4b4a-a909-2f893293ba63/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GleamingCaringCocoaUncleNox-QqHkgxZOPTEjZ0eN" data-clip="GleamingCaringCocoaUncleNox-QqHkgxZOPTEjZ0eN">Big gameplay</a><br>26s &middot; 4 views &middot; VALORANT &middot; 2024-09-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ArtsyRefinedDeerNerfRedBlaster-7YxCECZJFJS9bfmW" data-clip="ArtsyRefinedDeerNerfRedBlaster-7YxCECZJFJS9bfmW"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/19d6c172-7b41-4545-87b5-40770c49a671/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ArtsyRefinedDeerNerfRedBlaster-7YxCECZJFJS9bfmW" data-clip="ArtsyRefinedDeerNerfRedBlaster-7YxCECZJFJS9bfmW">relaxing study time with gf</a><br>26s &middot; 4 views &middot; Old School RuneScape &middot; 2024-09-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BeautifulResourcefulCarabeefTBCheesePull-EJ3RPKnSEXPkhxes" data-clip="BeautifulResourcefulCarabeefTBCheesePull-EJ3RPKnSEXPkhxes"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/74552ab8-6282-4469-bba1-990d153f29c2/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BeautifulResourcefulCarabeefTBCheesePull-EJ3RPKnSEXPkhxes" data-clip="BeautifulResourcefulCarabeefTBCheesePull-EJ3RPKnSEXPkhxes">jerkmate</a><br>30s &middot; 4 views &middot; Counter-Strike &middot; 2026-06-07</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/OddHardVampireBibleThump-QdaSFsjw_Abo1u7m" data-clip="OddHardVampireBibleThump-QdaSFsjw_Abo1u7m"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1f9bb215-c502-47d8-93fd-685bf4dbfdc0/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/OddHardVampireBibleThump-QdaSFsjw_Abo1u7m" data-clip="OddHardVampireBibleThump-QdaSFsjw_Abo1u7m">shamrock1</a><br>30s &middot; 4 views &middot; League of Legends &middot; 2026-06-13</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BrainyPrettyTrayNotATK-YxlLnEmhIwOtb_wS" data-clip="BrainyPrettyTrayNotATK-YxlLnEmhIwOtb_wS"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/13985c7d-a8ec-4d8e-aa1b-2b37d791b357/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BrainyPrettyTrayNotATK-YxlLnEmhIwOtb_wS" data-clip="BrainyPrettyTrayNotATK-YxlLnEmhIwOtb_wS">Catching, or pitching?</a><br>25s &middot; 4 views &middot; League of Legends &middot; 2026-06-15</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/PreciousOddGiraffeBleedPurple-7cgyHMY1H4DKE6JI" data-clip="PreciousOddGiraffeBleedPurple-7cgyHMY1H4DKE6JI"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/5ab4e7d2-ab05-4179-8b0c-bf7dcb3eebf8/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/PreciousOddGiraffeBleedPurple-7cgyHMY1H4DKE6JI" data-clip="PreciousOddGiraffeBleedPurple-7cgyHMY1H4DKE6JI">ur already d**d</a><br>29s &middot; 4 views &middot; League of Legends &middot; 2026-06-16</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/LivelyPlumpApplePRChase-uwmmaz9d1kOzH-oG" data-clip="LivelyPlumpApplePRChase-uwmmaz9d1kOzH-oG"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/60f99e94-99a4-4bad-9bf9-af28e6e47826/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/LivelyPlumpApplePRChase-uwmmaz9d1kOzH-oG" data-clip="LivelyPlumpApplePRChase-uwmmaz9d1kOzH-oG">triple kill</a><br>30s &middot; 4 views &middot; VALORANT &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/IncredulousExquisiteFrogSuperVinlin-CWtE6U7SPeKLHxu7" data-clip="IncredulousExquisiteFrogSuperVinlin-CWtE6U7SPeKLHxu7"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4f7bf363-addd-4989-ba0f-923cf14e816f/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/IncredulousExquisiteFrogSuperVinlin-CWtE6U7SPeKLHxu7" data-clip="IncredulousExquisiteFrogSuperVinlin-CWtE6U7SPeKLHxu7">kasunMyAim</a><br>10s &middot; 4 views &middot; VALORANT &middot; 2026-06-21</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GrossDiligentBasenjiTakeNRG-7BxGGIYShA2urVBA" data-clip="GrossDiligentBasenjiTakeNRG-7BxGGIYShA2urVBA"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e23e2855-d286-4a62-bd3f-69e445502475/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GrossDiligentBasenjiTakeNRG-7BxGGIYShA2urVBA" data-clip="GrossDiligentBasenjiTakeNRG-7BxGGIYShA2urVBA">LoL solo queue - i don&#x27;t belong in gold (tf2/game music)</a><br>26s &middot; 3 views &middot; League of Legends &middot; 2024-04-10</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/UninterestedBelovedCroquetteDansGame-iSgoeSractDmQsR9" data-clip="UninterestedBelovedCroquetteDansGame-iSgoeSractDmQsR9"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d36b84ea-bcc1-42d0-9bab-59458cf3680c/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/UninterestedBelovedCroquetteDansGame-iSgoeSractDmQsR9" data-clip="UninterestedBelovedCroquetteDansGame-iSgoeSractDmQsR9">ONE MUST IMAGINE SISYPHUS HAPPY - A. CAMUS</a><br>26s &middot; 3 views &middot; Hearts of Iron IV &middot; 2024-05-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/AgileRealPenguinCorgiDerp-3el5qtK764TQbrG8" data-clip="AgileRealPenguinCorgiDerp-3el5qtK764TQbrG8"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/38d5a044-e39f-423d-824f-c943bd042e56/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/AgileRealPenguinCorgiDerp-3el5qtK764TQbrG8" data-clip="AgileRealPenguinCorgiDerp-3el5qtK764TQbrG8">RING A DING DING BABY</a><br>26s &middot; 3 views &middot; Fallout: New Vegas &middot; 2024-06-25</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GrotesqueGiantTermiteKappaRoss-EJJEu0oevwzKEnL-" data-clip="GrotesqueGiantTermiteKappaRoss-EJJEu0oevwzKEnL-"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e3016092-ce8f-46e3-ba07-057a2be85437/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GrotesqueGiantTermiteKappaRoss-EJJEu0oevwzKEnL-" data-clip="GrotesqueGiantTermiteKappaRoss-EJJEu0oevwzKEnL-">saturday night live hamburger flipping commentary with TTS on</a><br>30s &middot; 3 views &middot; Just Chatting &middot; 2024-07-20</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ObedientEnticingTrollResidentSleeper-sroSJmHZr-s_uEHz" data-clip="ObedientEnticingTrollResidentSleeper-sroSJmHZr-s_uEHz"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2ef54538-35c5-42f5-84af-ee36fd757139/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ObedientEnticingTrollResidentSleeper-sroSJmHZr-s_uEHz" data-clip="ObedientEnticingTrollResidentSleeper-sroSJmHZr-s_uEHz">lazy sunday game day big energy masculine urge ask me anything friendly sigma is online right now</a><br>30s &middot; 3 views &middot; Just Chatting &middot; 2024-07-21</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ExuberantInterestingFiddleheadsDatBoi-vu5HvEmvyzCQCFr4" data-clip="ExuberantInterestingFiddleheadsDatBoi-vu5HvEmvyzCQCFr4"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4307a25a-b3dd-4a81-ad0d-8f753158d517/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ExuberantInterestingFiddleheadsDatBoi-vu5HvEmvyzCQCFr4" data-clip="ExuberantInterestingFiddleheadsDatBoi-vu5HvEmvyzCQCFr4">lazy sunday game day big energy masculine urge ask me anything friendly sigma is online right now</a><br>26s &middot; 3 views &middot; Just Chatting &middot; 2024-07-21</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/LazyMushyLionNotLikeThis-Qw0YFA3pir3h48aB" data-clip="LazyMushyLionNotLikeThis-Qw0YFA3pir3h48aB"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e8b1a568-65aa-44ff-81b8-e008d2489013/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/LazyMushyLionNotLikeThis-Qw0YFA3pir3h48aB" data-clip="LazyMushyLionNotLikeThis-Qw0YFA3pir3h48aB">uncooked stream no cooking a chilling and gaming mod review session got a new light setup on stream try it out with channel points</a><br>30s &middot; 3 views &middot; Just Chatting &middot; 2024-07-24</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ConfidentConfidentBurritoRaccAttack-TDXf6e8ERJtnQLE7" data-clip="ConfidentConfidentBurritoRaccAttack-TDXf6e8ERJtnQLE7"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/da95a28c-459d-420b-b861-a0be4fb9449b/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ConfidentConfidentBurritoRaccAttack-TDXf6e8ERJtnQLE7" data-clip="ConfidentConfidentBurritoRaccAttack-TDXf6e8ERJtnQLE7">Do you like what?</a><br>15s &middot; 3 views &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/CautiousLazyPorcupineBrainSlug-sG20LmSuABOou3Jo" data-clip="CautiousLazyPorcupineBrainSlug-sG20LmSuABOou3Jo"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6a5e284f-2e21-49fb-9175-582784bd0422/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/CautiousLazyPorcupineBrainSlug-sG20LmSuABOou3Jo" data-clip="CautiousLazyPorcupineBrainSlug-sG20LmSuABOou3Jo">Zesty boy from sweden (ENG)</a><br>30s &middot; 3 views &middot; ROBLOX &middot; 2024-08-04</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/PeppyPlayfulOrangeNerfBlueBlaster-dVytJBECOybWUl-Q" data-clip="PeppyPlayfulOrangeNerfBlueBlaster-dVytJBECOybWUl-Q"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/761f1bb0-1de9-48f6-955c-575cd69815a4/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/PeppyPlayfulOrangeNerfBlueBlaster-dVytJBECOybWUl-Q" data-clip="PeppyPlayfulOrangeNerfBlueBlaster-dVytJBECOybWUl-Q">Kasun be Clippin</a><br>5s &middot; 3 views &middot; Deadlock &middot; 2024-09-05</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BombasticScaryYakTheRinger-NBbir9JiLEOXfMQs" data-clip="BombasticScaryYakTheRinger-NBbir9JiLEOXfMQs"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/375b7b7e-09e0-47a6-9bbc-c545c8a2ad8c/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BombasticScaryYakTheRinger-NBbir9JiLEOXfMQs" data-clip="BombasticScaryYakTheRinger-NBbir9JiLEOXfMQs">lmao</a><br>40s &middot; 3 views &middot; Counter-Strike &middot; 2024-09-19</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ArtisticBenevolentJalapenoPupper-Ru5oLfleXk5nGswA" data-clip="ArtisticBenevolentJalapenoPupper-Ru5oLfleXk5nGswA"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0730e6ff-d248-4bf5-b035-a0501de4a2a7/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ArtisticBenevolentJalapenoPupper-Ru5oLfleXk5nGswA" data-clip="ArtisticBenevolentJalapenoPupper-Ru5oLfleXk5nGswA">Tuttar</a><br>30s &middot; 3 views &middot; League of Legends &middot; 2026-06-09</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/YawningPowerfulWebUncleNox-OA4sTFgfBdbqV-7s" data-clip="YawningPowerfulWebUncleNox-OA4sTFgfBdbqV-7s"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cbbb0c48-934f-4a4d-b038-78a71b17706d/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/YawningPowerfulWebUncleNox-OA4sTFgfBdbqV-7s" data-clip="YawningPowerfulWebUncleNox-OA4sTFgfBdbqV-7s">braum gank fail</a><br>59s &middot; 3 views &middot; League of Legends &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/GloriousAuspiciousGuanacoRaccAttack-WgyEWKC3CfRaenP2" data-clip="GloriousAuspiciousGuanacoRaccAttack-WgyEWKC3CfRaenP2"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b336ae87-2f55-403f-b7bb-aacfbae2ed3d/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/GloriousAuspiciousGuanacoRaccAttack-WgyEWKC3CfRaenP2" data-clip="GloriousAuspiciousGuanacoRaccAttack-WgyEWKC3CfRaenP2">triple kill 2</a><br>30s &middot; 3 views &middot; VALORANT &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/AltruisticModernIguanaTBTacoLeft-nU96BUs-T9FSlxPN" data-clip="AltruisticModernIguanaTBTacoLeft-nU96BUs-T9FSlxPN"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/598eed50-43b0-40eb-821c-350bc158ca95/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/AltruisticModernIguanaTBTacoLeft-nU96BUs-T9FSlxPN" data-clip="AltruisticModernIguanaTBTacoLeft-nU96BUs-T9FSlxPN">animal sound</a><br>12s &middot; 3 views &middot; Counter-Strike &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BoredNeighborlyKathyPunchTrees-sf-Pe_w1BLQMqm3x" data-clip="BoredNeighborlyKathyPunchTrees-sf-Pe_w1BLQMqm3x"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a61bec04-a1a9-4a6e-91e2-ae3968487c5a/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BoredNeighborlyKathyPunchTrees-sf-Pe_w1BLQMqm3x" data-clip="BoredNeighborlyKathyPunchTrees-sf-Pe_w1BLQMqm3x">awp action</a><br>21s &middot; 3 views &middot; Counter-Strike &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BlatantImpartialAlbatrossFailFish-liiVjLvJv65038kG" data-clip="BlatantImpartialAlbatrossFailFish-liiVjLvJv65038kG"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/baf0f48c-6ebc-46d0-be3d-21c29883f488/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BlatantImpartialAlbatrossFailFish-liiVjLvJv65038kG" data-clip="BlatantImpartialAlbatrossFailFish-liiVjLvJv65038kG">𝓬𝓪𝓷𝓭𝓲𝓮𝓭 bum</a><br>29s &middot; 3 views &middot; League of Legends &middot; 2026-06-19</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/RoundDoubtfulPelicanUncleNox-fRzT7b_jX07rMFN3" data-clip="RoundDoubtfulPelicanUncleNox-fRzT7b_jX07rMFN3"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d9f80cfa-0198-4e5e-b1fa-872bb1d44660/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/RoundDoubtfulPelicanUncleNox-fRzT7b_jX07rMFN3" data-clip="RoundDoubtfulPelicanUncleNox-fRzT7b_jX07rMFN3">Cool mushroom tip</a><br>30s &middot; 3 views &middot; League of Legends &middot; 2026-07-14</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/BlushingCredulousDinosaurStrawBeary-Q2Tcii5IEOvT5Cr8" data-clip="BlushingCredulousDinosaurStrawBeary-Q2Tcii5IEOvT5Cr8"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/29b98cec-a635-4ccc-8fae-9a37414792ab/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/BlushingCredulousDinosaurStrawBeary-Q2Tcii5IEOvT5Cr8" data-clip="BlushingCredulousDinosaurStrawBeary-Q2Tcii5IEOvT5Cr8">brand fork///</a><br>8s &middot; 2 views &middot; League of Legends &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/PuzzledPricklyFalconShadyLulu-u4K9DcJ98uTGrXOk" data-clip="PuzzledPricklyFalconShadyLulu-u4K9DcJ98uTGrXOk"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c9454140-c416-4452-a737-7a740e7558be/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/PuzzledPricklyFalconShadyLulu-u4K9DcJ98uTGrXOk" data-clip="PuzzledPricklyFalconShadyLulu-u4K9DcJ98uTGrXOk">oh no kasunRage</a><br>8s &middot; 2 views &middot; Counter-Strike &middot; 2026-06-17</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/DeadPluckyPidgeonGOWSkull-0ykgMw8pIPAvIEw0" data-clip="DeadPluckyPidgeonGOWSkull-0ykgMw8pIPAvIEw0"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6690f3c0-b94c-4a88-8ed8-a3b604c2054a/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/DeadPluckyPidgeonGOWSkull-0ykgMw8pIPAvIEw0" data-clip="DeadPluckyPidgeonGOWSkull-0ykgMw8pIPAvIEw0">clipbaitzilla</a><br>30s &middot; 2 views &middot; VALORANT &middot; 2026-06-18</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/PuzzledSmoothRamenUWot-0QITSuLVc8F0orLz" data-clip="PuzzledSmoothRamenUWot-0QITSuLVc8F0orLz"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/667c0d7e-0b10-4b2e-8241-31484f91725f/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/PuzzledSmoothRamenUWot-0QITSuLVc8F0orLz" data-clip="PuzzledSmoothRamenUWot-0QITSuLVc8F0orLz">pain maps pt. 69</a><br>28s &middot; 1 view &middot; Hearts of Iron IV &middot; 2024-07-07</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ObeseNurturingPuddingJebaited-F3fGI8YJIohkRdup" data-clip="ObeseNurturingPuddingJebaited-F3fGI8YJIohkRdup"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/58aaed90-c453-4e51-8a04-f4e427d5ba75/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ObeseNurturingPuddingJebaited-F3fGI8YJIohkRdup" data-clip="ObeseNurturingPuddingJebaited-F3fGI8YJIohkRdup">lazy sunday game day big energy masculine urge ask me anything friendly sigma is online right now</a><br>26s &middot; 1 view &middot; Just Chatting &middot; 2024-07-21</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/ManlyFamousAlpacaDoritosChip-15lJ6EGYA1d1F1wL" data-clip="ManlyFamousAlpacaDoritosChip-15lJ6EGYA1d1F1wL"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4d586353-b396-4daf-b135-670952ed069d/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/ManlyFamousAlpacaDoritosChip-15lJ6EGYA1d1F1wL" data-clip="ManlyFamousAlpacaDoritosChip-15lJ6EGYA1d1F1wL">CONGITO ERGO SUM my face when the streamer boy kinda hot ngl just showered just chatting just being a good boy for money online e-begging pl</a><br>30s &middot; 1 view &middot; Just Chatting &middot; 2024-07-30</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SuaveEasyDotterelCoolStoryBob-Bc_7iZIx7RRIW1Oe" data-clip="SuaveEasyDotterelCoolStoryBob-Bc_7iZIx7RRIW1Oe"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/201d91f5-246e-45d7-bc8f-c3470c16bd07/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SuaveEasyDotterelCoolStoryBob-Bc_7iZIx7RRIW1Oe" data-clip="SuaveEasyDotterelCoolStoryBob-Bc_7iZIx7RRIW1Oe">robby day 2</a><br>28s &middot; 1 view &middot; ROBLOX &middot; 2024-08-13</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/SavageOddMouseDoubleRainbow-YnVdC0aQZJXcSRc5" data-clip="SavageOddMouseDoubleRainbow-YnVdC0aQZJXcSRc5"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/9aa274a0-49b3-44a2-b38e-e5da3dd0a017/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/SavageOddMouseDoubleRainbow-YnVdC0aQZJXcSRc5" data-clip="SavageOddMouseDoubleRainbow-YnVdC0aQZJXcSRc5">Shaquille O&#x27;Neal T</a><br>9s &middot; 1 view &middot; Counter-Strike &middot; 2026-06-22</figcaption>
+  </figure>
+  <figure>
+    <a href="https://www.twitch.tv/chasungambols/clip/AwkwardAthleticLattePartyTime-7c8pjJGK_fw0BMXH" data-clip="AwkwardAthleticLattePartyTime-7c8pjJGK_fw0BMXH"><img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d0941aa6-d629-4d5b-ba3b-a2dc930daf2c/landscape/thumb/thumb-0000000000-320x180.jpg" alt="" loading="lazy" width="320" height="180"></a>
+    <figcaption><a href="https://www.twitch.tv/chasungambols/clip/AwkwardAthleticLattePartyTime-7c8pjJGK_fw0BMXH" data-clip="AwkwardAthleticLattePartyTime-7c8pjJGK_fw0BMXH">poem clutch</a><br>38s &middot; 1 view &middot; Counter-Strike &middot; 2026-06-22</figcaption>
+  </figure>
+  <!--/#twitch-clips--></div>
+
+</div>
+
+<footer class="board-foot">
+  <!--#footer-->
+  <p>vhsgreed.win &middot; <a href="/">Home</a> &middot; <a href="/youtube/">Videos</a> &middot;
+    <a href="/blog/">Blog</a> &middot; <a href="/about/">About</a> &middot;
+    <a href="https://www.youtube.com/@chasungambols">YouTube</a> &middot;
+    <a href="https://www.twitch.tv/chasungambols">Twitch</a></p>
+  <p><img src="/PINGAS.webp" alt="PINGAS" width="64" height="64" style="object-fit:cover;border:1px solid var(--border)"></p>
+<!--/#footer-->
+</footer>
+
+<script src="https://embed.twitch.tv/embed/v1.js"></script>
+<script>
+(function () {
+  var CHANNEL = "chasungambols";
+  var box = document.getElementById("player");
+  var now = document.getElementById("now");
+  var nowLink = document.getElementById("now-link");
+  var current = null;
+
+  function mark(a) {
+    if (current) current.forEach(function (el) { el.removeAttribute("aria-current"); });
+    current = a ? document.querySelectorAll('[data-' + a.kind + '="' + a.key + '"]') : null;
+    if (current) current.forEach(function (el) { el.setAttribute("aria-current", "true"); });
+  }
+
+  function show(kind, key, title, href) {
+    box.innerHTML = "";
+    if (kind === "clip") {
+      // Twitch.Embed has no clip mode; clips use the plain iframe player
+      var f = document.createElement("iframe");
+      f.src = "https://clips.twitch.tv/embed?clip=" + encodeURIComponent(key) +
+              "&parent=" + encodeURIComponent(location.hostname) + "&autoplay=true";
+      f.allowFullscreen = true;
+      f.title = title || "Twitch clip";
+      box.appendChild(f);
+    } else {
+      var d = document.createElement("div");
+      d.id = "twitch-embed";
+      box.appendChild(d);
+      var opts = { width: "100%", height: "100%", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
+      if (kind === "vod") { opts.video = key; opts.layout = "video"; }
+      else { opts.channel = CHANNEL; opts.layout = "video-with-chat"; opts.autoplay = false; }
+      new Twitch.Embed("twitch-embed", opts);
+    }
+    if (kind === "live") { now.hidden = true; mark(null); }
+    else {
+      nowLink.textContent = title; nowLink.href = href; now.hidden = false;
+      mark({ kind: kind, key: key });
+    }
+  }
+
+  if (typeof Twitch === "undefined") return; // script blocked: tiles stay plain links
+  show("live");
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[data-vod], a[data-clip]");
+    if (a) {
+      if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // let new-tab clicks through
+      ev.preventDefault();
+      var kind = a.hasAttribute("data-vod") ? "vod" : "clip";
+      var fig = a.closest("figure");
+      var title = fig.querySelector("figcaption a").textContent;
+      show(kind, a.getAttribute("data-" + kind), title, a.href);
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (ev.target.id === "back-live") { ev.preventDefault(); show("live"); }
+  });
+})();
+</script>
+
+</body>
+</html>

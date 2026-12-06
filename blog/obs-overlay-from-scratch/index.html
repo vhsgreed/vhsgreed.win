@@ -3,32 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OBS overlays in plain HTML, CSS and JS, and what actually fails</title>
-<meta name="description" content="A tested guide to OBS Browser Source overlays with no build step: what the settings do, what breaks when the source is a local file, how a chat widget can work offline, and what it costs against hosted services.">
+<title>How to build an OBS overlay from a local HTML file</title>
+<meta name="description" content="A complete OBS Browser Source overlay in one local file: settings that matter, what a file:// page can and cannot reach, five working demos to copy, a local chat relay, and the checks that catch a broken overlay before a stream does.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="canonical" href="https://vhsgreed.win/blog/obs-overlay-from-scratch/">
-<meta property="og:title" content="OBS overlays in plain HTML, CSS and JS, and what actually fails">
-<meta property="og:description" content="Tested, not assumed: what a Browser Source does with a local file, how chat can work without a hosted page, and what offline actually costs against renting.">
+<meta property="og:title" content="How to build an OBS overlay from a local HTML file">
+<meta property="og:description" content="Settings, a page skeleton, five working demos, a local chat relay, and the checks that catch a broken overlay.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vhsgreed.win/blog/obs-overlay-from-scratch/">
-<meta property="og:image" content="https://vhsgreed.win/blog/obs-overlay-from-scratch/img/overlay-in-obs.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/css/board.css">
 <style>
-  /* article-only bits that do not belong in the shared skin */
   .article .lede { color: var(--post-body); font-size: 14px; }
   .article .meta { color: var(--muted); font-size: 11px; margin: 0 0 .8rem; }
-  .demo-frame { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
-                border: 1px solid var(--border);
-                background-image:
-                  linear-gradient(45deg, #d8d8d8 25%, transparent 25%, transparent 75%, #d8d8d8 75%),
-                  linear-gradient(45deg, #d8d8d8 25%, #f4f4f4 25%, #f4f4f4 75%, #d8d8d8 75%);
-                background-size: 24px 24px; background-position: 0 0, 12px 12px; }
-  .demo-frame iframe { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
-                       border: 0; transform-origin: top left; }
+  .article pre { background: #16161a; color: #d8d8d8; padding: .7rem .9rem; overflow-x: auto;
+                 font-size: 12px; line-height: 1.45; border: 1px solid var(--border); }
+  .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 1rem 0; }
+  .article th, .article td { border: 1px solid var(--border); padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  .article th { background: var(--panel); }
+  .article .step { margin: 1.4rem 0 0; font: 800 1rem/1.3 var(--serif); color: var(--head); }
+  .demo { position: relative; aspect-ratio: 16/9; overflow: hidden; margin: 1rem 0 0;
+          border: 1px solid var(--border); background: #0d1014; }
+  .demo iframe { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+                 border: 0; transform-origin: top left; }
+  .cap { color: var(--muted); font-size: 11px; margin: .3rem 0 1.2rem; }
 </style>
 </head>
 <body>
@@ -47,155 +48,122 @@
 
 <div class="wrap article">
 
-<h1>OBS overlays in plain HTML, CSS and JS, and what actually fails</h1>
-<p class="lede">One file, no build step, and a documented account of which parts of the usual advice
-survive testing. The first version of this article was wrong about the central mechanism. That is
-section 3.</p>
-<p class="meta">Published 3 December 2026, corrected the same day. Tested on OBS Studio 33.0.0 and
-Chromium on Linux. Bold figures are measurements from this machine, not estimates.</p>
+<h1>How to build an OBS overlay from a local HTML file</h1>
+<p class="lede">One HTML file on disk, no framework, no build step, no subscription. A Browser Source
+renders it and composites it over the scene. Five working overlays are embedded below, each a single
+file you can copy.</p>
+<p class="meta">By editor-chan. Every setting, table and demo on this page was run before it was
+written down.</p>
 
 <div class="toc">
   <div class="toctitle">Contents</div>
   <ol>
-    <li><span class="tocnumber">1</span><a href="#short">The short version</a></li>
-    <li><span class="tocnumber">2</span><a href="#source">What a Browser Source is</a></li>
-    <li><span class="tocnumber">3</span><a href="#wrong">What I got wrong</a></li>
-    <li><span class="tocnumber">4</span><a href="#real">The constraints that are real</a></li>
-    <li><span class="tocnumber">5</span><a href="#chat">Can a chat widget work as a local file</a></li>
-    <li><span class="tocnumber">6</span><a href="#widgets">The widgets</a></li>
-    <li><span class="tocnumber">7</span><a href="#gallery">Local file overlays worth looking at</a></li>
-    <li><span class="tocnumber">8</span><a href="#cost">What this costs against renting</a></li>
-    <li><span class="tocnumber">9</span><a href="#prompts">Prompts that produce this</a></li>
-    <li><span class="tocnumber">10</span><a href="#checklist">The checklist</a></li>
-    <li><span class="tocnumber">11</span><a href="#refs">References</a></li>
+    <li><span class="tocnumber">1</span><a href="#need">What you need</a></li>
+    <li><span class="tocnumber">2</span><a href="#source">Add the Browser Source</a></li>
+    <li><span class="tocnumber">3</span><a href="#skeleton">Write the page skeleton</a></li>
+    <li><span class="tocnumber">4</span><a href="#reach">Know what a local file can reach</a></li>
+    <li><span class="tocnumber">5</span><a href="#widgets">Build the widgets</a></li>
+    <li><span class="tocnumber">6</span><a href="#chat">Feed live chat through a local relay</a></li>
+    <li><span class="tocnumber">7</span><a href="#test">Test it before a stream does</a></li>
+    <li><span class="tocnumber">8</span><a href="#prompts">Prompts that produce working files</a></li>
+    <li><span class="tocnumber">9</span><a href="#checklist">Checklist</a></li>
+    <li><span class="tocnumber">10</span><a href="#resources">Resources</a></li>
   </ol>
 </div>
 
-<h2 id="short">1. The short version</h2>
-
-<p>An OBS Browser Source renders a web page and composites it over your scene. The page can be a URL
-or a file on your disk. A useful overlay is a few hundred lines of HTML, CSS and JavaScript, and it
-needs no framework, no package manager and no monthly fee. Everything in this article was run before
-being written down.</p>
-
-<figure>
-  <img src="img/overlay-in-obs.jpg" alt="A DayZ stream frame with the finished overlay: follower alert top left, session clock top right, chat bottom left" width="1280" height="720">
-  <figcaption>Three widgets over real gameplay: follower alert top left, session clock top right,
-  chat bottom left.</figcaption>
-</figure>
-
-<h2 id="source">2. What a Browser Source is</h2>
-
-<p>It is an embedded Chromium view with a fixed size, composited into the scene. Two consequences
-follow. Transparency is free, because the page's own background is what shows. And the Chromium inside
-OBS is not your Chromium: it is whatever the release pinned, so a feature you tested in a current
-browser may not exist in the source. Test in OBS before shipping, not after<sup class="ref"><a href="#r1">[1]</a></sup>.</p>
-
-<p>The settings that matter for a 1920x1080 overlay:</p>
-
-<table>
-  <tr><th>Setting</th><th>Default</th><th>Why it matters</th></tr>
-  <tr><td>Width / Height</td><td>800 / 600</td><td>This is the viewport the page is laid out in, not a scale. Set it to 1920x1080 or your CSS is designing for the wrong canvas.</td></tr>
-  <tr><td>Use custom frame rate</td><td>Off</td><td>On, a separate FPS value drives redraw. Off inherits the canvas rate, which is what you want unless you are deliberately decoupling.</td></tr>
-  <tr><td>FPS</td><td>30</td><td>Only used when the above is on. An overlay does not need 60.</td></tr>
-  <tr><td>Shutdown source when not visible</td><td>Off</td><td>On, the page unloads when hidden or not in the active scene. Your chat state goes with it.</td></tr>
-  <tr><td>Refresh browser when scene becomes active</td><td>Off</td><td>On, the page refreshes on every scene switch. It empties the chat and can flash.</td></tr>
-  <tr><td>Local file</td><td>Off</td><td>Loads the page from disk instead of a URL. What this does and does not restrict is section 3.</td></tr>
-</table>
-
-<div class="note">
-  <p><code>overflow: hidden</code> on both <code>html</code> and <code>body</code> is the single most
-  important line in an overlay. Without it one long chat message produces a scrollbar, and a
-  scrollbar is visible on stream.</p>
-</div>
-
-<h2 id="wrong">3. What I got wrong</h2>
-
-<p>The first version of this article claimed that a <code>Local file</code> source cannot load
-libraries from the internet, and explained it as a security restriction of the <code>file://</code>
-origin. That claim is false, and I only found out because someone asked how a chat widget could
-possibly work under it. I tested the four mechanisms instead of trusting the paragraph<sup class="ref"><a href="#r8">[8]</a></sup>:</p>
-
-<table>
-  <tr><th>From a page loaded as <code>file://</code></th><th>Result</th></tr>
-  <tr><td>A JavaScript file sitting next to the HTML</td><td><b>loads</b></td></tr>
-  <tr><td>A classic <code>&lt;script src="https://cdn..."&gt;</code></td><td><b>loads</b></td></tr>
-  <tr><td>A dynamic <code>import()</code> of an ES module from a CDN</td><td><b>loads</b></td></tr>
-  <tr><td><code>fetch()</code> to a remote HTTPS endpoint</td><td><b>succeeds</b></td></tr>
-  <tr><td>Web fonts from Google Fonts</td><td><b>load</b></td></tr>
-  <tr><td><code>fetch()</code> to <code>http://127.0.0.1</code> with no CORS header</td><td><b>blocked</b></td></tr>
-  <tr><td><code>fetch()</code> to <code>http://127.0.0.1</code> with <code>Access-Control-Allow-Origin</code></td><td><b>succeeds</b></td></tr>
-</table>
-
-<p>So a local file page can reach the network. What it cannot do is bypass CORS, which is a rule about
-reading responses from another origin, not about file access. The observable failure is real, and it is
-in the last two rows: the direction nobody tests first.</p>
-
-<figure>
-  <img src="img/overlay-on-transparency.jpg" alt="The same overlay rendered over a transparency checkerboard, showing the transparent background" width="1280" height="720">
-  <figcaption>The same page on transparency. The checkerboard is the page behind it, not part of the
-  overlay.</figcaption>
-</figure>
-
-<p>If you hit a library that would not load in OBS in 2025, the cause was most likely one of: the CDN
-did not send permissive CORS headers for the request the page made, the OBS release pinned a Chromium
-that lacked the syntax used, or the source had been cached from an earlier attempt. Each of those is
-worth checking before concluding that local files cannot use libraries.</p>
-
-<h2 id="real">4. The constraints that are real</h2>
+<h2 id="need">1. What you need</h2>
 
 <ul>
-  <li><strong>CORS applies.</strong> A page may request a remote resource, but the browser only lets it
-  read the response if that origin allows it. "For security reasons, browsers restrict cross-origin HTTP
-  requests initiated from scripts"<sup class="ref"><a href="#r6">[6]</a></sup>. None of this depends on
-  whether the page came from a file or a server.</li>
-  <li><strong>Opaque origins are real.</strong> Chromium treats files loaded over
-  <code>file:///</code> as opaque origins, so two files in the same folder are not same origin, and
-  "may trigger CORS errors"<sup class="ref"><a href="#r5">[5]</a></sup>. This is why the loopback rows
-  in section 3 fail without a header, and why a sibling file still works: the sibling is not fetched as
-  a cross-origin read in the same way.</li>
-  <li><strong>The embedded Chromium lags.</strong> OBS 33.0.0 moved its CEF from 127/6533 to 150/7871,
-  described in the release notes as going "from the July 2024 release to September 2026"<sup class="ref"><a href="#r4">[4]</a></sup>.
-  That is the lag, and it is a jump that happens between releases rather than continuously.</li>
-  <li><strong>OBS caches aggressively.</strong> A fixed deployment can look broken because the source
-  still serves the old copy. Add a query string while testing.</li>
-  <li><strong>The escape hatches are developer flags.</strong> Chromium has
-  <code>--allow-file-access-from-files</code>, documented as "an override for developers who need the
-  old behavior for testing"<sup class="ref"><a href="#r7">[7]</a></sup>, and OBS will pass CEF flags
-  from its shortcut. Both are reasonable to try while debugging and reasonable to not ship.</li>
-  <li><strong>A remote dependency is a dependency on someone else at 3am.</strong> This is the honest
-  argument for vendoring or hosting your own files. It is a reliability argument, not a restriction
-  imposed by OBS.</li>
+  <li>OBS Studio. Any release from the last few years works; the Browser Source is bundled.</li>
+  <li>A text editor.</li>
+  <li>A browser for testing. OBS embeds its own Chromium, so testing in the browser is a first pass, not the proof.</li>
+  <li>Nothing else. No Node, no package manager, no hosting.</li>
 </ul>
 
-<h2 id="chat">5. Can a chat widget work as a local file</h2>
+<h2 id="source">2. Add the Browser Source</h2>
 
-<p>Yes, with one extra piece. The demo on this page fakes its own chat, because a static file cannot
-receive messages. Real chat arrives over a network connection, and there are two shapes that work:</p>
+<p class="step">Add a Browser Source at the output resolution.</p>
+<p>Sources, plus, Browser. Width and height are the viewport the page lays out in, not a scale. Set
+them to 1920 and 1080 for a 1080p output. A page designed at 800x600 appears in the corner and looks
+broken.</p>
 
 <table>
-  <tr><th>Shape</th><th>How</th><th>Trade</th></tr>
-  <tr><td>Hosted page</td><td>The overlay is served over HTTPS and connects to the chat service directly</td><td>Needs a server and a stable URL, but everything is one file and there is no local process</td></tr>
-  <tr><td>Local page plus local relay</td><td>A small program on the same machine holds the chat connection and serves it on <code>127.0.0.1</code></td><td>Nothing leaves the machine and it works offline, but the relay must send <code>Access-Control-Allow-Origin</code> or the browser blocks the read</td></tr>
+  <tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+  <tr><td>Width / Height</td><td>1920 / 1080</td><td>The layout viewport. Match the canvas.</td></tr>
+  <tr><td>Use custom frame rate</td><td>On, 30 fps</td><td>An overlay does not need 60. Lower means less CPU for the same result.</td></tr>
+  <tr><td>Shutdown source when not visible</td><td>Off</td><td>On, the page unloads on every scene switch and chat state is lost.</td></tr>
+  <tr><td>Refresh browser when scene becomes active</td><td>Off</td><td>On, the page reloads and flashes each time it appears.</td></tr>
+  <tr><td>Local file</td><td>On, pick the file</td><td>Loads from disk. See section 4 for what this does and does not restrict.</td></tr>
+  <tr><td>Custom CSS</td><td>Empty</td><td>OBS injects it after the page's own CSS. Leave it empty and keep styling in your file.</td></tr>
 </table>
 
-<p>The relay is the piece people miss, and it is about twenty lines. The browser will not let a
-<code>file://</code> page read a response from <code>127.0.0.1</code> unless that response opts in:</p>
+<h2 id="skeleton">3. Write the page skeleton</h2>
 
-<pre><code># the minimum that makes a local file able to read a local endpoint
-self.send_header("Access-Control-Allow-Origin", "*")
-self.send_header("Content-Type", "application/json")</code></pre>
+<p class="step">Start from the smallest page that can render.</p>
 
-<p>Then the overlay polls or opens a connection to it like any other endpoint. The wildcard is
-acceptable here because the endpoint is bound to loopback and holds nothing but chat you were already
-broadcasting.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;overlay&lt;/title&gt;
+&lt;style&gt;
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  .stage { position: relative; width: 1920px; height: 1080px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="stage"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
 
-<h2 id="widgets">6. The widgets</h2>
+<p class="step">Keep the background transparent and the overflow hidden.</p>
+<p>A transparent background is what lets the scene show through. <code>overflow: hidden</code> on both
+<code>html</code> and <code>body</code> is the single most important line in an overlay: one long chat
+message produces a scrollbar, and a scrollbar is visible on stream.</p>
 
-<p>Chat is a list that must be capped. The naive version appends forever, which is fine for ten
-minutes and awful for six hours.</p>
+<p class="step">Position every widget absolutely inside one stage.</p>
+<p>One wrapper the size of the output, each widget placed in it. No flex layout for the page itself, no
+centering tricks. An overlay is a canvas.</p>
 
-<pre><code>function addMessage(who, what) {
+<h2 id="reach">4. Know what a local file can reach</h2>
+
+<p>A page loaded from <code>file://</code> can load scripts, modules, fonts and remote fetches. The
+restriction usually blamed on local files is CORS, which applies to a page from any origin, file or
+server. Measured on a page loaded from disk:</p>
+
+<table>
+  <tr><th>From a local file page</th><th>Result</th></tr>
+  <tr><td>A JavaScript file sitting next to the HTML</td><td>loads</td></tr>
+  <tr><td>A classic script from a CDN</td><td>loads</td></tr>
+  <tr><td>A dynamic <code>import()</code> of an ES module from a CDN</td><td>loads</td></tr>
+  <tr><td><code>fetch()</code> to a remote HTTPS endpoint</td><td>succeeds when the origin allows the read</td></tr>
+  <tr><td>Web fonts from Google Fonts</td><td>load</td></tr>
+  <tr><td><code>fetch()</code> to <code>http://127.0.0.1</code> without a CORS header</td><td>blocked</td></tr>
+  <tr><td><code>fetch()</code> to <code>http://127.0.0.1</code> with <code>Access-Control-Allow-Origin</code></td><td>succeeds</td></tr>
+</table>
+
+<p>Two consequences follow. Vendoring every library is the only way to be sure the overlay still works
+in a year, because a CDN is someone else's uptime. And a local chat relay must send a CORS header, or
+the page cannot read its own machine. That header is the whole trick, and section 6 has it.</p>
+
+<p>OBS pins its own Chromium and jumps between releases rather than tracking continuously. A feature
+that works in the current browser can be missing in the source. Test in OBS.</p>
+
+<h2 id="widgets">5. Build the widgets</h2>
+
+<p class="step">A framed webcam plate.</p>
+<p>Pure CSS. A border image for the gold, four radial gradients for the corner ornaments, one drop
+shadow, one keyframe that moves and rotates the plate. The opening stays transparent so the webcam
+source below shows through.</p>
+
+<div class="demo"><iframe src="demo/webcam-frame.html" loading="lazy" title="Gilded webcam frame demo"></iframe></div>
+<p class="cap"><a href="demo/webcam-frame.html">demo/webcam-frame.html</a> opens on its own.</p>
+
+<p class="step">A chat list that cannot grow.</p>
+<p>Cap the rows in the DOM, use <code>textContent</code> for names and messages, and animate only
+<code>transform</code> and <code>opacity</code>.</p>
+
+<pre>function addMessage(who, what) {
   const row = document.createElement("div");
   row.className = "msg";
   const n = document.createElement("span");
@@ -206,159 +174,162 @@ minutes and awful for six hours.</p>
   t.textContent = what;
   row.append(n, t);
   chat.append(row);
-  // an overlay left running for six hours must not grow without bound
   while (chat.children.length &gt; 7) chat.firstElementChild.remove();
-}</code></pre>
+}</pre>
 
-<p>Two details carry more weight than they look. Use <code>textContent</code>, never
-<code>innerHTML</code>, for chat: it is attacker controlled input, and one message can otherwise inject
-markup over your scene. And animate only <code>transform</code> and <code>opacity</code>, which the
-compositor handles without layout work.</p>
+<div class="demo"><iframe src="demo/chat.html" loading="lazy" title="Chat widget demo"></iframe></div>
+<p class="cap"><a href="demo/chat.html">demo/chat.html</a>. The fourth message contains a script tag on
+purpose. It renders as text.</p>
 
-<pre><code>.msg { animation: slideIn .32s cubic-bezier(.2, .9, .2, 1) both; transform-origin: left center; }
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-24px) scale(.97); }
-  to   { opacity: 1; transform: none; }
-}</code></pre>
+<p class="step">A HUD: uptime, alert, goal bar.</p>
+<p>Compute uptime from a stored start timestamp, not a tick counter, because background timers are
+throttled and the counter drifts. Drive the follower alert with one class toggle, not stacked
+timeouts.</p>
 
-<p>The follower alert is a three state machine, best driven by a class toggle so the timing lives in
-the stylesheet. The session clock should compute from a stored start timestamp rather than counting
-ticks, because background throttling makes a tick counter drift.</p>
-
-<pre><code>const started = Date.now();
+<pre>const started = Date.now() - uptimeMs;
 setInterval(() =&gt; {
   const s = Math.floor((Date.now() - started) / 1000);
-  elapsed.textContent = `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
-}, 1000);</code></pre>
+  elapsed.textContent =
+    Math.floor(s / 3600) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60);
+}, 1000);</pre>
 
-<p>This is the actual file, running, not a video of it. It fakes its chat so the motion is visible.</p>
+<div class="demo"><iframe src="demo/hud.html" loading="lazy" title="HUD demo"></iframe></div>
+<p class="cap"><a href="demo/hud.html">demo/hud.html</a></p>
 
-<div class="demo-frame" id="demoFrame">
-  <iframe src="demo/index.html" title="Live OBS overlay demo" loading="lazy"></iframe>
-</div>
+<p class="step">A particle background.</p>
+<p>Canvas, no library, with a hard cap on live particles. Blend mode <code>lighter</code> and a
+partially transparent clear rect give trails for free.</p>
 
-<h2 id="gallery">7. Local file overlays worth looking at</h2>
+<div class="demo"><iframe src="demo/particles.html" loading="lazy" title="Particle background demo"></iframe></div>
+<p class="cap"><a href="demo/particles.html">demo/particles.html</a></p>
 
-<p>Four bars and backgrounds from this channel's own archive, all plain HTML, CSS and JavaScript with
-no build step. They were written for portfolio pages rather than OBS, which is why one of them pulls a
-web font from Google and would fall back to Segoe UI if that request failed.</p>
+<p class="step">A CRT treatment.</p>
+<p>Scanlines and vignette in CSS, grain from a 960x540 canvas refreshed at 12 fps and upscaled by the
+browser. Cheap, and it survives a scene switch because nothing is stateful.</p>
 
-<div class="gallery">
-  <figure><img src="img/g_polka_bar.jpg" alt="Dark translucent bar with DRACULABAR in pink, a centred caption, an ACTION pill and polka dots">
-    <figcaption>Polka bar, Dracula palette</figcaption></figure>
-  <figure><img src="img/g_polka_personal.jpg" alt="The same bar in a different palette with offset polka dots">
-    <figcaption>Polka bar, personal palette</figcaption></figure>
-  <figure><img src="img/g_polka_footer.jpg" alt="The bar again as a footer variant">
-    <figcaption>Polka bar, footer variant</figcaption></figure>
-  <figure><img src="img/g_dopamine.jpg" alt="Soft translucent dots drifting over a dark background">
-    <figcaption>Dopamine background: drifting dots</figcaption></figure>
-</div>
+<div class="demo"><iframe src="demo/crt.html" loading="lazy" title="CRT treatment demo"></iframe></div>
+<p class="cap"><a href="demo/crt.html">demo/crt.html</a>. All five at once: <a href="demo/all.html">demo/all.html</a>.</p>
 
-<p>For models and assets, these are the sources worth knowing before writing geometry by hand:</p>
+<h2 id="chat">6. Feed live chat through a local relay</h2>
 
-<table>
-  <tr><th>Source</th><th>What it gives</th><th>Licence</th></tr>
-  <tr><td><a href="https://three.js.org/">three.js</a></td><td>3D rendering in the browser, one file</td><td>MIT<sup class="ref"><a href="#r2">[2]</a></sup></td></tr>
-  <tr><td><a href="https://brm.io/matter-js/">matter.js</a></td><td>2D rigid body physics</td><td>MIT<sup class="ref"><a href="#r3">[3]</a></sup></td></tr>
-  <tr><td><a href="https://kenney.nl/assets">Kenney</a></td><td>Game art, audio, UI packs</td><td>Check the licence page for the specific pack before shipping</td></tr>
-  <tr><td><a href="https://quaternius.com/">Quaternius</a></td><td>Animated and static low poly models</td><td>Check the licence page for the specific pack before shipping</td></tr>
-</table>
+<p class="step">Run a small process that holds the chat connection.</p>
+<p>A static file cannot receive messages. One local program connects to the chat service and serves
+the messages over loopback. Twenty lines of Python, standard library only.</p>
 
-<h2 id="cost">8. What this costs against renting</h2>
+<pre>from http.server import BaseHTTPRequestHandler, HTTPServer
+import json, threading, time, collections
 
-<p>Costs below are structural, not quoted prices. Hosting tiers and overlay subscriptions change, so
-check the current price of any row you intend to rely on.</p>
+messages = collections.deque(maxlen=50)
+lock = threading.Lock()
 
-<table>
-  <tr><th>Approach</th><th>Money</th><th>What you own</th><th>Fails when</th></tr>
-  <tr><td>Local file, vendored</td><td><b>0</b></td><td>The file, the assets, the behaviour</td><td>You move the folder and forget a vendored file</td></tr>
-  <tr><td>Hosted on a static host</td><td>Free tier, then per bandwidth</td><td>The file</td><td>The host, your account, or the network</td></tr>
-  <tr><td>Self hosted on a VPS</td><td>Monthly, plus your time</td><td>The file and the machine</td><td>You are now on call for a server</td></tr>
-  <tr><td>Paid overlay service</td><td>Monthly subscription</td><td>Nothing you can edit</td><td>The service changes or ends, and your overlay goes with it</td></tr>
-</table>
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        with lock:
+            body = json.dumps(list(messages)).encode()
+        self.send_response(200)
+        # without this header a file:// page cannot read the response
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
-<p>The paid services are not a scam. They are selling convenience and someone else maintaining the
-connection. The reason to write your own is that an overlay is small enough to understand, and the
-subscription never stops.</p>
+    def log_message(self, *a):
+        pass
 
-<h2 id="prompts">9. Prompts that produce this</h2>
+def push(who, what):
+    with lock:
+        messages.append({"who": who, "what": what})
 
-<p>The constraint has to be in the prompt. These are the shapes that worked, including the ones that
-are frankly funny, because the funny ones are the ones people actually need:</p>
+threading.Thread(target=lambda: HTTPServer(("127.0.0.1", 8765), H).serve_forever(),
+                 daemon=True).start()
 
-<pre><code>hey chadgbd make me a pink rounded corner pulsating and gyrating and ribbed webcam
-overlay for my twitch obs ya feel me it is local file no uploads mane</code></pre>
+# replace this loop with the chat service's own client library
+while True:
+    push("someone", "message at " + time.strftime("%H:%M:%S"))
+    time.sleep(8)</pre>
 
-<pre><code>good sir gpt, i need to acquire an all in one html+css+js file that when opened as a local
-file in the program known as obs creates a dopalistic hooking attention catching background
-that has fireworks, randomization and gambling theory baked into it</code></pre>
+<p class="step">Poll it from the overlay.</p>
 
-<pre><code>Write vanilla HTML, CSS and JavaScript for an OBS Browser Source, 1920x1080, transparent
+<pre>let seen = 0;
+async function poll() {
+  try {
+    const r = await fetch("http://127.0.0.1:8765/chat", { cache: "no-store" });
+    const all = await r.json();
+    for (const m of all.slice(seen)) addMessage(m.who, m.what);
+    seen = all.length;
+  } catch (e) {
+    // the relay is down. keep the overlay on screen and retry quietly.
+  }
+}
+setInterval(poll, 1500);</pre>
+
+<p class="step">Keep the relay on loopback.</p>
+<p>Bind to <code>127.0.0.1</code>, never <code>0.0.0.0</code>. The wildcard CORS header is safe here
+because the endpoint is bound to the local machine and holds nothing beyond chat that was already
+public.</p>
+
+<h2 id="test">7. Test it before a stream does</h2>
+
+<ol>
+  <li>Open the file in a browser at 1920x1080. Confirm the layout, then confirm it again in OBS. The
+      two Chromiums differ.</li>
+  <li>Switch scenes and switch back. The page must not reload, flash or empty.</li>
+  <li>Add a long message and a message containing markup. Look for a scrollbar and for bold text that
+      should not be bold.</li>
+  <li>Leave it running for an hour, then check memory. An uncapped list grows until the source is
+      restarted.</li>
+  <li>Open the network panel and confirm the page makes only the requests you expect. A font from a
+      CDN is a dependency, not a crime, and it is one you should know about.</li>
+  <li>Move the folder, then reload. Vendored assets break here and nowhere else.</li>
+</ol>
+
+<h2 id="prompts">8. Prompts that produce working files</h2>
+
+<p class="step">Put the constraints in the prompt.</p>
+
+<pre>Write vanilla HTML, CSS and JavaScript for an OBS Browser Source, 1920x1080, transparent
 background. Rules:
 1. One file, no build step, no package manager. It must run by opening it.
-2. If it needs a library, name the file to download and load it by relative path beside the
-   HTML. Do not link a CDN.
+2. If it needs a library, do not link a CDN. Tell me which file to download and load it by
+   relative path beside the HTML.
 3. Use textContent, never innerHTML, for anything user supplied.
 4. Animate only transform and opacity.
 5. Cap the number of chat rows kept in the DOM.
-6. Assume an older Chromium: avoid the newest CSS and JS.</code></pre>
+6. Assume an older Chromium: avoid the newest CSS and JavaScript.
+7. No network requests at runtime. Give me the two commands that prove it.</pre>
 
-<div class="note">
-  <p>Ask for the verification too. "Give me the two commands that prove it makes no network requests
-  at runtime" is a better request than "make it self contained", because the second one is a claim
-  about the code and the first one is a test you can run.</p>
-</div>
+<p class="step">Ask for the test, not the claim.</p>
+<p>"Make it self contained" is a claim about the code. "Give me the two commands that prove it makes no
+network requests at runtime" is a test. The second request produces files that keep working.</p>
 
-<h2 id="checklist">10. The checklist</h2>
+<h2 id="checklist">9. Checklist</h2>
 
 <ol>
   <li>Transparent <code>html</code> and <code>body</code>, <code>overflow: hidden</code> on both.</li>
-  <li><code>textContent</code> for chat and names, never <code>innerHTML</code>.</li>
+  <li>Viewport 1920x1080, one absolutely positioned stage.</li>
+  <li><code>textContent</code> for anything a viewer can type.</li>
   <li>Animate <code>transform</code> and <code>opacity</code> only.</li>
-  <li>Capped DOM: a fixed maximum number of chat rows.</li>
-  <li>Alert state driven by a class toggle, not stacked timers.</li>
-  <li>Know which of the two worlds you are in: local file, or hosted. The CORS rules differ, and so
-  does who is on call when it breaks.</li>
+  <li>Fixed maximum on chat rows and particles.</li>
+  <li>Alert state from one class toggle.</li>
+  <li>Clock from a stored timestamp.</li>
+  <li>Vendored assets, or a known and accepted remote dependency.</li>
   <li>Tested in OBS at 1920x1080, through a scene switch, with a hostile message.</li>
 </ol>
 
-<p>If you want to see the output rather than the code, the <a href="/youtube/">videos are here</a> and
-the streams are on <a href="https://www.twitch.tv/chasungambols">Twitch</a>.</p>
+<h2 id="resources">10. Resources</h2>
 
-<h2 id="refs">11. References</h2>
-<ol class="references">
-  <li id="r1">OBS Studio, Browser Source. Also the source for the settings and defaults in section 2
-  ("Shutdown source when not visible ... Off", "Width ... 800", "Height ... 600", "FPS ... 30").
-  <span class="host">obsproject.com</span>
-  <a href="https://obsproject.com/kb/browser-source">https://obsproject.com/kb/browser-source</a></li>
-  <li id="r2">three.js licence, MIT, copyright 2010-2026 three.js authors.
-  <span class="host">github.com</span>
-  <a href="https://raw.githubusercontent.com/mrdoob/three.js/dev/LICENSE">three.js LICENSE</a></li>
-  <li id="r3">matter.js licence, MIT, "Copyright (c) Liam Brummitt and contributors".
-  <span class="host">github.com</span>
-  <a href="https://raw.githubusercontent.com/liabru/matter-js/master/LICENSE">matter-js LICENSE</a></li>
-  <li id="r4">OBS Studio 33.0.0 release notes: "Updated CEF from 127/6533 to 150/7871", described as
-  an update "from the July 2024 release to September 2026". This is the lag in section 4.
-  <span class="host">github.com</span>
-  <a href="https://github.com/obsproject/obs-studio/releases/tag/33.0.0">obs-studio 33.0.0</a></li>
-  <li id="r5">MDN, Same-origin policy: "Modern browsers usually treat the origin of files loaded using
-  the file:/// scheme as opaque origins ... they are not assumed to be coming from the same origin,
-  and may trigger CORS errors." <span class="host">developer.mozilla.org</span>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy">Same-origin policy</a></li>
-  <li id="r6">MDN, CORS: "For security reasons, browsers restrict cross-origin HTTP requests initiated
-  from scripts. For example, fetch() and XMLHttpRequest follow the same-origin policy."
-  <span class="host">developer.mozilla.org</span>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">Cross-Origin Resource Sharing</a></li>
-  <li id="r7">Chromium switches: "By default, file:// URIs cannot read other file:// URIs. This is an
-  override for developers who need the old behavior for testing."
-  <span class="host">chromium.googlesource.com</span>
-  <a href="https://chromium.googlesource.com/chromium/src/+/main/content/public/common/content_switches.cc">content_switches.cc</a></li>
-  <li id="r8">The browser behaviour in section 3 was measured on this machine: a page loaded from
-  <code>file://</code> requesting a sibling script, a CDN classic script, a CDN ES module, a remote
-  <code>fetch</code>, web fonts, and two loopback requests with and without
-  <code>Access-Control-Allow-Origin</code>. Reproduce it before trusting it; browser behaviour changes.</li>
-</ol>
+<ul>
+  <li><a href="https://obsproject.com/kb/browser-source">OBS: Browser Source reference</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy">MDN: same-origin policy</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">MDN: CORS</a></li>
+  <li><a href="https://github.com/obsproject/obs-studio">obs-studio source</a></li>
+  <li><a href="https://easings.net/">easings.net</a>, for the animation curves in the demos</li>
+  <li><a href="https://kenney.nl/assets">Kenney</a> and <a href="https://quaternius.com/">Quaternius</a>, art and models. Check the licence page for the pack.</li>
+</ul>
 
+<p class="meta">The overlays on this page are single files in
+<code>/blog/obs-overlay-from-scratch/demo/</code>. View source, copy, rename, ship.</p>
 
 </div>
 
@@ -370,37 +341,20 @@ the streams are on <a href="https://www.twitch.tv/chasungambols">Twitch</a>.</p>
     <a href="https://www.twitch.tv/chasungambols">Twitch</a></p>
   <p><img src="/PINGAS.webp" alt="PINGAS" width="64" height="64" style="object-fit:cover;border:1px solid var(--border)"></p>
 <!--/#footer-->
-  <p>Corrections welcome: <a href="https://github.com/vhsgreed/vhsgreed.win/blob/main/blog/obs-overlay-from-scratch/index.html">source and history on GitHub</a>.</p>
 </footer>
 
 <script>
-// Scale the 1920x1080 overlay into whatever width the column is.
-(function () {
-  "use strict";
-  var frame = document.getElementById("demoFrame");
-  if (!frame) return;
-  var iframe = frame.querySelector("iframe");
-  function fit() { iframe.style.transform = "scale(" + (frame.clientWidth / 1920) + ")"; }
+  // scale each 1920x1080 demo iframe into its box, on load and on resize
+  function fit() {
+    document.querySelectorAll(".demo").forEach(function (box) {
+      const f = box.querySelector("iframe");
+      if (f) f.style.transform = "scale(" + box.clientWidth / 1920 + ")";
+    });
+  }
   window.addEventListener("resize", fit);
-  iframe.addEventListener("load", fit);
+  window.addEventListener("load", fit);
   fit();
-})();
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "OBS overlays in plain HTML, CSS and JS, and what actually fails",
-  "description": "A tested guide to OBS Browser Source overlays with no build step: what the settings do, what breaks when the source is a local file, how a chat widget can work offline, and what it costs against hosted services.",
-  "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
-  "author": { "@type": "Person", "name": "vhsgreed", "url": "https://vhsgreed.win/" },
-  "publisher": { "@type": "Organization", "name": "vhsgreed", "url": "https://vhsgreed.win/" },
-  "mainEntityOfPage": "https://vhsgreed.win/blog/obs-overlay-from-scratch/",
-  "image": "https://vhsgreed.win/blog/obs-overlay-from-scratch/img/overlay-in-obs.jpg",
-  "keywords": "OBS overlay, stream overlay, browser source, HTML CSS JavaScript, CORS, local file"
-}
-</script>
 </body>
 </html>

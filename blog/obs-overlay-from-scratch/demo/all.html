@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overlay demos</title>
+<style>
+  html, body { margin: 0; background: #101216; color: #e8e8ea;
+               font: 15px/1.5 system-ui, sans-serif; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+  .cell { position: relative; aspect-ratio: 16/9; background: #16181d; border: 1px solid #2a2e36; overflow: hidden; }
+  .cell iframe { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; border: 0;
+                 transform-origin: top left; transform: scale(.35); }
+  .cell b { position: absolute; left: 8px; bottom: 8px; z-index: 2;
+            background: #000a; padding: 2px 6px; font: 12px monospace; }
+  h1 { margin: 8px 12px 0; font-size: 18px; }
+  p.note { margin: 4px 12px 10px; color: #9aa2b1; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Overlay demos</h1>
+<p class="note">Local files, no build step, no network requests. Add any of them to OBS as a Browser
+Source at 1920x1080.</p>
+<div class="grid">
+  <div class="cell"><iframe src="webcam-frame.html"></iframe><b>webcam-frame.html</b></div>
+  <div class="cell"><iframe src="chat.html"></iframe><b>chat.html</b></div>
+  <div class="cell"><iframe src="hud.html"></iframe><b>hud.html</b></div>
+  <div class="cell"><iframe src="particles.html"></iframe><b>particles.html</b></div>
+  <div class="cell"><iframe src="crt.html"></iframe><b>crt.html</b></div>
+</div>
+</body>
+</html>

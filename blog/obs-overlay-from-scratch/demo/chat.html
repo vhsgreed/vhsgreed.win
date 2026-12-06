@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat widget, local file overlay</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  .stage { position: relative; width: 1920px; height: 1080px; }
+  #chat {
+    position: absolute; left: 64px; bottom: 64px; width: 720px;
+    display: flex; flex-direction: column; gap: 10px;
+    font: 500 30px/1.35 "Segoe UI", system-ui, sans-serif;
+  }
+  .msg {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 12px 18px; border-radius: 10px;
+    background: rgba(8, 10, 14, .78); border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
+    animation: slideIn .34s cubic-bezier(.2,.9,.2,1) both;
+    transform-origin: left center;
+  }
+  .who { color: #7fd1b9; font-weight: 700; flex: none; }
+  .what { color: #e8e8ea; overflow-wrap: anywhere; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-28px) scale(.96); }
+    to   { opacity: 1; transform: none; }
+  }
+  .badge {
+    position: absolute; left: 64px; bottom: 20px;
+    color: rgba(255,255,255,.35); font: 400 16px/1 system-ui, sans-serif;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="chat"></div>
+  <div class="badge">local demo feed, capped at 7 rows</div>
+</div>
+<script>
+  const chat = document.getElementById("chat");
+
+  function addMessage(who, what) {
+    const row = document.createElement("div");
+    row.className = "msg";
+    const n = document.createElement("span");
+    n.className = "who";
+    n.textContent = who + ":";
+    const t = document.createElement("span");
+    t.className = "what";
+    t.textContent = what;
+    row.append(n, t);
+    chat.append(row);
+    while (chat.children.length > 7) chat.firstElementChild.remove();
+  }
+
+  // a hostile message is in the feed on purpose: it must render as text, not markup
+  const feed = [
+    ["vhsgreed", "we are live, the horse is in the field"],
+    ["grubby", "is that a gnome"],
+    ["karlfan99", "turn the game volume up"],
+    ["modbot", "be nice in chat"],
+    ["xX_slayer", "<img src=x onerror=alert(1)> nice frame"],
+    ["lurker", "what game is this"],
+    ["nightowl", "the bob is too fast"],
+    ["vhsgreed", "the bob is not too fast"],
+    ["grubby", "it is a little fast"],
+    ["karlfan99", "chat is lying to you"]
+  ];
+  let i = 0;
+  function tick() {
+    const [who, what] = feed[i % feed.length];
+    addMessage(who, what);
+    i += 1;
+    setTimeout(tick, 1300 + Math.random() * 900);
+  }
+  addMessage(feed[0][0], feed[0][1]);
+  i = 1;
+  setTimeout(tick, 900);
+</script>
+</body>
+</html>

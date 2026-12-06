@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Particle background, local file overlay</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  const cv = document.getElementById("c");
+  const g = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const PALETTE = ["#ff4d6d", "#ffd166", "#4cc9f0", "#b5179e", "#80ed99"];
+  const MAX_PARTICLES = 900;
+
+  let parts = [];
+  let sparks = [];
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function burst(x, y) {
+    const n = 48;
+    const hue = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + rnd(-.05, .05);
+      const sp = rnd(3, 9);
+      sparks.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 1,
+        decay: rnd(.008, .016),
+        colour: hue,
+        size: rnd(1.5, 3.6)
+      });
+    }
+    // enforced cap: the overlay may run for eight hours and must not grow
+    if (sparks.length > MAX_PARTICLES) sparks = sparks.slice(sparks.length - MAX_PARTICLES);
+  }
+
+  function step() {
+    // trails rather than a clear, so movement reads as motion
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "rgba(6, 8, 12, .18)";
+    g.fillRect(0, 0, W, H);
+
+    g.globalCompositeOperation = "lighter";
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.vy += .07;          // gravity
+      p.vx *= .988;         // drag
+      p.vy *= .992;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      g.globalAlpha = Math.max(0, p.life);
+      g.fillStyle = p.colour;
+      g.beginPath();
+      g.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "source-over";
+    requestAnimationFrame(step);
+  }
+
+  function schedule() {
+    const x = rnd(W * .12, W * .88);
+    const y = rnd(H * .12, H * .6);
+    burst(x, y);
+    setTimeout(schedule, rnd(180, 520));
+  }
+
+  step();
+  schedule();
+</script>
+</body>
+</html>

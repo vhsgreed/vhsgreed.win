@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HUD: clock, alert, goal bar, local file overlay</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  .stage { position: relative; width: 1920px; height: 1080px;
+           font: 600 26px/1.2 "Segoe UI", system-ui, sans-serif; }
+
+  .panel {
+    position: absolute; padding: 14px 22px; border-radius: 10px;
+    background: rgba(8,10,14,.78); border: 1px solid rgba(255,255,255,.14);
+    color: #e8e8ea; box-shadow: 0 10px 26px rgba(0,0,0,.45);
+  }
+  .label { color: #8ea0b5; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+
+  #clock { right: 56px; top: 56px; text-align: right; }
+  #clock .value { font: 700 44px/1 "DejaVu Sans Mono", monospace; margin-top: 6px; }
+
+  #goal { left: 56px; top: 56px; width: 420px; }
+  .bar { margin-top: 10px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #4cc9f0, #80ed99);
+    transform-origin: left center;
+    transition: transform .6s cubic-bezier(.2,.9,.2,1);
+  }
+
+  #alert {
+    position: absolute; left: 50%; top: 120px; transform: translateX(-50%);
+    display: flex; gap: 20px; align-items: center;
+    padding: 18px 28px; border-radius: 14px;
+    background: rgba(12,14,20,.9); border: 1px solid rgba(255,255,255,.18);
+    color: #fff; font-size: 32px; font-weight: 700;
+    opacity: 0; pointer-events: none;
+    transition: opacity .35s ease, transform .35s cubic-bezier(.2,.9,.2,1);
+  }
+  #alert.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #alert.hide { transform: translateX(-50%) translateY(-18px); }
+  #alert .who { color: #7fd1b9; }
+  #alert .icon { font-size: 40px; }
+
+  .ring {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: conic-gradient(#ffd166 0 25%, rgba(255,255,255,.14) 25% 100%);
+    animation: spin 2.4s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg) } }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div id="goal" class="panel">
+    <div class="label">Sub goal</div>
+    <div><span id="goalNow">0</span> / <span id="goalTotal">50</span></div>
+    <div class="bar"><div class="fill" id="goalFill"></div></div>
+  </div>
+
+  <div id="clock" class="panel">
+    <div class="label">Uptime</div>
+    <div class="value" id="elapsed">0:00:00</div>
+  </div>
+
+  <div id="alert">
+    <div class="ring"></div>
+    <div><span class="who" id="alertWho">someone</span> just followed</div>
+  </div>
+
+</div>
+<script>
+  // clock: computed from a stored start time, never from a tick counter.
+  // a tick counter drifts because background timers are throttled.
+  const started = Date.now() - 3 * 3600 * 1000 - 17 * 60 * 1000;
+  const elapsedEl = document.getElementById("elapsed");
+  const two = (n) => String(n).padStart(2, "0");
+
+  function drawClock() {
+    const s = Math.floor((Date.now() - started) / 1000);
+    elapsedEl.textContent =
+      Math.floor(s / 3600) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60);
+  }
+  drawClock();
+  setInterval(drawClock, 1000);
+
+  // goal bar: width set through transform, so the compositor handles it
+  const total = 50;
+  let now = 0;
+  const fill = document.getElementById("goalFill");
+  const nowEl = document.getElementById("goalNow");
+
+  function addSubs(n) {
+    now = Math.min(total, now + n);
+    nowEl.textContent = now;
+    fill.style.transform = "scaleX(" + (now / total) + ")";
+    fill.style.width = "100%";
+  }
+  addSubs(0);
+
+  // alert: a class toggle on one element, not stacked timers
+  const alertBox = document.getElementById("alert");
+  const alertWho = document.getElementById("alertWho");
+  const names = ["grubby", "nightowl", "lurker", "modbot", "karlfan99"];
+  let hideTimer = null;
+
+  function showAlert(who) {
+    alertWho.textContent = who;          // textContent, never innerHTML
+    alertBox.classList.remove("hide");
+    alertBox.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      alertBox.classList.add("hide");
+      alertBox.classList.remove("show");
+    }, 3200);
+  }
+
+  let i = 0;
+  setTimeout(function loop() {
+    showAlert(names[i++ % names.length]);
+    addSubs(1);
+    setTimeout(loop, 5200);
+  }, 900);
+</script>
+</body>
+</html>

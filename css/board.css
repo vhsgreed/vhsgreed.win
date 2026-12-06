@@ -76,7 +76,11 @@ body {
 
 /* ---------- masthead ---------- */
 
-.board-head { padding: .9rem 1rem .4rem; text-align: center; }
+.board-head {
+  width: min(100%, 74rem); margin: 0 auto .5rem; padding: .9rem 1rem .4rem;
+  text-align: center;
+  background: var(--bg); border: 1px solid var(--border);
+}
 .board-head .logo {
   display: inline-block;
   color: var(--head);
@@ -96,7 +100,10 @@ hr.rule { border: 0; height: 1px; margin: .6rem 1rem .9rem; background: var(--bo
 
 /* ---------- content shell ---------- */
 
-.wrap { width: min(100%, 74rem); margin: 0 auto; padding: 0 1rem; }
+.wrap {
+  width: min(100%, 74rem); margin: 0 auto; padding: 1rem 1.2rem 1.6rem;
+  background: var(--bg); border: 1px solid var(--border);
+}
 
 h1, h2, h3, h4 {
   margin: 1.1rem 0 .4rem;
@@ -243,4 +250,25 @@ th { background: var(--panel); color: var(--head); font-size: 11px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ---------- no-JS gallery (stills for reviews) ---------- */
+
+.gallery {
+  display: grid; gap: .5rem; margin: 1rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.gallery a { display: block; padding: 3px; border: 1px solid var(--border); background: var(--panel); }
+.gallery img { display: block; width: 100%; height: auto; }
+.gallery figcaption { margin-top: .3rem; color: var(--muted); font-size: 11px; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 20; display: none;
+  background: rgba(0, 0, 0, .88); padding: 2rem;
+}
+.lightbox:target { display: grid; place-items: center; }
+.lightbox img { max-width: 96vw; max-height: 92vh; border: 1px solid #555; }
+.lightbox .close {
+  position: absolute; top: .6rem; right: 1rem; color: #fff; text-decoration: none;
+  font: 700 20px/1 var(--serif);
 }

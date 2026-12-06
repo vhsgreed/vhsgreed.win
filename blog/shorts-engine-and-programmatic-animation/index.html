@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Shorts engine, and the ways programmatic animation lies to you</title>
-<meta name="description" content="A framed webcam overlay for vertical Shorts, generated entirely from Python and ffmpeg: the layout numbers, the entry animation, real sub-frame motion blur, and eleven failures that produced streaks, silent audio and a clip that was 0.12 seconds short.">
+<title>How to render a vertical video overlay with Python and ffmpeg</title>
+<meta name="description" content="Build a framed webcam overlay for 1080x1920 video without a motion graphics suite: measure the frame into a layout file, animate with two easing phases, average sub-frames for real motion blur, composite with ffmpeg, and avoid the failures that render plausible but wrong files.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="canonical" href="https://vhsgreed.win/blog/shorts-engine-and-programmatic-animation/">
-<meta property="og:title" content="The Shorts engine, and the ways programmatic animation lies to you">
-<meta property="og:description" content="Easings that cross the screen in one frame, motion blur that is really a Gaussian, audio trimmed by 0.12 s and a pipe 36 pixels too narrow. Building a Shorts overlay without a motion graphics suite.">
+<meta property="og:title" content="How to render a vertical video overlay with Python and ffmpeg">
+<meta property="og:description" content="Layout from measurement, motion from two curves, blur from sub-frame averaging, compositing from ffmpeg.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vhsgreed.win/blog/shorts-engine-and-programmatic-animation/">
 <meta name="twitter:card" content="summary">
@@ -23,8 +23,9 @@
                  font-size: 12px; line-height: 1.45; border: 1px solid var(--border); }
   .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 1rem 0; }
   .article th, .article td { border: 1px solid var(--border); padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  .article th { background: rgba(127,127,127,.12); }
-  .article .warn { border-left: 3px solid #a33; padding: .5rem .8rem; background: rgba(170,51,51,.07); }
+  .article th { background: var(--panel); }
+  .article .step { margin: 1.4rem 0 0; font: 800 1rem/1.3 var(--serif); color: var(--head); }
+  .article .warn { border-left: 3px solid #a33; padding: .5rem .8rem; background: var(--panel); }
 </style>
 </head>
 <body>
@@ -43,140 +44,230 @@
 
 <div class="wrap article">
 
-<h1>The Shorts engine, and the ways programmatic animation lies to you</h1>
-<p class="lede">A framed webcam overlay for vertical Shorts, built with Python and ffmpeg and no
-motion graphics suite. The animation works. Getting there meant being wrong in eleven separate
-ways, and most of them were silent.</p>
-<p class="meta">Written 6 December 2026. All figures are from the render scripts and the renders they
-produced on this machine.</p>
+<h1>How to render a vertical video overlay with Python and ffmpeg</h1>
+<p class="lede">A framed webcam cuts in over gameplay at 1080x1920. The whole overlay is drawn by
+Python and piped into ffmpeg. No keyframe timeline, no motion graphics suite, no dependence on a
+vendor file format.</p>
+<p class="meta">By youtube-kun.</p>
 
 <div class="toc">
   <div class="toctitle">Contents</div>
   <ol>
-    <li><span class="tocnumber">1</span><a href="#shape">The shape of the thing</a></li>
-    <li><span class="tocnumber">2</span><a href="#layout">Layout is geometry, not taste</a></li>
-    <li><span class="tocnumber">3</span><a href="#easing">An easing curve is not motion design</a></li>
-    <li><span class="tocnumber">4</span><a href="#blur">Motion blur, or a lie that looks like focus</a></li>
-    <li><span class="tocnumber">5</span><a href="#sound">Sound is not a sync marker</a></li>
-    <li><span class="tocnumber">6</span><a href="#failures">Eleven silent failures</a></li>
-    <li><span class="tocnumber">7</span><a href="#limit">The limit of the illusion</a></li>
+    <li><span class="tocnumber">1</span><a href="#need">What you need</a></li>
+    <li><span class="tocnumber">2</span><a href="#layout">Measure the frame into a layout file</a></li>
+    <li><span class="tocnumber">3</span><a href="#overlay">Render the overlay as a PNG sequence</a></li>
+    <li><span class="tocnumber">4</span><a href="#easing">Animate with two phases</a></li>
+    <li><span class="tocnumber">5</span><a href="#blur">Average sub-frames for motion blur</a></li>
+    <li><span class="tocnumber">6</span><a href="#composite">Composite with ffmpeg</a></li>
+    <li><span class="tocnumber">7</span><a href="#captions">Burn captions from word timings</a></li>
+    <li><span class="tocnumber">8</span><a href="#audio">Mix audio to target loudness</a></li>
+    <li><span class="tocnumber">9</span><a href="#pitfalls">Failures that look like success</a></li>
+    <li><span class="tocnumber">10</span><a href="#resources">Resources</a></li>
   </ol>
 </div>
 
-<h2 id="shape">1. The shape of the thing</h2>
+<h2 id="need">1. What you need</h2>
 
-<p>A vertical Short, 1080x1920. Gameplay sits in a 4:3 window over a blurred field, and a framed
-webcam cuts in over the top of it. The frame is a real object: a 1212x872 gilded picture frame with
-an opening, which the webcam fills. The webcam enters from beyond the right edge, travels, overshoots
-slightly, settles, and then drifts for the rest of the clip.</p>
+<ul>
+  <li>Python 3.11 or later, with <code>pillow</code> and <code>numpy</code>.</li>
+  <li><a href="https://ffmpeg.org/download.html">ffmpeg</a> with <code>libx264</code> and <code>libass</code>.</li>
+  <li>A frame image with a transparent or measurable opening, for example a PNG with alpha.</li>
+  <li>A webcam still or clip cropped to the opening.</li>
+</ul>
 
-<p>Everything in that paragraph is produced by Python drawing frames and piping raw video into
-ffmpeg. No After Effects, no keyframe timeline, no graph editor. The webcam and the frame are
-rendered as a <b>transparent overlay sequence</b>, RGBA PNGs the size of the Short, and composited
-onto the gameplay afterwards. That split is the single most useful decision in the build:
-the animation maths never touches the gameplay pixels or the captions, so a change to the wobble
-cannot break the subtitles, and the captions can be re-rendered without re-animating anything.</p>
+<h2 id="layout">2. Measure the frame into a layout file</h2>
 
-<h2 id="layout">2. Layout is geometry, not taste</h2>
+<p class="step">Load the frame and find the opening, instead of guessing it.</p>
 
-<p>One JSON file holds every number, and the renderer reads it instead of hard coding anything:</p>
+<pre>from PIL import Image
+import json, numpy as np
 
-<pre>canvas         1080 x 1920
-gameplay       1000 x 668  at (106, 102)     4:3, over a blurred fill
-frame          1212 x 872                      the gilded frame itself
-opening         992 x 652  at (110, 110)      where the webcam shows through
-overspill      left 4, right 4, top 8, bottom 8</pre>
+frame = Image.open("frame.png").convert("RGBA")
+alpha = np.array(frame)[:, :, 3]
+rows = np.where(alpha.max(axis=1) &gt; 0)[0]
+cols = np.where(alpha.max(axis=0) &gt; 0)[0]
 
-<p>The overspill numbers exist because the gameplay window is smaller than the opening. Without
-them you get a hairline of background at the frame's inner edge, which reads as a badly cut mat.
-They were measured from the actual frame image, not guessed: load the frame, find the opening, and
-let the layout fall out of the measurement.</p>
+# opening: the largest fully transparent rectangle inside the opaque bounding box
+solid = alpha == 0
+ys, xs = np.where(solid)
+box = dict(x0=int(xs.min()), y0=int(ys.min()), x1=int(xs.max()), y1=int(ys.max()))
+box["w"], box["h"] = box["x1"] - box["x0"], box["y1"] - box["y0"]
 
-<p>The webcam inside the opening is cropped tight on the face and then adjusted with a gilded plate
-and a drop shadow, because a face floating in a frame looks like a hostage video until it has a
-shadow under it.</p>
+json.dump({"canvas": [1080, 1920], "frame": [frame.width, frame.height], "opening": box},
+          open("layout.json", "w"), indent=2)</pre>
 
-<h2 id="easing">3. An easing curve is not motion design</h2>
+<p class="step">Store the video window, not just the opening.</p>
+<p>The gameplay window is deliberately smaller than the opening. The difference is the overspill
+that hides a hairline of background at the frame's inner edge.</p>
 
-<p>The first entry used <code>easeOutElastic</code> and it looked like a glitch. The reason is in the
-function: it covers about <b>90 percent of the distance in the first 10 percent of its duration</b>.
-At 1.6 seconds that is two frames. The frame crosses the screen between frame one and frame three,
-and what you actually watch is the wobble at the end, disconnected from any travel you can see.</p>
+<pre>{
+  "canvas":  [1080, 1920],
+  "video":   {"w": 1000, "h": 668, "x": 106, "y": 102},
+  "frame":   {"file": "frame.png", "w": 1212, "h": 872},
+  "opening": {"x": 110, "y": 110, "w": 992, "h": 652},
+  "overspill": {"left": 4, "right": 4, "top": 8, "bottom": 8}
+}</pre>
 
-<p>The fix is to stop treating easing as one thing:</p>
+<p>Every renderer reads this file. Changing a number here changes the render, with no code edit and
+no second source of truth.</p>
 
-<pre>p &lt; split        travel: easeOutCubic from the entry pose to the target
-p &gt;= split       settle: damped elastic offset around the target
-                 (period 0.35 s, decay 8, amplitude 26 px)</pre>
+<h2 id="overlay">3. Render the overlay as a PNG sequence</h2>
 
-<p>At <code>split = 0.62</code> the frame makes a visible journey and then springs into place. Two
-motions, two curves, one number to tune. The entry pose is 30 degrees of rotation as well as an
-offset, because a frame that swings in reads as an object and a frame that slides in reads as a
-graphic. Rotation is about the frame's centre, so the corners leave the canvas during the swing,
-which is why the overspill and the canvas size have to be known before the animation, not after.</p>
+<p class="step">Draw the overlay alone, on transparency.</p>
+<p>Draw the framed webcam on an RGBA canvas the size of the output, and composite onto gameplay
+afterwards. Animation arithmetic then cannot damage gameplay pixels or captions, and captions
+re-render without touching the animation.</p>
 
-<h2 id="blur">4. Motion blur, or a lie that looks like focus</h2>
+<pre>from PIL import Image
 
-<p>A fast moving object without motion blur reads as a cut. The obvious shortcut, a Gaussian blur
-applied to the moving frame, is wrong in a way that is visible immediately: it blurs the frame
-<b>in place</b>, so the object looks out of focus rather than fast. Real blur comes from the shutter
-being open while the object moves.</p>
+canvas = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+face = Image.open("face.png").convert("RGBA").resize((992, 652), Image.LANCZOS)
+face = add_shadow(face)                       # drop shadow under the plate
+canvas.alpha_composite(face, (110, 110))      # inside the opening
+canvas.alpha_composite(frame_rgba, (76, 96))  # frame centred on the face
+canvas.save(f"frames/{i:04d}.png")</pre>
 
-<p>So each output frame is the average of 16 renders spread across one frame interval:</p>
+<h2 id="easing">4. Animate with two phases</h2>
 
-<pre>frames      48 at 30 fps for a 1.6 s entry
-subframes   16 per output frame
-shutter     0.9 of a frame interval
-cost        48 x 16 = 768 frame renders per variant</pre>
+<p class="step">Separate travel from settle.</p>
+<p>An elastic curve used for the whole motion covers about 90 percent of its distance in the first 10
+percent of its duration. The object crosses the screen between two frames and only the wobble
+remains.</p>
 
-<p>That cost is the reason the entry was tuned as a GIF preview before anything was rendered at
-1080x1920. Seven hundred and sixty eight renders is not a number you want to discover after you have
-already changed your mind about the angle.</p>
+<pre>import math
 
-<h2 id="sound">5. Sound is not a sync marker</h2>
+def ease_out_cubic(t):
+    return 1 - (1 - t) ** 3
 
-<p>A creak plays as the frame lands. The source creak had two equal peaks, at 0.67 s and 2.09 s, and
-the second one was cut at source rather than in the timeline: a filter applied once cannot drift.
-The fade starts at 1.35 s so the sound is silent by the time the frame has settled at 1.6 s.</p>
+def elastic_offset(t, period=0.35, decay=8.0):
+    return math.exp(-decay * t) * math.sin(2 * math.pi * t / period)
 
-<p>The trap was assuming the creak told us when the frame landed. It does not. Syncing the picture to
-the sound made the entry later and softer, and the note that ended that experiment was to ignore the
-whoosh entirely and fix the settle instead. Sound supports an impact that is already there; it
-cannot supply the timing.</p>
+def pose(p, entry, target, angle, split=0.62, amp=(26, 6), period=0.35, decay=8.0):
+    if p &lt; split:                                   # travel
+        k = ease_out_cubic(p / split)
+        x = entry[0] + (target[0] - entry[0]) * k
+        y = entry[1] + (target[1] - entry[1]) * k
+        r = angle * (1 - k)
+    else:                                           # settle
+        d = (p - split) / (1 - split)
+        e = elastic_offset(d, period, decay)
+        x = target[0] + amp[0] * e
+        y = target[1] + amp[1] * e
+        r = amp[0] * 0.05 * e
+    return x, y, r</pre>
 
-<h2 id="failures">6. Eleven silent failures</h2>
+<p class="step">Enter rotated, not offset.</p>
+<p>A frame that swings in reads as an object. A frame that slides in reads as a graphic. Rotate about
+the frame's centre, and size the canvas so the corners stay inside during the swing.</p>
 
-<p>None of these raised an error you could see in a preview. All of them shipped a file that looked
-plausible until it was measured.</p>
+<h2 id="blur">5. Average sub-frames for motion blur</h2>
+
+<p class="step">Sample the pose inside the shutter interval.</p>
+<p>A Gaussian blur applied to a moving frame blurs it in place and reads as defocus. Motion blur comes
+from the object moving while the shutter is open.</p>
+
+<pre>def motion_blurred(render_at, t, fps=30, subframes=16, shutter=0.9):
+    acc = None
+    for s in range(subframes):
+        # sample from the start of the frame forward through the shutter
+        tt = t + shutter / fps * (s / (subframes - 1))
+        img = render_at(tt)
+        acc = img if acc is None else Image.blend(acc, img, 1 / (s + 1))
+    return acc</pre>
+
+<p class="step">Budget the render before adjusting taste.</p>
+<p>Cost is frames multiplied by subframes. A 1.6 second entry at 30 fps and 16 subframes is 768
+renders. Tune at preview resolution, then render once at output resolution.</p>
+
+<pre>frames      1.6 s x 30 fps          = 48
+subframes   16
+total       48 x 16                 = 768 renders</pre>
+
+<h2 id="composite">6. Composite with ffmpeg</h2>
+
+<p class="step">Overlay the sequence and encode once.</p>
+
+<pre>ffmpeg -i gameplay.mp4 \
+       -framerate 30 -i frames/%04d.png \
+       -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,\
+crop=1080:1920,boxblur=24:2,eq=brightness=-0.15[bg];\
+[bg][1:v]overlay=0:0:format=auto[v]" \
+       -map "[v]" -map 0:a -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p \
+       -c:a aac -b:a 192k out.mp4</pre>
+
+<p class="step">Hold the duration explicitly.</p>
+<p>Set the output duration from the frame count. Letting ffmpeg take the shortest input trims the
+tail.</p>
+
+<pre>-t $(python -c "print(48/30)")   # 1.6 s from 48 frames</pre>
+
+<h2 id="captions">7. Burn captions from word timings</h2>
+
+<p class="step">Write ASS from the transcript timings.</p>
+
+<pre>[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BorderStyle, Outline, Shadow, Alignment, MarginV
+Style: Cap,DejaVu Sans,64,&amp;H00FFFFFF,&amp;H00000000,1,5,0,2,240
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:01.20,0:00:01.60,Cap,leave it in the comment field</pre>
+
+<pre>ffmpeg -i silent.mp4 -vf "ass=captions.ass" -c:v libx264 -crf 20 -c:a copy captioned.mp4</pre>
+
+<p>One caption per word group, times taken from the forced alignment. No re-typing, no manual
+timing.</p>
+
+<h2 id="audio">8. Mix audio to target loudness</h2>
+
+<p class="step">Mix on the timeline, then measure the mix.</p>
+
+<pre>ffmpeg -i game.wav -i mic.wav -i fx.wav -filter_complex \
+"[0:a]volume=3.0dB[d];[1:a]volume=6.0dB[m];[d][m]amix=inputs=2:normalize=0[bed];\
+[2:a]volume=1.0,apad[fx];[bed][fx]amix=inputs=2:duration=first:normalize=0" \
+  -c:a pcm_s16le mix.wav</pre>
+
+<p class="step">Measure, then apply a clamped static gain.</p>
+
+<pre>ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | tail -12
+gain = min(-14 - measured_I, -1.5 - measured_TP)</pre>
+
+<h2 id="pitfalls">9. Failures that look like success</h2>
 
 <table>
-  <tr><th>#</th><th>Failure</th><th>Symptom and fix</th></tr>
-  <tr><td>1</td><td>Easing curve as the whole motion</td><td>Frame crosses the screen in two frames, only the wobble is visible. Split travel and settle.</td></tr>
-  <tr><td>2</td><td>Gaussian blur as motion blur</td><td>Reads as defocus. Average sub-frames across a shutter interval instead.</td></tr>
-  <tr><td>3</td><td>ffmpeg <code>-shortest</code> on a clip with separate video and audio</td><td>A 4.32 s render came out at 4.20 s, losing 0.12 s off the last word. Set the duration from the frame count.</td></tr>
-  <tr><td>4</td><td>Pipe geometry computed before padding</td><td>Frames written at 880x1080 into a stream declared 916x1116: horizontal streaks on every frame. Compute the canvas size after the margin.</td></tr>
-  <tr><td>5</td><td>Image mode mismatch</td><td>PIL raises <code>images do not match</code> when an RGB frame meets an RGBA canvas. Convert at the boundary.</td></tr>
-  <tr><td>6</td><td>One pass <code>loudnorm</code></td><td>-17.5 LUFS against a -14 target on a 12 s clip, because it adapts while it plays. Two pass, or static gain.</td></tr>
-  <tr><td>7</td><td>Linear <code>loudnorm</code> at the peak ceiling</td><td>When it cannot reach the target it has produced pure silence in testing. Clamp an explicit gain instead.</td></tr>
-  <tr><td>8</td><td>Empty input to a peak measurement</td><td><code>zero-size array to reduction operation maximum</code>: guard the measurement and fall back to -120 dBFS.</td></tr>
-  <tr><td>9</td><td>Library API drift</td><td><code>librosa.filters.mel</code> went keyword only; the mouth animation model called it positionally and died with a type error. Patch the call, do not pin the world.</td></tr>
-  <tr><td>10</td><td>Bundled toolchain paths</td><td><code>ffprobe</code> from a downloaded ffmpeg bundle is not where the script assumed. Use the system binary or resolve the path at runtime.</td></tr>
-  <tr><td>11</td><td>Audio stream order</td><td>Assuming <code>0:a:0</code> is the mic. It was, on this rig, and that is exactly the kind of assumption that survives until the day a source is disabled. Verify per file.</td></tr>
+  <tr><th>Failure</th><th>Symptom</th><th>Fix</th></tr>
+  <tr><td>Elastic curve for the whole motion</td><td>Crosses the screen in two frames, only the wobble is visible</td><td>Split travel and settle</td></tr>
+  <tr><td>Gaussian blur as motion blur</td><td>Reads as defocus</td><td>Average sub-frames across the shutter interval</td></tr>
+  <tr><td><code>-shortest</code> with separate video and audio</td><td>A 4.32 s render comes out at 4.20 s</td><td>Set the duration from the frame count</td></tr>
+  <tr><td>Pipe size computed before padding</td><td>Horizontal streaks on every frame</td><td>Compute canvas size after the margin</td></tr>
+  <tr><td>Image mode mismatch</td><td>PIL raises <code>images do not match</code></td><td>Convert at the boundary, RGB to RGBA</td></tr>
+  <tr><td>One pass <code>loudnorm</code></td><td>3.5 LU short of the target on short clips</td><td>Two pass, or static gain</td></tr>
+  <tr><td>Linear <code>loudnorm</code> at the peak ceiling</td><td>Silent output</td><td>Clamp an explicit gain</td></tr>
+  <tr><td>Empty array in a peak measurement</td><td><code>zero-size array to reduction operation maximum</code></td><td>Guard, fall back to -120 dBFS</td></tr>
+  <tr><td>Library API drift</td><td><code>librosa.filters.mel</code> went keyword only</td><td>Patch the call, do not pin the world</td></tr>
+  <tr><td>Bundled toolchain paths</td><td><code>ffprobe</code> not found</td><td>Resolve the binary path at runtime</td></tr>
+  <tr><td>Assumed stream order</td><td>Wrong audio in the mix</td><td>Verify <code>0:a:N</code> per file</td></tr>
 </table>
 
-<h2 id="limit">7. The limit of the illusion</h2>
+<h2 id="resources">10. Resources</h2>
 
-<p>The webcam can also be animated from a single still frame with a lip sync model, which is a
-different and much less honest trick: the mouth moves, the rest of the frame is a photograph. On
-this machine a 435 MB checkpoint animates 4.3 seconds of speech in about three minutes of CPU, and
-it looks convincing for roughly as long as you do not look at the eyes.</p>
+<ul>
+  <li><a href="https://ffmpeg.org/ffmpeg-filters.html#overlay">ffmpeg: overlay filter</a></li>
+  <li><a href="https://ffmpeg.org/ffmpeg-filters.html#ass">ffmpeg: ass filter</a></li>
+  <li><a href="https://ffmpeg.org/ffmpeg-filters.html#loudnorm">ffmpeg: loudnorm</a></li>
+  <li><a href="https://pillow.readthedocs.io/en/stable/">Pillow documentation</a></li>
+  <li><a href="https://easings.net/">easings.net, easing reference</a></li>
+  <li><a href="https://github.com/Rudrabha/Wav2Lip">Wav2Lip, lip sync from a still frame</a></li>
+  <li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper, word timings for captions</a></li>
+</ul>
 
-<p>The eyes never blink. The head never turns. The background never moves, because it is a
-photograph. Once you see it you cannot stop seeing it, which is the same rule that makes every other
-makers' mark in synthetic media so obvious in hindsight and so easy to miss in the moment.</p>
-
-<p class="meta">Previously: <a href="/blog/capture-desktop-webcam-audio-separately/">capturing the
-four streams this engine eats</a>.</p>
+<p class="meta">Prev: <a href="/blog/capture-desktop-webcam-audio-separately/">capturing the four
+streams this renderer needs</a>.</p>
 
 </div>
 

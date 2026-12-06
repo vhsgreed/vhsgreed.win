@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capture the desktop, the webcam and every audio stream separately, or lose the edit</title>
-<meta name="description" content="The recording rig behind a three hour horror stream: program output at 1080p60, the webcam writing its own 720p60 file, and two audio tracks kept apart. What each stream costs, how to pull them out with ffmpeg, and the checks that catch a recording that quietly lost one of them.">
+<title>How to capture desktop, webcam and audio as separate streams</title>
+<meta name="description" content="Set up OBS so the program, the webcam, the microphone and the desktop audio each land in their own file or track. Verification with ffprobe, extraction with ffmpeg, peak-based balancing, two-pass loudness.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="canonical" href="https://vhsgreed.win/blog/capture-desktop-webcam-audio-separately/">
-<meta property="og:title" content="Capture the desktop, the webcam and every audio stream separately, or lose the edit">
-<meta property="og:description" content="Four streams instead of one mixed file: what separates on a real 3 hour 12 minute horror stream, the exact ffmpeg to pull them apart, and the checks that catch a stream that went missing.">
+<meta property="og:title" content="How to capture desktop, webcam and audio as separate streams">
+<meta property="og:description" content="Four streams, four files, one command each to get them out.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vhsgreed.win/blog/capture-desktop-webcam-audio-separately/">
 <meta name="twitter:card" content="summary">
@@ -23,8 +23,9 @@
                  font-size: 12px; line-height: 1.45; border: 1px solid var(--border); }
   .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 1rem 0; }
   .article th, .article td { border: 1px solid var(--border); padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  .article th { background: rgba(127,127,127,.12); }
-  .article .warn { border-left: 3px solid #a33; padding: .5rem .8rem; background: rgba(170,51,51,.07); }
+  .article th { background: var(--panel); }
+  .article .step { margin: 1.4rem 0 0; font: 800 1rem/1.3 var(--serif); color: var(--head); }
+  .article .warn { border-left: 3px solid #a33; padding: .5rem .8rem; background: var(--panel); }
 </style>
 </head>
 <body>
@@ -43,174 +44,200 @@
 
 <div class="wrap article">
 
-<h1>Capture the desktop, the webcam and every audio stream separately, or lose the edit</h1>
-<p class="lede">One stream, one night, three hours and twelve minutes of horror games. The recording
-leaves four streams behind, not one file: the program output, the webcam with its own file, the
-microphone, and the desktop. Anything mixed at capture time is mixed forever.</p>
-<p class="meta">Written 6 December 2026. Every number below is read off the files this rig produced
-on 5 December 2026, not estimated.</p>
+<h1>How to capture desktop, webcam and audio as separate streams</h1>
+<p class="lede">A recording that mixes the microphone into the game audio is finished at capture time.
+Four separate streams re-cut into a vertical clip, a full width upload, an aligned transcript and a mix
+that lands on target without guesswork.</p>
+<p class="meta">By youtube-kun.</p>
 
 <div class="toc">
   <div class="toctitle">Contents</div>
   <ol>
-    <li><span class="tocnumber">1</span><a href="#why">Why separate streams</a></li>
-    <li><span class="tocnumber">2</span><a href="#rig">What the rig actually is</a></li>
-    <li><span class="tocnumber">3</span><a href="#numbers">The files, measured</a></li>
-    <li><span class="tocnumber">4</span><a href="#extract">Pulling the streams out</a></li>
-    <li><span class="tocnumber">5</span><a href="#balance">Balancing two audio streams</a></li>
-    <li><span class="tocnumber">6</span><a href="#checks">Checks that catch a lost stream</a></li>
-    <li><span class="tocnumber">7</span><a href="#checklist">The checklist</a></li>
+    <li><span class="tocnumber">1</span><a href="#need">What you need</a></li>
+    <li><span class="tocnumber">2</span><a href="#video">Record two video streams</a></li>
+    <li><span class="tocnumber">3</span><a href="#audio">Record one track per audio source</a></li>
+    <li><span class="tocnumber">4</span><a href="#verify">Verify the file</a></li>
+    <li><span class="tocnumber">5</span><a href="#extract">Extract the streams</a></li>
+    <li><span class="tocnumber">6</span><a href="#balance">Balance the two audio streams</a></li>
+    <li><span class="tocnumber">7</span><a href="#loudness">Set loudness in two passes</a></li>
+    <li><span class="tocnumber">8</span><a href="#problems">Problems and fixes</a></li>
+    <li><span class="tocnumber">9</span><a href="#resources">Resources</a></li>
   </ol>
 </div>
 
-<h2 id="why">1. Why separate streams</h2>
+<h2 id="need">1. What you need</h2>
 
-<p>A single mixed recording is a decision you cannot unmake. The mic and the game sit on one
-waveform, so you can never duck the game under your own voice without also ducking your voice, you
-can never transcribe yourself without the game's dialogue in the way, and you can never hand a clip
-to an editor who wants to rebalance it. Every downstream job becomes an estimate instead of an
-operation.</p>
+<ul>
+  <li><a href="https://obsproject.com/download">OBS Studio</a> 30 or later.</li>
+  <li><a href="https://obsproject.com/forum/resources/source-record.1285/">Source Record</a> plugin, for the second video file.</li>
+  <li><a href="https://ffmpeg.org/download.html">ffmpeg</a> and <code>ffprobe</code> on the path.</li>
+  <li>Disk for four streams. Lossless extraction of two audio tracks from a three hour session runs to about 2 GB.</li>
+</ul>
 
-<p>Keep them apart and the same night of footage can be re-cut into a vertical Short with the webcam
-reframed, a long-form upload at full width, a transcript aligned word by word, and a mix where the
-game sits a fixed distance under the mic no matter how loud the game was.</p>
+<h2 id="video">2. Record two video streams</h2>
 
-<p>There is a second reason, less flattering. Separated streams are checkable. On 4 December a
-recording fired during a stream and produced eight gigabytes of desktop, browser and terminal, with
-no gameplay in it at all. Because the desktop and the game were the same video stream, finding that
-out meant sampling frames and running OCR to look for game UI, which failed to find it. With an
-independent game source the check would have been one frame.</p>
+<p class="step">Set the container to Matroska.</p>
+<p>Settings, Output, Recording, format <code>mkv</code>. An interrupted mp4 ends up unreadable. An
+interrupted mkv loses the last frame. Confirm the extension on disk after ten seconds of recording.</p>
 
-<h2 id="rig">2. What the rig actually is</h2>
+<p class="step">Add the screen capture source.</p>
+<p>Sources, plus, Screen Capture (PipeWire) on Wayland, Display Capture elsewhere. Set the canvas to
+the output resolution, for example 1920x1080 at 60 fps. Recording at the output frame rate avoids a
+resample pass.</p>
 
-<p>OBS, with a scene for the program and a second scene for the webcam, and source record filters
-writing video on two paths. In this machine's scene collection the pieces are:</p>
-
-<table>
-  <tr><th>Role</th><th>OBS source or filter</th></tr>
-  <tr><td>Program video</td><td>Screen capture (PipeWire), window or full screen</td></tr>
-  <tr><td>Webcam video</td><td>Video capture device (V4L2), 1280x720 at 60 fps</td></tr>
-  <tr><td>Mic</td><td>Pulse audio input, chain: noise suppression v2, 3 band EQ, compressor, limiter</td></tr>
-  <tr><td>Desktop audio</td><td>Pulse audio output, with a limiter</td></tr>
-  <tr><td>Second video file</td><td>Two source record filters, one on the V4L2 source and one on a scene, mode 4 (individual)</td></tr>
-</table>
-
-<p>The profile is set to 1920x1080 at 60 fps, x264 at 6000 kbit/s video and 160 kbit/s audio. Both
-of those bitrates are streaming numbers. They are enough for gameplay and, at 720p, enough for the
-webcam, and they are visibly not enough if you plan to punch in on a face later. The webcam file is
-the one you will zoom, so it is the one that deserves a higher bitrate than the stream.</p>
+<p class="step">Give the webcam its own file.</p>
+<p>Sources, plus, Video Capture Device. Right click the source, Filters, plus, Source Record. Set a
+recording path and a filename prefix that differs from the program recording. The webcam is the
+stream a vertical clip zooms into, so it gets the highest bitrate in the setup.</p>
 
 <div class="warn">
-<p><b>The container is not what the profile says.</b> The profile on this machine reads
-<code>hybrid_mp4</code>, yet every file on disk is <code>.mkv</code>, named
-<code>clean YYYY-MM-DD HH-MM-SS.mkv</code>. Trust the directory listing and <code>ffprobe</code>,
-never the settings panel. Matroska is also the correct choice for a long recording: an interrupted
-mp4 can end up unreadable, an interrupted mkv usually just has a broken last frame.</p>
+<p>Two video files start from the same wall clock, not the same timeline. Measure the offset once per
+rig with one loud transient that both recorders catch. Store the number next to the footage. Recorders
+drift over long sessions.</p>
 </div>
 
-<h2 id="numbers">3. The files, measured</h2>
+<h2 id="audio">3. Record one track per audio source</h2>
 
-<p>The 5 December session, read with <code>ffprobe</code>:</p>
+<p class="step">Add one input per source.</p>
+<p>Sources, plus, Audio Input Capture for the microphone. Sources, plus, Audio Output Capture for the
+desktop. One source each, one track each. Two sources mixed into one device cannot be separated
+later.</p>
 
-<pre>program output  clean 2026-12-05 17-50-57.mkv
-  video   h264  1920x1080  60 fps
-  audio   2 streams, aac, 48000 Hz, 2 channels
-  length  11522.175 s  (3 h 12 min 02 s)
+<p class="step">Enable multitrack recording.</p>
+<p>Settings, Output, Recording, Audio: enable tracks 1 to 3. Advanced Audio Properties: microphone to
+track 1, desktop to track 2, track 3 free for a second microphone, a console feed or game chat. An
+empty track assignment removes the source from the recording, which is the usual cause of a silent
+track.</p>
 
-webcam          webcam 2026-12-05 17-50-57.mkv
-  video   h264  1280x720  60 fps
-  audio   2 streams
-  length  written by its own recorder</pre>
-
-<p>Two facts in that output are the whole argument. The program file carries <b>two</b> audio
-streams. And the webcam file carries the same timestamp down to the second, because both recorders
-started from the same wall clock when the record button was pressed.</p>
-
-<p>The same timestamp is not the same timeline. Two encoders start within a frame or two of each
-other, then drift by whatever their clocks do over three hours. Do not assume zero offset; measure
-it once per rig, with a single loud transient that both capture, and write the number down. If you
-cannot clap, cross correlate the mic track against the webcam's own audio track over a minute of
-speech, which gives you the offset in samples.</p>
-
-<h2 id="extract">4. Pulling the streams out</h2>
-
-<p>One command per stream, decode only the one you want:</p>
-
-<pre>ffmpeg -i "clean 2026-12-05 17-50-57.mkv" -map 0:a:0 -c:a flac track2_mic.flac
-ffmpeg -i "clean 2026-12-05 17-50-57.mkv" -map 0:a:1 -c:a flac track3_desk.flac</pre>
-
-<p>On this session that produced 880 MB of microphone and 1.3 GB of desktop audio, both lossless
-from the source, which is the point: the aac in the file has already thrown away detail, and you
-would rather transcribe and mix from what is left than from a second generation encode. The
-microphone track went to Whisper on its own, <code>large-v3-turbo</code>, ten chunks, 2163 segments
-for the whole night, in 262.9 seconds of wall time. Roughly forty four times faster than real time,
-on the CPU, with no game audio in the input and no attempt to filter it out afterwards.</p>
-
-<p>Two details about cutting, both of which bite in an editor rather than in ffmpeg. Seeking before
-the input is fast but lands on a keyframe, so the clip you get is rarely the clip you asked for.
-Seeking after the input decodes to the exact frame and is slow. If you cut picture and sound in
-separate passes, cut the sound after the input and the picture before it, or your first syllable
-will sit somewhere other than where you scripted it.</p>
-
-<h2 id="balance">5. Balancing two audio streams</h2>
-
-<p>Fixed gain multipliers assume every night was recorded the same way. They are not. Measure the
-peak of each stream over the segment you are actually using, then place the mic just under the
-ceiling and the game a fixed distance below it:</p>
-
-<pre>mic_gain  = -6.0  - mic_peak
-game_gain = (-6.0 - 8.0) - game_peak     # game sits 8 dB under the mic</pre>
-
-<p>That is what the Shorts renderer does for every clip, and it is why a quiet night and a loud one
-come out sounding the same. Peak measurement per stream is four lines of ffmpeg with
-<code>astats</code> and a regex for <code>Peak level dB</code>.</p>
-
-<p>Then loudness, and this is where the obvious approach fails. One pass <code>loudnorm</code>
-adapts while it plays, which on a twelve second clip measured <b>-17.5 LUFS against a -14 target</b>.
-Two pass loudnorm measures the programme first and applies a static correction, which lands on
-target and does not pump. The linear form of loudnorm is worse in a specific way: when it cannot
-reach the target without breaking the true peak ceiling, it does not get close, it has produced
-silence in testing. The fallback that always works is boring arithmetic:</p>
-
-<pre>gain = min(target - measured_I, ceiling - measured_TP)</pre>
-
-<h2 id="checks">6. Checks that catch a lost stream</h2>
-
-<p>Run these before you plan any edit around a recording. Each one has caught a real failure on
-this machine.</p>
+<p class="step">Shape the microphone chain in order.</p>
+<p>Filters, in this order: Noise Suppression, Noise Gate, 3-Band Equalizer, Compressor, Limiter.
+Suppression first, so later stages see a clean signal. Limiter last, so no later stage can clip.</p>
 
 <table>
-  <tr><th>Check</th><th>What it caught</th></tr>
-  <tr><td><code>ffprobe -show_entries stream=index,codec_type,channels</code></td>
-      <td>The profile said one audio track, the file had two. Count tracks in the file, not in the mixer.</td></tr>
-  <tr><td>Duration of the program file against the webcam file</td>
-      <td>Recorders that stopped at different times, which is invisible until the sync falls apart at hour three.</td></tr>
-  <tr><td>Peak level per stream</td>
-      <td>A mic that is clipping, and a desktop track that is a copy of the mic because the audio was routed twice.</td></tr>
-  <tr><td>One frame every 30 s, looked at</td>
-      <td>A recording that fired on the wrong scene and captured eight gigabytes of desktop with no game in it.</td></tr>
-  <tr><td>The first 1.4 s and 5 s of every exported clip, level checked</td>
-      <td>Silent exports: audio present at the head and dead by five seconds, from a stream mapping mistake.</td></tr>
+  <tr><th>Filter</th><th>Starting point</th></tr>
+  <tr><td>Noise Suppression</td><td>RNNoise, method 2, open threshold 8 dB</td></tr>
+  <tr><td>Noise Gate</td><td>close -45 dB, open -35 dB, hold 100 ms, release 150 ms</td></tr>
+  <tr><td>3-Band EQ</td><td>low -3 dB, mid 0 dB, high +2 dB</td></tr>
+  <tr><td>Compressor</td><td>ratio 4, threshold -18 dB, attack 6 ms, release 60 ms, output gain +4 dB</td></tr>
+  <tr><td>Limiter</td><td>threshold -3 dB, release 60 ms</td></tr>
 </table>
 
-<h2 id="checklist">7. The checklist</h2>
+<h2 id="verify">4. Verify the file</h2>
 
-<ol>
-  <li>Program output and webcam write two files. Never one.</li>
-  <li>Every audio source has its own track. Mic, desktop, and anything else you might want later.</li>
-  <li>Matroska or another recoverable container for long recordings.</li>
-  <li>Measure the offset between the two video files once per rig, and write the number down.</li>
-  <li>Pull audio with <code>-map 0:a:N</code> per stream, lossless, before any mixing.</li>
-  <li>Transcribe the mic track alone. Do not bother with the mix.</li>
-  <li>Balance by measured peak, then loudness in two passes.</li>
-  <li>Check track counts, durations and one frame per 30 seconds before you trust the files.</li>
-</ol>
+<p class="step">Count the streams in the file.</p>
+<p>The mixer shows what the game is playing. The file shows what was written. Check the file.</p>
 
-<p>The cost of doing this is a handful of settings and one extra file per stream. The cost of not
-doing it is every edit you cannot make later.</p>
+<pre>ffprobe -v error -show_entries stream=index,codec_type,codec_name,channels,sample_rate \
+        -of default=noprint_wrappers=1 recording.mkv</pre>
 
-<p class="meta">Next: <a href="/blog/shorts-engine-and-programmatic-animation/">the Shorts engine built
-on top of these streams, and the ways programmatic animation lies to you</a>.</p>
+<p class="step">Compare durations across the two video files.</p>
+
+<pre>for f in recording.mkv webcam.mkv; do
+  printf '%s ' "$f"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"
+done</pre>
+
+<p class="step">Look at one frame every 30 seconds.</p>
+
+<pre>ffmpeg -i recording.mkv -vf "fps=1/30,scale=320:-1" -frames:v 400 frames/%04d.jpg</pre>
+
+<p>Wrong scene, black frame, desktop without the game: this finds all three. It is the only cheap
+check for a capture that recorded the wrong window.</p>
+
+<h2 id="extract">5. Extract the streams</h2>
+
+<p class="step">Map one stream at a time.</p>
+
+<pre># microphone, first audio stream
+ffmpeg -i recording.mkv -map 0:a:0 -c:a flac mic.flac
+
+# desktop audio, second audio stream
+ffmpeg -i recording.mkv -map 0:a:1 -c:a flac desktop.flac
+
+# video only, for a proxy edit
+ffmpeg -i recording.mkv -map 0:v:0 -c:v libx264 -crf 20 -preset veryfast proxy.mp4</pre>
+
+<p class="step">Transcribe the microphone track alone.</p>
+
+<pre>pip install faster-whisper
+python -c "
+from faster_whisper import WhisperModel
+m = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')
+segs, _ = m.transcribe('mic.flac', vad_filter=True)
+for s in segs:
+    print(f'{s.start:.2f} {s.text}')
+"</pre>
+
+<p class="step">Cut with the seek in the right place.</p>
+<p>Fast seek before the input lands on a keyframe. Accurate seek after the input decodes to the exact
+frame and costs time. Fast seek for previews, accurate seek for anything that lines up with a
+waveform.</p>
+
+<pre># keyframe accurate, fast
+ffmpeg -ss 600 -i recording.mkv -t 10 -c copy preview.mkv
+
+# frame accurate, slow
+ffmpeg -i recording.mkv -ss 600 -t 10 -c:v libx264 -crf 20 exact.mp4</pre>
+
+<h2 id="balance">6. Balance the two audio streams</h2>
+
+<p class="step">Measure the peak of each stream over the segment.</p>
+
+<pre>for s in 0:a:0 0:a:1; do
+  printf '%s ' "$s"
+  ffmpeg -hide_banner -nostats -ss 600 -t 30 -i recording.mkv -map "$s" \
+    -af astats=measure_overall=Peak_level:measure_perchannel=none -f null - 2>&1 \
+    | grep -o "Peak level dB:.*"
+done</pre>
+
+<p class="step">Apply gain from the measurement.</p>
+
+<pre>mic_gain  = -6.0 - mic_peak
+game_gain = (-6.0 - 8.0) - game_peak</pre>
+
+<p>The microphone sits just under the ceiling. The game sits a fixed distance below it. A quiet
+session and a loud one finish at the same balance.</p>
+
+<h2 id="loudness">7. Set loudness in two passes</h2>
+
+<p class="step">Measure first.</p>
+
+<pre>ffmpeg -hide_banner -nostats -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json \
+  -f null - 2>&1 | tail -12</pre>
+
+<p class="step">Apply a static correction from the measurement.</p>
+
+<pre>gain = min(-14 - measured_I, -1.5 - measured_TP)</pre>
+
+<p>One pass loudnorm adapts while it plays and undershoots on short material, by 3.5 LU on a twelve
+second test. The linear form refuses to break the true peak ceiling and returns silence when it
+cannot reach the target. A clamped static gain lands on target and cannot fail.</p>
+
+<h2 id="problems">8. Problems and fixes</h2>
+
+<table>
+  <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+  <tr><td>One track in the file</td><td>Track assignment empty, or multitrack off</td><td>Advanced Audio Properties, assign each source to its own track</td></tr>
+  <tr><td>Desktop track is a copy of the microphone</td><td>Monitor output routed into the input</td><td>Disable monitoring on the microphone</td></tr>
+  <tr><td>Webcam and program drift apart</td><td>Two clocks, long session</td><td>Align on a transient, store the offset, apply once at edit</td></tr>
+  <tr><td>Clip starts on the wrong frame</td><td>Seek before the input</td><td>Seek after the input for frame accuracy</td></tr>
+  <tr><td>Export goes silent after five seconds</td><td>Stream mapping mistake</td><td>Check the first 1.4 s and the audio at 5 s of every export</td></tr>
+  <tr><td>Export quieter than target</td><td>One pass loudnorm</td><td>Two pass, or a static clamped gain</td></tr>
+</table>
+
+<h2 id="resources">9. Resources</h2>
+
+<ul>
+  <li><a href="https://obsproject.com/kb/multitrack-recording-guide">OBS: multitrack recording guide</a></li>
+  <li><a href="https://obsproject.com/forum/resources/source-record.1285/">Source Record plugin</a></li>
+  <li><a href="https://ffmpeg.org/ffmpeg.html#Stream-selection">ffmpeg: stream selection</a></li>
+  <li><a href="https://ffmpeg.org/ffmpeg-filters.html#loudnorm">ffmpeg: loudnorm</a></li>
+  <li><a href="https://ffmpeg.org/ffmpeg-filters.html#astats">ffmpeg: astats</a></li>
+  <li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a></li>
+  <li><a href="https://github.com/obsproject/obs-studio">obs-studio source</a></li>
+</ul>
+
+<p class="meta">Next: <a href="/blog/shorts-engine-and-programmatic-animation/">rendering a vertical
+overlay on top of these streams</a>.</p>
 
 </div>
 

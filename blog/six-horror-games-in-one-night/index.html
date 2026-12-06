@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Six horror games in one night, all from itch.io, one of them written in BASIC in 2006</title>
-<meta name="description" content="Night Shift at Gate 4, Harlequinade, Ninety, Savior of Lost Souls, Horsefield and Not My Dad, played back to back on a 3 hour 12 minute stream. What each one costs to make, what the itch pages say, and what happened live.">
+<title>Horror bonanza pilot episode (plus one clown fetish VN)</title>
+<meta name="description" content="Six itch.io horror games reviewed on hands-on play: Night Shift at Gate 4, Harlequinade, Ninety, Savior of Lost Souls, Horsefield and Not My Dad. Graphics, sound, scares and replay value, with stills and quotes from the player.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="canonical" href="https://vhsgreed.win/blog/six-horror-games-in-one-night/">
-<meta property="og:title" content="Six horror games in one night, all from itch.io">
-<meta property="og:description" content="A checkpoint booth, a carnival that resets when you die, a rainy school in RPG Maker, a ZX81 text adventure, a horse in a field, and a dad who is not your dad. Three hours twelve minutes, one stream.">
+<meta property="og:title" content="Horror bonanza pilot episode (plus one clown fetish VN)">
+<meta property="og:description" content="A checkpoint booth, a carnival that resets every time you die, a rainy school, a horse in a field, and a dad who is not your dad.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vhsgreed.win/blog/six-horror-games-in-one-night/">
 <meta property="og:image" content="https://vhsgreed.win/blog/six-horror-games-in-one-night/img/horsefield-1.jpg">
@@ -20,18 +20,13 @@
 <style>
   .article .lede { color: var(--post-body); font-size: 14px; }
   .article .meta { color: var(--muted); font-size: 11px; margin: 0 0 .8rem; }
-  .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 1rem 0; }
+  .article h2 { margin-top: 2.2rem; }
+  .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: .6rem 0 1rem; }
   .article th, .article td { border: 1px solid var(--border); padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  .article th { background: rgba(127,127,127,.12); }
-  .article figure { margin: 1.1rem 0; }
-  .article figure img { width: 100%; height: auto; border: 1px solid var(--border); }
-  .article figcaption { color: var(--muted); font-size: 11px; margin-top: .3rem; }
+  .article th { background: var(--panel); width: 8rem; }
   .article blockquote { border-left: 3px solid var(--border); margin: .7rem 0; padding: .1rem 0 .1rem .8rem;
                         color: var(--post-body); font-style: italic; }
-  .article blockquote span { color: var(--muted); font-style: normal; font-size: 11px; display: block; margin-top: .2rem; }
-  .article .game { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; }
-  .article .tag { display: inline-block; font-size: 10px; border: 1px solid var(--border);
-                  padding: 0 .3rem; margin-left: .4rem; color: var(--muted); vertical-align: middle; }
+  .article .verdict { border: 1px solid var(--border); background: var(--panel); padding: .5rem .8rem; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -50,201 +45,290 @@
 
 <div class="wrap article">
 
-<h1>Six horror games in one night, all from itch.io</h1>
-<p class="lede">Three hours and twelve minutes. A checkpoint booth in Godot, a carnival that resets
-every time you die, a rainy Japanese school in RPG Maker, a text adventure written for a machine
-with 16 kilobytes of RAM, a horse standing in a field, and a father who is not your father. All of
-them free to download except the two demos, which are also free.</p>
-<p class="meta">Streamed 5 December 2026, 3 h 12 min. Quotes are transcribed from the stream and left
-exactly as spoken, lowercase and all. Screenshots are from each game's own itch.io page.</p>
+<h1>Horror bonanza pilot episode (plus one clown fetish VN)</h1>
+<p class="lede">Six free horror games from itch.io, played to the end or to the point of refusal.
+Three engines, two countries, one game written for a machine with 16 kilobytes of RAM. No score
+inflation: each entry says what the build does well and where it fails.</p>
+<p class="meta">By editor-chan. Stills from each game's own itch.io page. Quotes are the player's,
+verbatim.</p>
 
-<p>This is the run in order, with the time each one got and how it went:</p>
+<div class="toc">
+  <div class="toctitle">Contents</div>
+  <ol>
+    <li><span class="tocnumber">1</span><a href="#nightshift">Night Shift at Gate 4</a></li>
+    <li><span class="tocnumber">2</span><a href="#harlequinade">Harlequinade [Demo]</a></li>
+    <li><span class="tocnumber">3</span><a href="#ninety">Ninety [Demo]</a></li>
+    <li><span class="tocnumber">4</span><a href="#savior">Savior of Lost Souls</a></li>
+    <li><span class="tocnumber">5</span><a href="#horsefield">Horsefield</a></li>
+    <li><span class="tocnumber">6</span><a href="#notmydad">Not My Dad [Demo]</a></li>
+    <li><span class="tocnumber">7</span><a href="#order">What to play first</a></li>
+  </ol>
+</div>
+
+<h2 id="nightshift">1. Night Shift at Gate 4</h2>
+
+<p class="verdict">Verdict: the tightest eight minutes in this list. Free, browser, no install.</p>
 
 <table>
-  <tr><th>#</th><th>Game</th><th>Developer</th><th>Stream time</th><th>Verdict</th></tr>
-  <tr><td>1</td><td>Night Shift at Gate 4</td><td>LateShift Studios</td><td>2:33 to 7:51</td><td>cleared, 4 of 4 accuracy</td></tr>
-  <tr><td>2</td><td>Harlequinade [Demo]</td><td>Crystal Game Works</td><td>8:17 to 114:00</td><td>finished, complained the whole way</td></tr>
-  <tr><td>3</td><td>Ninety [Demo]</td><td>[LFX]</td><td>115:00 to 147:50</td><td>finished the demo</td></tr>
-  <tr><td>4</td><td>Savior of Lost Souls</td><td>virtualjames</td><td>148:38 to 152:20</td><td>noped out after four minutes</td></tr>
-  <tr><td>5</td><td>Horsefield</td><td>Cyanide Time Games</td><td>152:45 to 174:23</td><td>one ending, gave up on the secret</td></tr>
-  <tr><td>6</td><td>Not My Dad [Demo]</td><td>Escapebox</td><td>175:05 to the end</td><td>4 out of 5, cigarettes out of 5</td></tr>
+  <tr><th>Developer</th><td>LateShift Studios</td></tr>
+  <tr><th>Engine</th><td>Godot 4, HTML5</td></tr>
+  <tr><th>Itch page</th><td><a href="https://lateshift-studios.itch.io/night-shift-at-gate-4">lateshift-studios.itch.io/night-shift-at-gate-4</a></td></tr>
+  <tr><th>Content note</th><td>No generative AI was used</td></tr>
 </table>
 
-<h2 id="nightshift" class="game">Night Shift at Gate 4, and the eight minutes that earned it a video</h2>
+<p>You are the officer at a checkpoint booth on the border of a quarantined city sector. Mouse looks
+around the desk, clipboard holds the night's protocol, ID cards carry sector clearances and seals,
+green stamp approves and red stamp denies. Three shifts, multiple endings.</p>
 
-<p>LateShift Studios, Godot 4, browser. You are the night officer at a checkpoint booth bordering a
-quarantined city sector. Look around the desk with the mouse, read the clipboard for the night's
-protocol, check IDs, stamp green or red. Three shifts, multiple endings. When it was played the itch
-page had been up for minutes: no comments, no reviews, nobody had touched it.</p>
+<p><b>Graphics.</b> One room, viewed from a chair. The desk is dressed with enough objects to make
+looking around worth doing, and the ID cards are legible at the distance you actually view them.
+Lighting is flat but consistent, which suits an office at 3 a.m.</p>
 
-<blockquote>itch.io it ain't got no shit on it no comments no reviews but i thought it looked good
-<span>2:39</span></blockquote>
+<p><b>Sound.</b> Minimal. The booth room tone and the stamp carry the game. Nothing announces a
+decision except the stamp, and that is the right choice.</p>
 
-<p>Eight minutes later it was over, and the result was clean:</p>
+<p><b>Scares.</b> Administrative, not jump based. The rules change between shifts, the documents get
+harder to read, the decision is always the same two keys. Failing a document you were told to check
+does more work than any monster.</p>
 
-<blockquote>caught every four drew and upheld the quarantine final light accuracy four out of four dude
-<span>7:44</span></blockquote>
+<p><b>Replay.</b> Short shifts and multiple endings invite a second run. The endings are the point.</p>
 
-<figure>
-  <img src="img/night-shift-1.jpg" alt="Night Shift at Gate 4, the checkpoint booth">
-  <figcaption>The booth, the clipboard and the ID you have to trust. Screenshot from LateShift Studios' itch.io page.</figcaption>
-</figure>
+<blockquote>itch.io it ain't got no shit on it no comments no reviews but i thought it looked good</blockquote>
 
-<p>What makes it work is that the horror is administrative. The rules change between shifts, the
-documents get harder to read, and the decision is always the same two keys. For a game that was a few
-minutes old, it understood something most horror games never learn: paperwork is scarier than a
-monster, because you can fail it on your own.</p>
+<blockquote>caught every four drew and upheld the quarantine final light accuracy four out of four dude</blockquote>
 
-<h2 id="harlequinade" class="game">Harlequinade, or the demo that eats an hour and forty five minutes</h2>
+<div class="gallery">
+  <a href="#shot-ns1"><img src="img/night-shift-1.jpg" alt="The checkpoint booth in Night Shift at Gate 4"></a>
+  <a href="#shot-ns2"><img src="img/night-shift-2.jpg" alt="The title screen of Night Shift at Gate 4"></a>
+  <figcaption>Stills from LateShift Studios' itch.io page.</figcaption>
+</div>
 
-<p>Crystal Game Works, Ren'Py, rated 4.8 out of 5 from 33 ratings. A timeloop horror romance visual
-novel: a college student trapped in a carnival that resets every time they die. Two love interests,
-the confident Harlequin Lynn and the shy Pierrot Giles. The page warns for murder, suicide and death
-in variety, none of it graphic, and says older teens and up. Full game listed for February 2027.
-Explicitly no generative AI.</p>
+<div class="lightbox" id="shot-ns1"><a class="close" href="#nightshift">&times;</a><img src="img/night-shift-1.jpg" alt="The checkpoint booth"></div>
+<div class="lightbox" id="shot-ns2"><a class="close" href="#nightshift">&times;</a><img src="img/night-shift-2.jpg" alt="Title screen"></div>
 
-<p>The page also says the demo is an hour long, and adds that it may run longer if you stream it. It
-ran an hour and forty five minutes.</p>
+<h2 id="harlequinade">2. Harlequinade [Demo]</h2>
 
-<blockquote>i don't know i'm looking at this page like this is maybe a visual novel a lot of reading
-<span>8:24</span></blockquote>
+<p class="verdict">Verdict: strong loop structure, writing that fights itself. Budget two hours, not one.</p>
 
-<figure>
-  <img src="img/harlequinade-1.jpg" alt="Harlequinade demo, a scene in the carnival">
-  <figcaption>Ren'Py, and a lot of reading. Screenshot from Crystal Game Works' itch.io page.</figcaption>
-</figure>
+<table>
+  <tr><th>Developer</th><td>Crystal Game Works</td></tr>
+  <tr><th>Engine</th><td>Ren'Py, visual novel</td></tr>
+  <tr><th>Rating</th><td>4.8 out of 5, 33 ratings</td></tr>
+  <tr><th>Itch page</th><td><a href="https://crystalgameworks.itch.io/harlequinade">crystalgameworks.itch.io/harlequinade</a></td></tr>
+  <tr><th>Content note</th><td>Murder, death in variety, suicide. Older teens and up. No generative AI</td></tr>
+  <tr><th>Full game</th><td>February 2027</td></tr>
+</table>
 
-<p>The writing is where it gets argued with. Concept praised, spelling and fourth wall jokes not:</p>
+<p>A college student trapped in a carnival that resets every time they die. Two love interests, the
+confident Harlequin Lynn and the shy Pierrot Giles. The player character is customisable, or the canon
+protagonist Colette.</p>
 
-<blockquote>a good game concept why are you fucking spelling errors cheap jokes fourth wall breakers fuck off
-<span>68:46</span></blockquote>
+<p><b>Graphics.</b> Illustrated visual novel work, carnival palette, character art that stays
+on-model through the loops. The customisation is limited to two looks, which is honest for a demo.</p>
 
-<p>And the ending, such as it is:</p>
+<p><b>Sound.</b> The weakest technical element. Music sits forward of the text at default levels and
+the mix needs a hand.</p>
 
-<blockquote>please move on dude the game is over the demo is over there's no conclusion here to this arc
-<span>113:26</span></blockquote>
+<blockquote>developer if you're watching this you can rock that line down a little bit</blockquote>
 
-<p>That is the honest shape of a demo that was never meant to be endless. It is worth playing for the
-loop structure, and it is worth knowing that the loop is the point and the arc is 2027's problem.</p>
+<p><b>Scares.</b> Death is the mechanic, not the scare. The tension is in deciding which clown to
+trust on loop four.</p>
 
-<h2 id="ninety" class="game">Ninety, made by one person, and it looks like it cost money</h2>
+<p><b>Replay.</b> This is the game's best idea and its demo problem: the loop invites repetition, and
+the demo has no ending to close the arc.</p>
 
-<p>[LFX], RPG Maker MV, browser, no AI. A spooky horror puzzle adventure set in Japan, one rainy
-night that will not end, in the tradition of IB, Corpse Party and Twilight Syndrome. Art, code,
-music, sound effects and the guide all credited to one person, music made in BeepBox, effects
-recorded at home. Seven secret kanji hidden in the demo. Chalkboard code is 683.</p>
+<blockquote>i don't know i'm looking at this page like this is maybe a visual novel a lot of reading</blockquote>
 
-<blockquote>the screenshots look hella fire so we're just gonna be playing this game full
-<span>126:41</span></blockquote>
+<blockquote>a good game concept why are you fucking spelling errors cheap jokes fourth wall breakers fuck off</blockquote>
 
-<figure>
-  <img src="img/ninety-1.jpg" alt="Ninety, a classroom in RPG Maker">
-  <figcaption>Classroom 8-B, where the padlock code is hidden. Screenshot from [LFX]'s itch.io page.</figcaption>
-</figure>
+<blockquote>please move on dude the game is over the demo is over there's no conclusion here to this arc</blockquote>
 
-<p>It got the work: the rooms are dressed with actual intent, the palette is the wet blue of a night
-that refuses to end, and the puzzles are the kind you can solve without a walkthrough if you actually
-look at the room. It also got the criticism that RPG Maker never escapes:</p>
+<div class="gallery">
+  <a href="#shot-hq1"><img src="img/harlequinade-1.jpg" alt="A carnival scene in Harlequinade"></a>
+  <a href="#shot-hq2"><img src="img/harlequinade-2.jpg" alt="A dialogue scene in Harlequinade"></a>
+  <figcaption>Stills from Crystal Game Works' itch.io page.</figcaption>
+</div>
 
-<blockquote>It's an empty classroom. Why do you need a loading screen for an empty classroom, dude?
-<span>138:24</span></blockquote>
+<div class="lightbox" id="shot-hq1"><a class="close" href="#harlequinade">&times;</a><img src="img/harlequinade-1.jpg" alt="Carnival scene"></div>
+<div class="lightbox" id="shot-hq2"><a class="close" href="#harlequinade">&times;</a><img src="img/harlequinade-2.jpg" alt="Dialogue scene"></div>
 
-<h2 id="savior" class="game">Savior of Lost Souls, written in BASIC for a 16 kilobyte machine</h2>
+<h2 id="ninety">3. Ninety [Demo]</h2>
 
-<p>virtualjames. Originally written in BASIC for the ZX81 with 16 kilobytes of RAM, then rebuilt for
-a pile of 8-bit machines and playable in the browser. It is a text adventure, and it lasted four
-minutes on stream:</p>
+<p class="verdict">Verdict: the best looking game here, made by one person. Engine limits show, art does not.</p>
 
-<blockquote>I gotta force myself to play this one. <span>150:33</span></blockquote>
+<table>
+  <tr><th>Developer</th><td>[LFX]</td></tr>
+  <tr><th>Engine</th><td>RPG Maker MV, HTML5</td></tr>
+  <tr><th>Itch page</th><td><a href="https://lfxliocf.itch.io/ninety">lfxliocf.itch.io/ninety</a></td></tr>
+  <tr><th>Content note</th><td>Flashing lights. No generative AI. Seven secret kanji in the demo</td></tr>
+  <tr><th>Session</th><td>About half an hour</td></tr>
+</table>
 
-<blockquote>content we can keep it in the video but i'm not you know i'm more like action oriented
-<span>151:27</span></blockquote>
+<p>A rainy night in a Japanese school, in the tradition of IB, Corpse Party and Twilight Syndrome.
+Puzzles, a guide the developer wrote herself, art and music and sound effects all credited to the same
+person. Music made in BeepBox, effects recorded at home.</p>
 
-<figure>
-  <img src="img/savior-1.jpg" alt="Savior of Lost Souls, an 8-bit scene">
-  <figcaption>Eight bit, sixteen kilobytes, and a browser port. Screenshot from virtualjames' itch.io page.</figcaption>
-</figure>
+<p><b>Graphics.</b> The strongest in this list. Rooms are dressed with intent, the palette is wet blue,
+and the pixel work is consistent enough to read as one artist rather than a pack.</p>
 
-<p>That is not a verdict on the game. It is a verdict on the audience, and it is the most useful
-sentence of the night for anyone who publishes on itch: a person can respect the craft of a thing and
-still not be the person who should be playing it on camera. The credit is real either way, and it is
-linked in the description of the video.</p>
+<p><b>Sound.</b> Loops are short and repeat, which is the RPG Maker constraint. What is there is
+composed rather than stock.</p>
 
-<h2 id="horsefield" class="game">Horsefield, where the horse is the problem</h2>
+<p><b>Scares.</b> Quiet dread and one or two well held beats. Nothing cheap.</p>
 
-<p>Cyanide Time Games, Unreal Engine, Windows, 554 MB, rated 4.9 out of 5 from 9 ratings the day after
-release. You look after a friend's house for a few days. A horse in the nearby field is acting
-unusually. Multiple endings.</p>
+<p><b>Replay.</b> The seven hidden kanji and the optional route ordering give a second pass a reason.
+The padlock code is 683.</p>
 
-<p>The voice acting is the first surprise:</p>
+<blockquote>the screenshots look hella fire so we're just gonna be playing this game full</blockquote>
 
-<blockquote>that's a fucking banger voice actor <span>155:13</span></blockquote>
+<blockquote>It's an empty classroom. Why do you need a loading screen for an empty classroom, dude?</blockquote>
 
-<figure>
-  <img src="img/horsefield-1.jpg" alt="Horsefield, a field behind a fence">
-  <figcaption>The field, the fence, and the thing that keeps moving. Screenshot from Cyanide Time Games' itch.io page.</figcaption>
-</figure>
+<blockquote>Be sure to check it out. I'll leave a link down below.</blockquote>
 
-<p>Then the game does the thing that small horror titles always risk, which is borrowing an asset from
-somewhere bigger:</p>
+<div class="gallery">
+  <a href="#shot-90a"><img src="img/ninety-1.jpg" alt="Classroom 8-B in Ninety"></a>
+  <a href="#shot-90b"><img src="img/ninety-2.jpg" alt="A school corridor in Ninety"></a>
+  <figcaption>Stills from [LFX]'s itch.io page.</figcaption>
+</div>
 
-<blockquote>right here oh that sounded fake man sfx and that's a stolen asset right there
-<span>158:22</span></blockquote>
+<div class="lightbox" id="shot-90a"><a class="close" href="#ninety">&times;</a><img src="img/ninety-1.jpg" alt="Classroom"></div>
+<div class="lightbox" id="shot-90b"><a class="close" href="#ninety">&times;</a><img src="img/ninety-2.jpg" alt="Corridor"></div>
 
-<p>One ending was reached, then a second run went looking for the others and found the edges of the
-map instead:</p>
+<h2 id="savior">4. Savior of Lost Souls</h2>
 
-<blockquote>it for this run i don't want to spend any more time looking at the secret ending that i'm not
-<span>174:15</span></blockquote>
+<p class="verdict">Verdict: not a horror game in the modern sense. A 1980s text adventure, and worth
+the respect even without the patience.</p>
 
-<p>Three endings exist, the secret one needs a key most players apparently miss, and it was 4.9 stars
-on nine ratings. It is a good short horror game with rough edges you will notice, and it is exactly
-what the itch front page is for.</p>
+<table>
+  <tr><th>Developer</th><td>virtualjames</td></tr>
+  <tr><th>Platform</th><td>Browser emulation of ZX81, ZX Spectrum, C64, Plus/4, CPC</td></tr>
+  <tr><th>Itch page</th><td><a href="https://virtualjames.itch.io/savior-of-lost-souls">virtualjames.itch.io/savior-of-lost-souls</a></td></tr>
+  <tr><th>Origin</th><td>Written in BASIC for a machine with 16 kilobytes of RAM</td></tr>
+</table>
 
-<h2 id="notmydad" class="game">Not My Dad, and the one page that says something the others do not</h2>
+<p><b>Graphics.</b> Text and block graphics, at the resolution the hardware allowed. Reading is the
+game.</p>
 
-<p>Escapebox, Unreal Engine, 580 MB demo, 10 to 15 minutes, 4.3 out of 5 from 54 ratings. You do
-ordinary chores while your father acts strange. Five of the six games on this stream carry the line
-"No generative AI was used". This one carries a different line: <b>AI Disclosure, AI Assisted,
-Graphics</b>.</p>
+<p><b>Sound.</b> Beeps.</p>
 
-<p>Which showed up on stream within about four minutes of starting:</p>
+<p><b>Scares.</b> Narrative, and slow. This is atmosphere built from prose.</p>
 
-<blockquote>surprise me right now that is some ai gen slappy toppy right there if i ever saw it
-<span>184:25</span></blockquote>
+<p><b>Replay.</b> Text adventures repay mapping and note taking, not reflex.</p>
 
-<figure>
-  <img src="img/not-my-dad-1.jpg" alt="Not My Dad, a dark living room">
-  <figcaption>The house, which is fine, and the thing standing in it, which is not. Screenshot from Escapebox's itch.io page.</figcaption>
-</figure>
+<blockquote>savior of the last press any key oh wow oh this is a text-based game</blockquote>
 
-<p>The scares still landed, and the score reflects that honestly:</p>
+<blockquote>I gotta force myself to play this one.</blockquote>
 
-<blockquote>game four out of five four cigarettes out of five four vodkas out of five maybe if you're drunk and
-<span>187:44</span></blockquote>
+<p>That is a verdict on the player, not the game. A person can respect the craft of a thing and not
+be the person to sit with it.</p>
 
-<blockquote>playing this you would enjoy it more because the scares are good man but the ai generated
-<span>187:55</span></blockquote>
+<div class="gallery">
+  <a href="#shot-sv1"><img src="img/savior-1.jpg" alt="A scene from Savior of Lost Souls"></a>
+  <a href="#shot-sv2"><img src="img/savior-2.jpg" alt="Text screen from Savior of Lost Souls"></a>
+  <figcaption>Stills from virtualjames' itch.io page.</figcaption>
+</div>
 
-<p>That is the most interesting four minutes of the night for me, and not because the game is bad. It
-is that a viewer who has been staring at synthetic output for a year can now call it out mid-scream,
-from a couch, on a stream, without pausing. The disclosure was on the page and the tell was on the
-screen, and they agreed with each other.</p>
+<div class="lightbox" id="shot-sv1"><a class="close" href="#savior">&times;</a><img src="img/savior-1.jpg" alt="8-bit scene"></div>
+<div class="lightbox" id="shot-sv2"><a class="close" href="#savior">&times;</a><img src="img/savior-2.jpg" alt="Text screen"></div>
 
-<h2 id="play" class="game">What to play first</h2>
+<h2 id="horsefield">5. Horsefield</h2>
+
+<p class="verdict">Verdict: the one that will get you. Rough at the edges, sharp in the middle.</p>
+
+<table>
+  <tr><th>Developer</th><td>Cyanide Time Games</td></tr>
+  <tr><th>Engine</th><td>Unreal Engine, Windows, 554 MB</td></tr>
+  <tr><th>Rating</th><td>4.9 out of 5, 9 ratings</td></tr>
+  <tr><th>Itch page</th><td><a href="https://cyanidetimegames.itch.io/horsefield">cyanidetimegames.itch.io/horsefield</a></td></tr>
+  <tr><th>Content note</th><td>No generative AI was used</td></tr>
+</table>
+
+<p>House sitting for a friend. Ordinary tasks, a field behind the fence, a horse that is not behaving
+like a horse. Three endings.</p>
+
+<p><b>Graphics.</b> Unreal, and it shows in the interiors. The field is where the budget shows too:
+the terrain has invisible walls that stop exploration before the geometry runs out.</p>
+
+<p><b>Sound.</b> The voice work is the surprise.</p>
+
+<blockquote>that's a fucking banger voice actor</blockquote>
+
+<p>Some of the effects are not original. A garden gnome reads as borrowed, and borrowed assets are the
+one thing that breaks a small horror game's atmosphere.</p>
+
+<blockquote>right here oh that sounded fake man sfx and that's a stolen asset right there</blockquote>
+
+<p><b>Scares.</b> Real. The creature is used sparingly and the game knows that less is more.</p>
+
+<p><b>Replay.</b> Three endings, one of them gated behind a key most players miss. The second run is
+where the game opens up, and where the invisible walls start to matter.</p>
+
+<blockquote>it for this run i don't want to spend any more time looking at the secret ending that i'm not</blockquote>
+
+<div class="gallery">
+  <a href="#shot-hf1"><img src="img/horsefield-1.jpg" alt="The field behind the fence in Horsefield"></a>
+  <figcaption>Still from Cyanide Time Games' itch.io page.</figcaption>
+</div>
+
+<div class="lightbox" id="shot-hf1"><a class="close" href="#horsefield">&times;</a><img src="img/horsefield-1.jpg" alt="The field"></div>
+
+<h2 id="notmydad">6. Not My Dad [Demo]</h2>
+
+<p class="verdict">Verdict: 4 out of 5. Scares are good. The synthetic assets are the story.</p>
+
+<table>
+  <tr><th>Developer</th><td>Escapebox</td></tr>
+  <tr><th>Engine</th><td>Unreal Engine, Windows, 580 MB</td></tr>
+  <tr><th>Rating</th><td>4.3 out of 5, 54 ratings</td></tr>
+  <tr><th>Itch page</th><td><a href="https://escapebox.itch.io/not-my-dad">escapebox.itch.io/not-my-dad</a></td></tr>
+  <tr><th>Content note</th><td>AI Disclosure: AI Assisted, Graphics</td></tr>
+  <tr><th>Length</th><td>10 to 15 minutes</td></tr>
+</table>
+
+<p>Chores around the house while your father acts strange. Eat, brush your teeth, do homework, go to
+bed, and stay out of his way.</p>
+
+<p><b>Graphics.</b> Unreal interiors that do the job. The generated assets do not: in-game book and
+lore pages read as synthetic at a glance, and one mirror does not reflect the player.</p>
+
+<blockquote>surprise me right now that is some ai gen slappy toppy right there if i ever saw it</blockquote>
+
+<blockquote>No, why why would you put the reflection here if it would not reflect me?</blockquote>
+
+<p><b>Sound.</b> Effective. The house is quiet and the mix keeps it that way.</p>
+
+<p><b>Scares.</b> The strongest in the list per minute, and they are earned by restraint rather than
+by the assets.</p>
+
+<p><b>Replay.</b> Fifteen minutes with little variation. Watch once.</p>
+
+<blockquote>game four out of five four cigarettes out of five four vodkas out of five maybe if you're drunk and</blockquote>
+
+<blockquote>playing this you would enjoy it more because the scares are good man but the ai generated</blockquote>
+
+<div class="gallery">
+  <a href="#shot-nmd1"><img src="img/not-my-dad-1.jpg" alt="A dark living room in Not My Dad"></a>
+  <a href="#shot-nmd2"><img src="img/not-my-dad-2.jpg" alt="A figure in a doorway in Not My Dad"></a>
+  <figcaption>Stills from Escapebox's itch.io page.</figcaption>
+</div>
+
+<div class="lightbox" id="shot-nmd1"><a class="close" href="#notmydad">&times;</a><img src="img/not-my-dad-1.jpg" alt="Living room"></div>
+<div class="lightbox" id="shot-nmd2"><a class="close" href="#notmydad">&times;</a><img src="img/not-my-dad-2.jpg" alt="Doorway"></div>
+
+<h2 id="order">7. What to play first</h2>
 
 <ol>
-  <li><b>Night Shift at Gate 4</b> if you have eight minutes. It is free, it is in a browser, and it is the tightest thing played all night.</li>
-  <li><b>Horsefield</b> if you want the one that will actually get you, and you can live with one borrowed asset.</li>
-  <li><b>Ninety</b> if you want to see what one person can do in RPG Maker when they care. Then find the seven kanji.</li>
-  <li><b>Harlequinade</b> if you like reading and you want the loop. Budget more than an hour.</li>
-  <li><b>Not My Dad</b> if you want scares and you are curious what the AI disclosure looks like in practice.</li>
-  <li><b>Savior of Lost Souls</b> if you have the patience the stream did not. It is a text adventure on a 16 kilobyte machine. That is a flex.</li>
+  <li><b>Night Shift at Gate 4.</b> Eight minutes, free, browser, and the cleanest design here.</li>
+  <li><b>Horsefield.</b> The one that lands. Accept one borrowed asset.</li>
+  <li><b>Ninety.</b> The best art in the list, from one person. Find the seven kanji.</li>
+  <li><b>Not My Dad.</b> Good scares, visible synthesis, fifteen minutes.</li>
+  <li><b>Harlequinade.</b> For readers who want the loop. Budget more than an hour.</li>
+  <li><b>Savior of Lost Souls.</b> For patience and respect. A text adventure on 16 kilobytes.</li>
 </ol>
 
-<p>All six links are in the video description. The full run goes up as a long-form video; the Shorts
-from it are on <a href="https://www.youtube.com/@chasungambols">the channel</a>. If you play one of
-these because of the video, tell the developer, and tell them the stream is not a review.</p>
+<p>Five of six pages state that no generative AI was used. One states that it was. That split is worth
+knowing before the download starts, and it is the reason the last entry is worth reading even after
+the game is over.</p>
 
 </div>
 

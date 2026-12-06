@@ -65,10 +65,41 @@ def sync(text, name):
     return PAGE_MARKER.sub(repl, text)
 
 
+def audit():
+    """Site rules that must hold on every page, so the skin cannot drift apart again.
+
+    1. the shared stylesheet is linked
+    2. the page body sits inside a .wrap panel, because the generated prose layer on <html>
+       destroys legibility for anything drawn directly on the background
+    3. the head, nav and footer regions come from _partials
+    """
+    problems = []
+    for page in sorted(pages()):
+        rel = os.path.relpath(page, ROOT)
+        if "/demo/" in rel:
+            continue  # overlay demos render at canvas size, deliberately unskinned
+        text = open(page, encoding="utf-8").read()
+        if "/css/board.css" not in text:
+            problems.append((rel, "no shared stylesheet"))
+        if not re.search(r'class="wrap[ "]', text):
+            problems.append((rel, "no .wrap panel"))
+        for marker in ("head", "footer"):
+            if f"<!--#{marker}-->" not in text:
+                problems.append((rel, f"no #{marker} region from _partials"))
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="report drift, write nothing")
+    ap.add_argument("--audit", action="store_true", help="check site rules, write nothing")
     args = ap.parse_args()
+    if args.audit:
+        problems = audit()
+        for rel, why in problems:
+            print(f"{rel}: {why}")
+        print(f"{len(problems)} problem(s)" if problems else "audit clean")
+        return 1 if problems else 0
     changed, missing = [], []
     for page in sorted(pages()):
         text = open(page, encoding="utf-8").read()

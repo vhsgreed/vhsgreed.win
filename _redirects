@@ -1,5 +1,5 @@
 # channel page: unknown aliases point at it instead of falling back to the root file
 /watch  /youtube/  301
-/shorts  /youtube/  301
+/shorts  /  302
 /videos  /youtube/  301
 /channel  /youtube/  301

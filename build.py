@@ -68,9 +68,8 @@ def sync(text, name):
 def audit():
     """Site rules that must hold on every page, so the skin cannot drift apart again.
 
-    1. the shared stylesheet is linked
-    2. the page body sits inside a .wrap panel, because the generated prose layer on <html>
-       destroys legibility for anything drawn directly on the background
+    1. /css/site.css is linked, and no other local stylesheet (see STYLE.md)
+    2. the page body sits inside a .wrap element, the shared width for header, body and footer
     3. the head, nav and footer regions come from _partials
     """
     problems = []
@@ -79,8 +78,11 @@ def audit():
         if "/demo/" in rel:
             continue  # overlay demos render at canvas size, deliberately unskinned
         text = open(page, encoding="utf-8").read()
-        if "/css/board.css" not in text:
-            problems.append((rel, "no shared stylesheet"))
+        if "/css/site.css" not in text:
+            problems.append((rel, "no /css/site.css"))
+        for href in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="(/[^"]+)"', text):
+            if href != "/css/site.css":
+                problems.append((rel, f"extra stylesheet {href}: put shared rules in /css/site.css"))
         if not re.search(r'class="wrap[ "]', text):
             problems.append((rel, "no .wrap panel"))
         for marker in ("head", "footer"):

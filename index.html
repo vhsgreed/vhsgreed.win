@@ -1,5 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VHSgreed — Short video editing for creators</title><meta name="description" content="Turn streams and video podcasts into captioned vertical clips. Every cut is reviewed by a human. Get one captioned Short from your VOD for free."><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/studio.css"></head>
-<body><header><a class="logo" href="/"><i></i>VHSgreed</a></header><main><section class="hero"><div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VHSgreed — Short video editing for creators</title><meta name="description" content="Turn streams and video podcasts into captioned vertical clips. Every cut is reviewed by a human. Get one captioned Short from your VOD for free."><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/site.css"></head>
+<body>
+<!--#head-->
+  <header class="site-head">
+    <a class="logo" href="/"><i></i>VHSgreed</a>
+    <nav class="site-nav"><a href="/">Home</a> <a href="/blog/">Blog</a> <a href="/twitch-tts/">Twitch TTS</a>
+      <a href="/youtube/">YouTube</a> <a href="/twitch/">Twitch</a> <a href="/about/">About</a></nav>
+  </header>
+<!--/#head-->
+<main class="wrap home"><section class="hero"><div>
 <div class="tag"><span lang="en">Editing for streams &amp; video podcasts</span></div>
 <h1 lang="en">Your best moments,<br/>cut for Shorts.</h1>
 <p class="lead" lang="en">Get captioned vertical clips from your streams and video podcasts. Every cut is reviewed by a human. No timestamps needed.</p>
@@ -31,7 +39,19 @@
 <section class="offer" id="pilot"><div><small>02 / <span lang="en">Business pilot</span></small><h2 lang="en">$1 per Short</h2><small lang="en">USD • excluding applicable VAT</small></div><div><p lang="en">Pay $1 USD per Short delivered, up to 20 for $20. No upfront payment and no guaranteed minimum clip count. One correction round included. No subscription.</p><br/><a href="mailto:karl@vhsgreed.win?subject=VHSgreed%20%2F%20Paid%20pilot">Ask about the paid pilot ↗</a></div></section>
 
 
-</main><footer><span>Karl Sundström · Sweden</span><a href="/about/">About</a><a href="/unsubscribe/">Unsubscribe</a><a href="https://github.com/vhsgreed">GitHub ↗</a></footer><script>
+</main>
+<footer class="site-foot">
+<!--#footer-->
+  <span>Karl Sundström · Sweden</span>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/unsubscribe/">Unsubscribe</a>
+  <a href="https://www.youtube.com/@chasungambols">YouTube ↗</a>
+  <a href="https://www.twitch.tv/chasungambols">Twitch ↗</a>
+  <a href="https://github.com/vhsgreed">GitHub ↗</a>
+<!--/#footer-->
+</footer>
+<script>
 const play=document.querySelector('.play'),video=document.querySelector('video');
 play.hidden=false;video.controls=false;
 play.onclick=()=>{play.hidden=true;video.controls=true;video.play().catch(()=>{play.hidden=false})};

@@ -1,0 +1,1 @@
+Read STYLE.md before changing how any page looks: css/site.css is the only stylesheet, and the header, nav and footer come from _partials via `python3 build.py`. Run `python3 build.py --audit` before committing.

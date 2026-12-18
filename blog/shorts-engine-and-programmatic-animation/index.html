@@ -15,33 +15,19 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vhsgreed.win/blog/shorts-engine-and-programmatic-animation/">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/css/board.css">
-<style>
-  .article .lede { color: var(--post-body); font-size: 14px; }
-  .article .meta { color: var(--muted); font-size: 11px; margin: 0 0 .8rem; }
-  .article pre { background: #16161a; color: #d8d8d8; padding: .7rem .9rem; overflow-x: auto;
-                 font-size: 12px; line-height: 1.45; border: 1px solid var(--border); }
-  .article table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 1rem 0; }
-  .article th, .article td { border: 1px solid var(--border); padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  .article th { background: var(--panel); }
-  .article .step { margin: 1.4rem 0 0; font: 800 1rem/1.3 var(--serif); color: var(--head); }
-  .article .warn { border-left: 3px solid #a33; padding: .5rem .8rem; background: var(--panel); }
-</style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
 <!--#head-->
-  <header class="board-head">
-    <a class="logo" href="/">vhsgreed</a>
-    <p class="tagline">crazy wacky double donk bootylicious fruitalooper gamer guy on the internet tonight live</p>
-    <p class="tagline">you have come to a dark place of the interwebz and it is not safe anymore. turn around.</p>
-    <nav class="board-nav">[ <a href="/">Home</a> ] [ <a href="/blog/">Blog</a> ] [ <a href="/youtube/">YouTube</a> ]
-      [ <a href="/twitch/">Twitch</a> ] [ <a href="/about/">About</a> ]</nav>
+  <header class="site-head">
+    <a class="logo" href="/"><i></i>VHSgreed</a>
+    <nav class="site-nav"><a href="/">Home</a> <a href="/blog/">Blog</a> <a href="/twitch-tts/">Twitch TTS</a>
+      <a href="/youtube/">YouTube</a> <a href="/twitch/">Twitch</a> <a href="/about/">About</a></nav>
   </header>
 <!--/#head-->
-<hr class="rule">
 
-<div class="wrap article">
+<main class="wrap article">
 
 <h1>How to render a vertical video overlay with Python and ffmpeg</h1>
 <p class="lede">A framed webcam cuts in over gameplay at 1080x1920. The whole overlay is drawn by
@@ -268,14 +254,17 @@ gain = min(-14 - measured_I, -1.5 - measured_TP)</pre>
 <p class="meta">Prev: <a href="/blog/capture-desktop-webcam-audio-separately/">capturing the four
 streams this renderer needs</a>.</p>
 
-</div>
+</main>
 
-<footer class="board-foot">
+<footer class="site-foot">
   <!--#footer-->
-  <p><a href="https://www.youtube.com/@chasungambols">YouTube (external)</a> &middot;
-    <a href="https://www.twitch.tv/chasungambols">Twitch (external)</a></p>
-  <p><a href="/privacy/">Soul extraction chamber (Privacy statement)</a></p>
-  <p><img src="/PINGAS.webp" alt="PINGAS" width="64" height="64" style="object-fit:cover;border:1px solid var(--border)"></p>
+  <span>Karl Sundström · Sweden</span>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/unsubscribe/">Unsubscribe</a>
+  <a href="https://www.youtube.com/@chasungambols">YouTube ↗</a>
+  <a href="https://www.twitch.tv/chasungambols">Twitch ↗</a>
+  <a href="https://github.com/vhsgreed">GitHub ↗</a>
 <!--/#footer-->
 </footer>
 

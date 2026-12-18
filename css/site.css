@@ -183,7 +183,7 @@ th { background: var(--panel); font-weight: 700; }
 
 /* ---------- long-form article ---------- */
 
-.article > * { max-width: 46rem; }
+.article > :not(.lightbox) { max-width: 46rem; }
 .article h2 { margin-top: 2.2rem; }
 .article .step { margin: 1.5rem 0 0; font: 400 21px/1.25 var(--book); }
 .article .note, .article .warn, .article .verdict {

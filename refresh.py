@@ -4,6 +4,11 @@ Updates, in place, only what sits between markers:
     <!--#stats-->  the "N videos / N views" line on /youtube/
     <!--#jsonld--> VideoObject structured data, so search engines can index the videos
                    as videos rather than as a list of links
+    <!--#shorts-->  the grid of embedded Shorts on /youtube/shorts/ (every Short)
+                   and on the home page (the newest three)
+
+    python3 refresh.py --from-page  # rebuild only the Shorts grids from the video list
+                                    # already on /youtube/, no API call and no secrets
 
     python3 refresh.py            # pull from the API and rewrite both regions
     python3 refresh.py --check    # report whether they are stale, write nothing
@@ -17,12 +22,17 @@ import os
 import re
 import sys
 import urllib.request
+from html import escape as html_escape
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(ROOT, "youtube", "index.html")
 SECRETS = os.path.expanduser("~/.secrets")
 STATS = re.compile(r"<!--#stats-->(.*?)<!--/#stats-->", re.S)
 JSONLD = re.compile(r"<!--#jsonld-->(.*?)<!--/#jsonld-->", re.S)
+SHORTS = re.compile(r"<!--#shorts-->(.*?)<!--/#shorts-->", re.S)
+SHORTS_PAGES = {os.path.join(ROOT, "youtube", "shorts", "index.html"): None,  # None: every Short
+                os.path.join(ROOT, "index.html"): 3}
+SHORT_MAX_SECONDS = 180  # YouTube counts vertical uploads up to three minutes as Shorts
 
 
 def load_upload_module():
@@ -90,6 +100,50 @@ def iso8601(seconds):
     return out
 
 
+def seconds(duration):
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", duration)
+    if not m:
+        return 0
+    hours, mins, secs = (int(g or 0) for g in m.groups())
+    return hours * 3600 + mins * 60 + secs
+
+
+def shorts_grid(videos, limit=None):
+    """One lazy-loading embed per Short, newest first. youtube-nocookie keeps the
+    embeds free of tracking cookies until the visitor presses play."""
+    shorts = [v for v in videos if 0 < seconds(v["duration"]) <= SHORT_MAX_SECONDS]
+    if limit:
+        shorts = shorts[:limit]
+    out = ['<div class="shorts">']
+    for v in shorts:
+        title = html_escape(v["title"])
+        out.append(f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{title}" '
+                   f'loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>'
+                   f'<figcaption><a href="https://youtube.com/shorts/{v["id"]}">{title}</a> &middot; {v["published"]}</figcaption></figure>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def videos_from_page():
+    """The video list as the last API refresh left it in /youtube/'s JSON-LD."""
+    found = JSONLD.search(open(PAGE, encoding="utf-8").read())
+    blob = json.loads(re.search(r"<script[^>]*>(.*)</script>", found.group(1), re.S).group(1))
+    return [{"id": i["url"].rsplit("/", 1)[-1], "title": i["name"], "published": i["uploadDate"],
+             "duration": i["duration"]} for i in blob["itemListElement"]]
+
+
+def write_shorts(videos, check=False):
+    stale = []
+    for path, limit in SHORTS_PAGES.items():
+        text = open(path, encoding="utf-8").read()
+        new = SHORTS.sub(lambda m: "<!--#shorts-->\n" + shorts_grid(videos, limit) + "\n<!--/#shorts-->", text)
+        if new != text:
+            stale.append(os.path.relpath(path, ROOT))
+            if not check:
+                open(path, "w", encoding="utf-8").write(new)
+    return stale
+
+
 def human(duration):
     m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", duration)
     if not m:
@@ -124,16 +178,22 @@ def jsonld(videos):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--from-page", action="store_true", help="rebuild the Shorts grids only, offline")
     args = ap.parse_args()
+    if args.from_page:
+        stale = write_shorts(videos_from_page(), args.check)
+        print(("stale: " if args.check else "updated: ") + ", ".join(stale) if stale else "Shorts grids current")
+        return 1 if (args.check and stale) else 0
     stats, videos = channel_data(api())
+    shorts_stale = write_shorts(videos, args.check)
     html = open(PAGE, encoding="utf-8").read()
     new_stats = stats_line(stats, videos)
     new_ld = jsonld(videos)
     updated = STATS.sub(lambda m: f"<!--#stats-->{new_stats}<!--/#stats-->", html)
     updated = JSONLD.sub(lambda m: f"<!--#jsonld-->\n{new_ld}\n<!--/#jsonld-->", updated)
     if updated == html:
-        print("already current:", new_stats)
-        return 0
+        print("already current:", new_stats, ("| Shorts grids stale: " + ", ".join(shorts_stale)) if shorts_stale else "")
+        return 1 if (args.check and shorts_stale) else 0
     if args.check:
         current = STATS.search(html)
         print(f"stale: page says {current.group(1) if current else 'nothing'!r}, API says {new_stats!r}")

@@ -18,23 +18,16 @@
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"Twitch TTS","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://vhsgreed.win/twitch-tts/","downloadUrl":"https://github.com/vhsgreed/twitchTTS/releases/latest/download/twitchTTS.exe","codeRepository":"https://github.com/vhsgreed/twitchTTS","description":"Free, open-source desktop app that reads Twitch chat aloud. Works with OBS and Streamlabs, needs no Twitch login or API key, and uses offline voices (Piper, Windows SAPI, eSpeak NG) with optional Microsoft neural voices."},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How do I add text-to-speech to my Twitch stream?","acceptedAnswer":{"@type":"Answer","text":"Download Twitch TTS, open Options, type your channel name and click Save & Restart. Chat messages starting with !tts are spoken through your speakers, which OBS or Streamlabs capture with desktop audio."}},
-{"@type":"Question","name":"Do I need a Twitch API key or login?","acceptedAnswer":{"@type":"Answer","text":"No. Twitch TTS joins chat anonymously as a read-only guest, so there is no login, OAuth token or bot account."}},
-{"@type":"Question","name":"Does it work with OBS and Streamlabs?","acceptedAnswer":{"@type":"Answer","text":"Yes. The voice plays on your PC's speakers, which OBS and Streamlabs capture as desktop audio. For a separate volume slider, add an Application Audio Capture source for twitchTTS.exe."}},
-{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The default Piper voices, Windows voices and eSpeak NG run on your PC. Only the optional edge-tts engine sends text to Microsoft."}},
-{"@type":"Question","name":"Is Twitch TTS free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free and open source under the MIT license, with source code on GitHub."}}
-]}]}
+{"@type":"SoftwareApplication","name":"Twitch TTS","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://vhsgreed.win/twitch-tts/","downloadUrl":"https://github.com/vhsgreed/twitchTTS/releases/latest/download/twitchTTS.exe","codeRepository":"https://github.com/vhsgreed/twitchTTS","description":"Free, open-source desktop app that reads Twitch chat aloud. Works with OBS and Streamlabs, needs no Twitch login or API key, and uses offline voices (Piper, Windows SAPI, eSpeak NG) with optional Microsoft neural voices."}]}
 </script>
 </head>
 <body>
 
 <!--#head-->
   <header class="site-head">
-    <a class="logo" href="/"><i></i>VHSgreed</a>
-    <nav class="site-nav"><a href="/">Home</a> <a href="/blog/">Blog</a> <a href="/twitch-tts/">Twitch TTS</a>
-      <a href="/youtube/">YouTube</a> <a href="/twitch/">Twitch</a> <a href="/about/">About</a></nav>
+    <a class="site-name" href="/">VHSgreed</a>
+    <nav class="site-nav"><a href="/">Home</a> <a href="/youtube/shorts/">Shorts</a> <a href="/order/">Order</a> <a href="/blog/">Blog</a>
+      <a href="/twitch-tts/">Twitch TTS</a> <a href="/youtube/">YouTube</a> <a href="/twitch/">Twitch</a></nav>
   </header>
 <!--/#head-->
 
@@ -56,7 +49,6 @@ login, no API key, no bot account, and the default voices run offline on your ow
     <li><span class="tocnumber">2</span><a href="#voices">Voices</a></li>
     <li><span class="tocnumber">3</span><a href="#chat">What it does with chat</a></li>
     <li><span class="tocnumber">4</span><a href="#commands">Chat commands</a></li>
-    <li><span class="tocnumber">5</span><a href="#faq">Questions</a></li>
   </ol>
 </div>
 
@@ -94,6 +86,8 @@ source on <code>twitchTTS.exe</code>. More on splitting audio sources in
 
 <h2 id="chat">3. What it does with chat</h2>
 
+<p>Every one of these can be switched off or adjusted in the Options... menu.</p>
+
 <ul>
   <li>Greets first-time chatters: "godlikesac joined the chat and says: hello".</li>
   <li>Reads names only when several people are chatting and the speaker changes.</li>
@@ -112,34 +106,17 @@ source on <code>twitchTTS.exe</code>. More on splitting audio sources in
   <tr><td><code>!voice reset</code></td><td>Clears your voice</td></tr>
 </table>
 
-<h2 id="faq">5. Questions</h2>
-
-<p class="step">Do I need a Twitch API key or to log in?</p>
-<p>No. It joins chat anonymously as a read-only guest: no login, OAuth token or bot account.</p>
-
-<p class="step">Does it work with OBS and Streamlabs?</p>
-<p>Yes. It plays on your PC's speakers, which they capture as desktop audio. No browser source or plugin.</p>
-
-<p class="step">Does it work offline?</p>
-<p>Yes. Piper, Windows voices and eSpeak NG run on your PC. Only the optional Microsoft neural voices send
-text to the cloud, and you can switch that off.</p>
-
-<p class="step">Is it free?</p>
-<p>Yes, and open source under the MIT license.</p>
-
 <p class="meta">Twitch TTS is not affiliated with Twitch.</p>
 
 </main>
 
 <footer class="site-foot">
   <!--#footer-->
-  <span>Karl Sundström · Sweden</span>
   <a href="/about/">About</a>
   <a href="/privacy/">Privacy</a>
   <a href="/unsubscribe/">Unsubscribe</a>
-  <a href="https://www.youtube.com/@chasungambols">YouTube ↗</a>
-  <a href="https://www.twitch.tv/chasungambols">Twitch ↗</a>
-  <a href="https://github.com/vhsgreed">GitHub ↗</a>
+  <a href="mailto:karl@vhsgreed.win">karl@vhsgreed.win</a>
+  <a href="https://github.com/vhsgreed">GitHub</a>
 <!--/#footer-->
 </footer>
 

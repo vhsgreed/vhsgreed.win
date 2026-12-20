@@ -1,0 +1,37 @@
+# Once a day, pull the public video lists and rewrite the generated parts of
+# /youtube/, /youtube/shorts/ and the home page (refresh.py) and /twitch/ (refresh_twitch.py). A push to main
+# redeploys the site, so the lists stay current without any server.
+#
+# Needs one repository secret: YOUTUBE_API_KEY, a YouTube Data API v3 key. Twitch needs none.
+name: Refresh video lists
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 05:17 UTC, 06:17 in Sweden in winter
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-youtube
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the video lists
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 refresh.py
+      - name: Rebuild the Twitch lists
+        run: python3 refresh_twitch.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh video lists"
+          git push

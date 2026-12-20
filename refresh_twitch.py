@@ -1,12 +1,13 @@
 """Refresh the past-broadcast and clip galleries on /twitch/.
 
 Rewrites, in place, only what sits between markers in twitch/index.html:
-    <!--#twitch-stats-->  the "N broadcasts / N clips" line
     <!--#twitch-vods-->   one tile per VOD, newest first
-    <!--#twitch-clips-->  one tile per clip, the 100 most viewed, most viewed first
+    <!--#twitch-clips-->  one tile per clip, the CLIPS most viewed, most viewed first
 
     python3 refresh_twitch.py            # pull from Twitch and rewrite the regions
     python3 refresh_twitch.py --check    # report whether they are stale, write nothing
+
+The daily GitHub Action (.github/workflows/refresh-youtube.yml) runs this too.
 
 Rerun it after streaming: Twitch deletes archived broadcasts after 7 days (60 for
 affiliates and partners), and a tile for a deleted VOD plays an error in the player.
@@ -28,7 +29,8 @@ PAGE = os.path.join(ROOT, "twitch", "index.html")
 LOGIN = "chasungambols"
 GQL = "https://gql.twitch.tv/gql"
 WEB_CLIENT_ID = "kimne78kx3ncx6brgo4mv6wki5h1ko"
-REGION = re.compile(r"<!--#(twitch-(?:stats|vods|clips))-->(.*?)<!--/#\1-->", re.S)
+REGION = re.compile(r"<!--#(twitch-(?:vods|clips))-->(.*?)<!--/#\1-->", re.S)
+CLIPS = 20
 THUMB_SIZE = re.compile(r"-\d+x\d+\.jpg$")
 
 
@@ -50,13 +52,13 @@ def fetch_vods():
 
 
 def fetch_clips():
-    """The 100 most viewed clips. Only one page: the web endpoint answers any `after` cursor on
+    """The CLIPS most viewed clips. Only one page: the web endpoint answers any `after` cursor on
     clips with IntegrityCheckFailed (it wants a browser integrity token). All clips would need
     Helix /clips with a registered app."""
-    q = """query($login:String!){ user(login:$login){ clips(first:100,
+    q = """query($login:String!,$n:Int){ user(login:$login){ clips(first:$n,
         criteria:{period:ALL_TIME, sort:VIEWS_DESC}){ edges{node{slug title
         viewCount durationSeconds createdAt thumbnailURL(width:320,height:180) game{name}}}}}}"""
-    user = gql(q, {"login": LOGIN})["user"]
+    user = gql(q, {"login": LOGIN, "n": CLIPS})["user"]
     if user is None:
         raise SystemExit(f"no twitch user {LOGIN!r}")
     return [e["node"] for e in user["clips"]["edges"]]
@@ -127,7 +129,6 @@ def main():
     args = ap.parse_args()
     vods, clips = fetch_vods(), fetch_clips()
     new = {
-        "twitch-stats": f"{len(vods)} past broadcasts &middot; {len(clips)} most viewed clips",
         "twitch-vods": vod_tiles(vods),
         "twitch-clips": clip_tiles(clips),
     }
@@ -138,13 +139,13 @@ def main():
         raise SystemExit(f"twitch/index.html lacks region(s): {', '.join(sorted(missing))}")
     updated = REGION.sub(lambda m: f"<!--#{m.group(1)}-->{new[m.group(1)]}<!--/#{m.group(1)}-->", text)
     if updated == text:
-        print("already current:", new["twitch-stats"])
+        print("already current")
         return 0
     if args.check:
-        print("stale; twitch says", new["twitch-stats"])
+        print("stale")
         return 1
     open(PAGE, "w", encoding="utf-8").write(updated)
-    print("updated:", new["twitch-stats"])
+    print(f"updated: {len(vods)} broadcasts, {len(clips)} clips")
     return 0
 
 

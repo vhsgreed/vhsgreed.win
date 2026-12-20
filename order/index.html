@@ -20,8 +20,9 @@ Shorts are delivered, and only for the Shorts you keep.</div>
 <li><strong>Write to me.</strong> Email <a href="mailto:karl@vhsgreed.win?subject=VHSgreed%3A%20order">karl@vhsgreed.win</a>
 with a link to the recording (a Twitch VOD, a YouTube video, unlisted is fine, or a Google Drive or
 Dropbox share), the language it is in, and the most Shorts you want from it.</li>
-<li><strong>I confirm by email.</strong> The reply states the price, the maximum number of Shorts and
-the delivery date. That email is the order. Nothing starts before you have it.</li>
+<li><strong>I confirm by email.</strong> The reply gives your order ID and states the price, the
+maximum number of Shorts and the delivery date. That email is the order. Nothing starts before you
+have it.</li>
 <li><strong>Delivery.</strong> You get the Shorts as video files through a private download link.</li>
 <li><strong>Review.</strong> You have 7 days from delivery to reject a Short or ask for a correction,
 with one line on what is wrong. A rejected Short comes off the invoice. Silence after 7 days counts as
@@ -33,20 +34,25 @@ payable within 14 days.</li>
 <h2 id="price">Price</h2>
 <table>
 <tr><th>Paid with</th><th>Price</th></tr>
-<tr><td>Card, through a Stripe invoice</td><td>$1 USD per Short</td></tr>
+<tr><td>Card or bank transfer, through a Stripe invoice</td><td>$2 USD per Short</td></tr>
 <tr><td>USDC or USDT</td><td>2 Shorts per 1 USDC or USDT</td></tr>
 </table>
 <p class="small">Prices exclude VAT. VAT is added where Swedish or EU rules require it and shown on the
 invoice. Your first Short as a new client is free and is not invoiced.</p>
 
 <h2 id="pay">Paying</h2>
-<h3>Card</h3>
-<p>The invoice comes from Stripe by email with a payment link. Pay it there by card.</p>
+<h3>Card or bank transfer</h3>
+<p>The invoice comes from Stripe by email with a payment link. Pay it there by card or bank
+transfer.</p>
 <h3>USDC or USDT</h3>
-<p>Send the invoice total to this address, <strong>on Ethereum mainnet only</strong>:</p>
+<p>Send USDC or USDT to this address, <strong>on Ethereum mainnet only</strong>:</p>
 <pre>0x182871A747eA360319907c8Bb62B754444840415</pre>
-<p>Then reply to the invoice email with the transaction hash. Tokens sent on another network, or
-tokens other than USDC and USDT, cannot be recovered. You pay the network fee.</p>
+<p>A token transfer cannot carry a message, so the order ID goes in the amount. Send the
+<strong>exact amount on the invoice</strong>: its last six decimals are your order ID. For order 000137
+and a total of 10 USDC, you send <code>10.000137</code>. A transfer that does not match an order's
+exact amount is not counted as payment for any order.</p>
+<p>Tokens sent on another network, or tokens other than USDC and USDT, cannot be recovered. You pay
+the network fee.</p>
 
 <h2 id="rights">Your footage and your Shorts</h2>
 <p>You may only send recordings you own or have permission to have edited, including music and other
